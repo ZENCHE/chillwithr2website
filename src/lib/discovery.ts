@@ -56,7 +56,7 @@ Chill with R2 goes live every Tuesday and Thursday with the founders and builder
 
 ## November 2026 snapshot
 
-- 600k+ X views on CR2 posts across @chillwithr2, @R2D2zen and @ripchillpill, September to November 2026 (supplied by CR2; a 16 November pull counted 512,863 excluding reposts and 646,527 including them). Views, not unique viewers.
+- 800k+ X views on CR2 posts across @chillwithr2, @R2D2zen and @ripchillpill, September to November 2026 (a 16 November pull counted 512,863 excluding reposts and 646,527 including them; posts published after that pull through 30 November added 116,822 excluding reposts and 165,705 including them, for totals of 629,685 and 812,232). The 800k+ figure is the including-reposts total, rounded down. Views, not unique viewers.
 - 24k+ livestream views: X replay totals for Episodes 01 to 15 as of 30 November (24,761), live and replay views combined.
 - ${episodes.length} live episodes since 6 October 2026 and ${guests.length} guests on air.
 - Top 1% of StreamYard streamers: StreamYard’s ranking of users who broadcast in the last 30 days, November 2026.

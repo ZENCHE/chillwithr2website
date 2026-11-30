@@ -11,7 +11,7 @@ const latest=(...dates:string[])=>dates.sort().at(-1)!;
 export const homeTitle='Chill with R2: crypto, finance and tech podcasts';
 export const homeDescription="Chill with R2 is CR2's live crypto show every Tuesday and Thursday at 15:00 UTC: top guests, market updates, macro, tokenized assets and Robinhood Chain.";
 export const partnersTitle='Partner with CR2 | Chill with R2 crypto livestream';
-export const partnersDescription='Partner with CR2 and Chill with R2: live shows every Tuesday and Thursday, posts five days a week, live product testing, 600k+ X views on CR2 posts (Sep to Nov 2026) and an audience of founders, investors and builders.';
+export const partnersDescription='Partner with CR2 and Chill with R2: live shows every Tuesday and Thursday, posts five days a week, live product testing, 800k+ X views on CR2 posts (Sep to Nov 2026) and an audience of founders, investors and builders.';
 export const communityTitle='Join the CR2 community | Chill with R2';
 export const communityDescription='Join the CR2 community: watch Chill with R2 live every Tuesday and Thursday at 15:00 UTC, and stay with the show on YouTube, State of Blocks, GreenFeed, Mosh Pit and Gypsy Traders.';
 export const ycvTitle='Young Crypto Voices | Chill with R2';
