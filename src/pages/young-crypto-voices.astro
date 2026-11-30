@@ -1,0 +1,56 @@
+---
+import Header from '../components/Header.astro';
+import Seo from '../components/Seo.astro';
+import Arrow from '../components/Arrow.astro';
+import YoungCryptoVoices from '../components/YoungCryptoVoices.astro';
+import { ycvSchema } from '../lib/seo';
+import { ycvTitle, ycvDescription } from '../lib/pages';
+import { ycvCards } from '../lib/ycv-cards';
+import '@fontsource-variable/fredoka';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import '../styles/about.css';
+import '../styles/community.css';
+
+const guests = await ycvCards();
+const title = ycvTitle;
+const description = ycvDescription;
+const schema = ycvSchema(title, description, guests.filter((guest) => guest.handle && guest.portrait).map((guest) => ({
+  name: guest.name,
+  handle: guest.handle,
+  role: guest.role,
+  image: guest.portrait!.src,
+})));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#15101d" />
+    <Seo {title} {description} path="/young-crypto-voices/" {schema} markdown="/young-crypto-voices/index.md" />
+  </head>
+  <body class="about-page community-page ycv-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="top"></div>
+    <div class="about-opening">
+      <Header active="none" />
+      <main id="main">
+        <section class="about-intro wrap ycv-page-intro" aria-labelledby="ycv-page-title">
+          <div class="about-copy">
+            <p class="eyebrow">THE SERIES <span class="about-divider">/</span> CHILL WITH R2</p>
+            <h1 id="ycv-page-title">Young Crypto Voices.</h1>
+            <p class="about-dek">Conversations with young founders, builders and traders on Chill with R2, live Tuesday and Thursday at 15:00 UTC.</p>
+            <div class="sponsor-hero-actions">
+              <a class="about-primary sponsor-cta" href="#young-crypto-voices">See the guests <Arrow direction="south" /></a>
+              <a class="text-link" href="/community/">Back to the community <Arrow /></a>
+            </div>
+          </div>
+        </section>
+        <YoungCryptoVoices />
+      </main>
+    </div>
+    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><p>Powered by <a href="https://x.com/Moshdottrade" target="_blank" rel="noopener noreferrer">Mosh <Arrow /></a><small>CR2 is not affiliated with Robinhood Markets, Inc.</small></p><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
+  </body>
+</html>

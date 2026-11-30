@@ -1,4 +1,5 @@
 import { episodes, hosts, guests, communities, permanentGuests, listedCommunityChannels } from '../data';
+import { ycv, ycvLongDate } from './ycv';
 import { episodePages, replayLink, type EpisodePage } from './episode-pages';
 import { SITE_URL, SITE_DESCRIPTION, YOUTUBE_SUBSCRIBE, bookingEndpoint, sponsorEndpoint } from '../site-config';
 export const xml=(value:string)=>value.replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]!));
@@ -56,7 +57,7 @@ Chill with R2 goes live every Tuesday and Thursday with the founders and builder
 ## November 2026 snapshot
 
 - 600k+ X views on CR2 posts across @chillwithr2, @R2D2zen and @ripchillpill, September to November 2026 (supplied by CR2; a 16 November pull counted 512,863 excluding reposts and 646,527 including them). Views, not unique viewers.
-- 20k+ livestream views: X replay totals for Episodes 01 to 11 as of 16 November (20,198), live and replay views combined.
+- 24k+ livestream views: X replay totals for Episodes 01 to 15 as of 30 November (24,761), live and replay views combined.
 - ${episodes.length} live episodes since 6 October 2026 and ${guests.length} guests on air.
 - Top 1% of StreamYard streamers: StreamYard’s ranking of users who broadcast in the last 30 days, November 2026.
 - 55,258 viewer minutes on one stream, on X.
@@ -105,13 +106,14 @@ ${listedCommunityChannels.map(c=>`- [${c.name}](${c.url}) (${c.handle}): ${c.not
 
 GreenFeed's subscriber count is the November 2026 snapshot also used on the Partners page. YouTube is the official @chillwithr2official channel; subscriber counts are not listed until a dated public snapshot is confirmed.
 
-## Young founders, builders and traders
+## Young Crypto Voices
 
-A new series of conversations about the journey, what guests are building, and the markets they work in. [Announcement on X](https://x.com/chillwithr2/status/2123049654568751240).
+${ycv.intro} [Announcement on X](${ycv.announcement}). The series also has its own page at ${SITE_URL}/young-crypto-voices/.
 
-- Thursday 19 November: [Matthew Fisher](https://x.com/mfisher10x) (@mfisher10x), CEO of Katana. The first guest in the series.
-- Tuesday 24 November: TBC.
-- Thursday 26 November: [Ola](https://x.com/thegreatola) (@thegreatola), AI engineer, building Vano.
+${ycv.guests.map(g=>{
+  const extra=g.episode?` [Watch the episode](${SITE_URL}${g.episode}).`:g.upcoming?' Upcoming.':'';
+  return `- ${ycvLongDate(g.date)}: [${g.name}](https://x.com/${g.handle}) (@${g.handle}), ${g.role}${extra}`;
+}).join('\n')}
 
 Follow [@chillwithr2](https://x.com/chillwithr2) for who is on next. Watch every episode from the [episode archive](${SITE_URL}/episodes/).
 
@@ -154,4 +156,20 @@ ${p.guests.map(g=>`- [${g.name}](${g.url}), @${g.handle}${g.role?`: ${g.role}`:'
 Topics: ${p.topics.join(', ')}.
 
 ${p.communityLine}${p.communityUrl?` [${p.communityCta??'Join the community'}](${p.communityUrl})`:''}
+`;
+
+export const ycvMarkdown=()=>`# Young Crypto Voices
+
+> Conversations with young founders, builders and traders on Chill with R2, live Tuesday and Thursday at 15:00 UTC.
+
+Canonical page: ${SITE_URL}/young-crypto-voices/
+
+${ycv.intro} [Announcement on X](${ycv.announcement}).
+
+${ycv.guests.map(g=>{
+  const extra=g.episode?` [Watch the episode](${SITE_URL}${g.episode}).`:g.upcoming?' Upcoming.':'';
+  return `- ${ycvLongDate(g.date)}: [${g.name}](https://x.com/${g.handle}) (@${g.handle}), ${g.role}${extra}`;
+}).join('\n')}
+
+Follow [@chillwithr2](https://x.com/chillwithr2) for who is on next. See the [community page](${SITE_URL}/community/) for how to watch, or the [episode archive](${SITE_URL}/episodes/).
 `;

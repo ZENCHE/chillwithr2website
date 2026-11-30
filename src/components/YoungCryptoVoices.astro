@@ -1,0 +1,37 @@
+---
+import Arrow from './Arrow.astro';
+import { ycv } from '../lib/ycv';
+import { ycvCards } from '../lib/ycv-cards';
+
+const guests = await ycvCards();
+---
+<section class="formats-section ycv-section" id="young-crypto-voices" aria-labelledby="young-crypto-voices-title">
+  <div class="wrap">
+    <div class="about-section-heading">
+      <p class="eyebrow">THE SERIES</p>
+      <h2 id="young-crypto-voices-title">{ycv.series}</h2>
+      <p class="founders-intro">{ycv.intro} <a href={ycv.announcement} target="_blank" rel="noopener noreferrer">Read the announcement on X <Arrow /></a></p>
+    </div>
+    <ol class="founders-list">
+      {guests.map((guest) => (
+        <li class={guest.upcoming ? 'is-upcoming' : undefined}>
+          <div class="ycv-meta">
+            <time datetime={guest.date} class="founders-when">{guest.label}</time>
+            {guest.upcoming && <span class="ycv-upcoming">Upcoming</span>}
+          </div>
+          {guest.portrait && guest.handle ? (
+            <a class="founders-portrait" href={'https://x.com/' + guest.handle} target="_blank" rel="noopener noreferrer">
+              <img src={guest.portrait.src} width="256" height="256" loading="lazy" decoding="async" alt={guest.name + '’s X profile avatar'} />
+            </a>
+          ) : (
+            <div class="founders-portrait is-tbc" aria-hidden="true"><span></span></div>
+          )}
+          <h3>{guest.name}</h3>
+          {guest.role && <p>{guest.role}</p>}
+          {guest.handle && <a class="guest-handle" href={'https://x.com/' + guest.handle} target="_blank" rel="noopener noreferrer">@{guest.handle}</a>}
+          {guest.episode && <a class="ycv-episode" href={guest.episode}>Watch the episode <Arrow /></a>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

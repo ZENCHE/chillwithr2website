@@ -1,0 +1,43 @@
+{
+  "series": "Young Crypto Voices",
+  "announcement": "https://x.com/chillwithr2/status/2123049654568751240",
+  "intro": "A series of conversations about the journey, what they are building, and the markets they work in.",
+  "guests": [
+    {
+      "date": "2026-11-19",
+      "label": "Thu 19 Nov",
+      "name": "Matthew Fisher",
+      "role": "CEO of Katana. The first guest in the series.",
+      "handle": "mfisher10x",
+      "photo": "mfisher10x.jpg",
+      "episode": "/episodes/ep-13-did-ai-eat-crypto/"
+    },
+    {
+      "date": "2026-11-26",
+      "label": "Thu 26 Nov",
+      "name": "Ola",
+      "role": "AI engineer, building Vano.",
+      "handle": "thegreatola",
+      "photo": "thegreatola.jpg",
+      "episode": "/episodes/ep-15-win-with-ai-or-lose-to-it/"
+    },
+    {
+      "date": "2026-12-01",
+      "label": "Tue 1 Dec",
+      "name": "Abhi",
+      "role": "Founder of AP Collective.",
+      "handle": "0xAbhiP",
+      "photo": "0xabhip.jpg",
+      "upcoming": true
+    },
+    {
+      "date": "2026-12-03",
+      "label": "Thu 3 Dec",
+      "name": "Galileo Wilson",
+      "role": "Wilson Growth.",
+      "handle": "galileowilson",
+      "photo": "galileowilson.jpg",
+      "upcoming": true
+    }
+  ]
+}
