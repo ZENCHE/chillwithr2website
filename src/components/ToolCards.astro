@@ -1,9 +1,7 @@
 ---
 import Arrow from './Arrow.astro';
 import { toolCards, toolsFooterLine } from '../lib/monetization';
-interface Props { variant: 'page' | 'strip'; }
-const { variant } = Astro.props;
-const cards = toolCards(variant);
+const cards = toolCards();
 ---
 <div class:list={['tools-grid', { 'is-one': cards.length === 1, 'is-two': cards.length === 2 }]}>
   {cards.map((card) => (
@@ -17,7 +15,4 @@ const cards = toolCards(variant);
     </article>
   ))}
 </div>
-{variant === 'strip' && (
-  <p class="tools-more"><a class="text-link" href="/tools/">See all tools <Arrow /></a></p>
-)}
 <p class="tools-footnote">{toolsFooterLine}</p>

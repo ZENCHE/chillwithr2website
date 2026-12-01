@@ -24,6 +24,28 @@ test('tools copy hides Green Feed and keeps the Mosh paid partner line', () => {
   assert.match(copy, /card\.id !== 'greenfeed'/);
   assert.match(copy, /Mosh is a paid partner of Chill with R2/);
   assert.doesNotMatch(copy, /fee discount|airdrop|monthly fee|#ad/i);
+  assert.doesNotMatch(copy, /home_strip|TOOLS AND PARTNERS/);
+});
+
+test('homepage has no tools strip and partners lists Mosh under Existing Partners', () => {
+  const home = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+  assert.equal(banned.test(home), false);
+  assert.doesNotMatch(home, /TOOLS AND PARTNERS|Tools we mention on the show|tools-strip|ToolCards|Paid partner/);
+  const partners = readFileSync(new URL('../src/pages/partners.astro', import.meta.url), 'utf8');
+  assert.equal(banned.test(partners), false);
+  assert.match(partners, /existingPartnersHeading/);
+  assert.match(partners, /existing-partners-title/);
+  assert.doesNotMatch(partners, />Paid partner<|>paid partner</i);
+  const copy = readFileSync(new URL('../src/lib/monetization.ts', import.meta.url), 'utf8');
+  assert.match(copy, /eyebrow: 'EXISTING PARTNERS'/);
+  assert.match(copy, /title: 'Existing partners\.'/);
+  const partnersBlock = copy.slice(copy.indexOf('export const existingPartners'), copy.indexOf('export function toolCards'));
+  assert.match(partnersBlock, /title: 'Mosh'/);
+  assert.match(partnersBlock, /body: 'Powering Chill with R2\.'/);
+  assert.match(partnersBlock, /button: 'Visit Mosh'/);
+  assert.match(partnersBlock, /disclosure: ''/);
+  assert.match(partnersBlock, /goHref\('mosh', 'existing_partners'\)/);
+  assert.doesNotMatch(partnersBlock, /paid partner|Sponsored by Mosh/i);
 });
 
 test('go destinations are the confirmed December URLs', () => {
