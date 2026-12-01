@@ -1,0 +1,29 @@
+---
+import Arrow from './Arrow.astro';
+import { railCopy } from '../lib/monetization';
+interface Props { refCode: string; }
+const { refCode } = Astro.props;
+const rail = railCopy(refCode);
+---
+<aside class="episode-rail" aria-label="Partners and tools">
+  <article class="rail-card">
+    <p class="eyebrow">{rail.mosh.eyebrow}</p>
+    <h2>{rail.mosh.title}</h2>
+    <p>{rail.mosh.body}</p>
+    <a class="about-primary" href={rail.mosh.href}>{rail.mosh.button} <Arrow /></a>
+    <p class="tool-disclosure">{rail.mosh.disclosure}</p>
+  </article>
+  <article class="rail-card">
+    <h2>{rail.tools.title}</h2>
+    <p>{rail.tools.body}</p>
+    <a class="rail-link" href={rail.tools.nansenHref}>{rail.tools.nansenLabel} <Arrow /></a>
+    <p class="tool-disclosure">{rail.tools.nansenDisclosure}</p>
+    <a class="rail-link" href={rail.tools.toolsHref}>{rail.tools.toolsLabel} <Arrow /></a>
+    {rail.tools.showGreenfeed && (
+      <>
+        <a class="rail-link" href={rail.tools.greenfeedHref}>{rail.tools.greenfeedLabel} <Arrow /></a>
+        <p class="tool-disclosure">Some Green Feed links are referrals, and we may earn a reward if you use them.</p>
+      </>
+    )}
+  </article>
+</aside>

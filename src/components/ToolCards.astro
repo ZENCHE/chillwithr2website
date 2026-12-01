@@ -1,0 +1,23 @@
+---
+import Arrow from './Arrow.astro';
+import { toolCards, toolsFooterLine } from '../lib/monetization';
+interface Props { variant: 'page' | 'strip'; }
+const { variant } = Astro.props;
+const cards = toolCards(variant);
+---
+<div class:list={['tools-grid', { 'is-two': cards.length === 2 }]}>
+  {cards.map((card) => (
+    <article class="tool-card">
+      <p class="eyebrow">{card.eyebrow}</p>
+      <h3>{card.title}</h3>
+      <p>{card.body}</p>
+      {card.code && <p class="code-chip"><code>{card.code}</code></p>}
+      <a class="about-primary" href={card.href}>{card.button} <Arrow /></a>
+      <p class="tool-disclosure">{card.disclosure}</p>
+    </article>
+  ))}
+</div>
+{variant === 'strip' && (
+  <p class="tools-more"><a class="text-link" href="/tools/">See all tools <Arrow /></a></p>
+)}
+<p class="tools-footnote">{toolsFooterLine}</p>

@@ -6,17 +6,21 @@ import Sponsorship from '../components/Sponsorship.astro';
 import Seo from '../components/Seo.astro';
 import Arrow from '../components/Arrow.astro';
 import { homeSchema } from '../lib/seo';
-import { YOUTUBE_SUBSCRIBE } from '../site-config';
 import { homeTitle, homeDescription } from '../lib/pages';
+import ToolCards from '../components/ToolCards.astro';
+import { goHref } from '../lib/go';
 import { permanentGuestPortraits } from '../lib/guest-portraits';
 import { episodeHref, replayLink } from '../lib/episode-pages';
 import '@fontsource-variable/fredoka';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/global.css';
+import '../styles/about.css';
 import '../styles/episode.css';
+import '../styles/tools.css';
 
 const featured = episodes[0];
+const featuredPage = episodeHref(featured);
 const featuredReplay = replayLink(featured);
 const permanent = await permanentGuestPortraits();
 const title = homeTitle;
@@ -46,18 +50,19 @@ const schema = homeSchema(title,description);
           <div class="intro-copy">
             <p class="eyebrow"><span></span> CR2 / INDEPENDENT MEDIA</p>
             <h1 id="intro-title">Crypto.<br />Finance.<br /><span>Tech.</span></h1>
-            <h2 class="intro-dek">Home of <strong>Chill with R2</strong>, the live crypto show.<br />Top guests, market updates, macro, tokenized assets and Robinhood Chain.</h2>
+            <h2 class="intro-dek">Home of <strong>Chill with R2</strong>, the live crypto show. <br />Top guests, market updates, macro, tokenized assets and Robinhood Chain.</h2>
             <p class="intro-body">CR2 is independent media for crypto, finance and tech.</p>
+            <p class="intro-when">Live Tuesday and Thursday, 15:00 UTC</p>
             <div class="hero-actions">
-              <a class="watch" href={featuredReplay.url} target="_blank" rel="noopener noreferrer"><Arrow class="watch-icon" /><span>Watch the latest<span class="watch-meta">EPISODE {featured.number}</span></span></a>
-              <a class="text-link" href={YOUTUBE_SUBSCRIBE} target="_blank" rel="noopener noreferrer">Subscribe on YouTube <Arrow /></a>
+              <a class="watch" href={featuredPage ?? featuredReplay.url} {...(featuredPage ? {} : { target: '_blank', rel: 'noopener noreferrer' })}><Arrow class="watch-icon" /><span>Watch the latest<span class="watch-meta">EPISODE {featured.number}</span></span></a>
+              <a class="text-link" href="/live/">Next live show <Arrow /></a>
             </div>
           </div>
           <div class="sign-stage" id="show">
             <div class="sign-mount" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <div class="sign" id="sign">
-              <img class="sign-halo halo-wide" src="/assets/studio-sign.svg" alt="" aria-hidden="true" width="820" height="620" />
-              <img class="sign-halo halo-tight" src="/assets/studio-sign.svg" alt="" aria-hidden="true" width="820" height="620" />
+              <img class="sign-halo halo-wide" src="/assets/studio-sign.svg" alt="" aria-hidden="true" width="820" height="620" loading="lazy" decoding="async" />
+              <img class="sign-halo halo-tight" src="/assets/studio-sign.svg" alt="" aria-hidden="true" width="820" height="620" loading="lazy" decoding="async" />
               <img class="sign-core" src="/assets/studio-sign.svg" alt="Chill with R2 neon logo in violet, green and pink" width="820" height="620" fetchpriority="high" />
             </div>
           </div>
@@ -101,10 +106,16 @@ const schema = homeSchema(title,description);
           </div>
         </div>
       </section>
+      <section class="tools-strip wrap" aria-labelledby="tools-strip-title">
+        <p class="eyebrow">TOOLS AND PARTNERS</p>
+        <h2 id="tools-strip-title">Tools we mention on the show.</h2>
+        <p class="tools-subline">Paid partners and referral links are labelled clearly.</p>
+        <ToolCards variant="strip" />
+      </section>
       <GuestBooking />
       <Sponsorship />
     </main>
-    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><p><a href={YOUTUBE_SUBSCRIBE} target="_blank" rel="noopener noreferrer">Subscribe on YouTube <Arrow /></a><span class="footer-powered">Powered by <a href="https://x.com/Moshdottrade" target="_blank" rel="noopener noreferrer">Mosh <Arrow /></a></span><small>CR2 is not affiliated with Robinhood Markets, Inc.</small></p><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
+    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><p><a href={goHref('youtube', 'home')}>YouTube <Arrow /></a><span class="footer-powered">Powered by <a href={goHref('mosh', 'home')}>Mosh <Arrow /></a>. Mosh is a paid partner.</span><small>CR2 is not affiliated with Robinhood Markets, Inc.</small></p><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
     <script>import '../scripts/site';</script>
   </body>
 </html>

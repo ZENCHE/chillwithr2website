@@ -68,6 +68,14 @@ export function episodeSchema(page:EpisodePage){
   const own=found&&video?{...found,video:{'@id':videoId}}:found;
   return graph([...(own?[own]:[]),...(video?[video]:[]),webPage('WebPage',page.path,page.title,page.description,{mainEntity:{'@id':episodeId(page.number)},datePublished:page.episode.dateTime}),breadcrumb(page.path,crumbs)],seriesLite);
 }
+export function toolsSchema(title:string,description:string){
+  const crumbs=[{name:'CR2',path:'/'},{name:'Tools',path:'/tools/'}];
+  return graph([webPage('WebPage','/tools/',title,description),breadcrumb('/tools/',crumbs)]);
+}
+export function liveSchema(title:string,description:string){
+  const crumbs=[{name:'CR2',path:'/'},{name:'Live',path:'/live/'}];
+  return graph([webPage('WebPage','/live/',title,description),breadcrumb('/live/',crumbs)]);
+}
 export function episodesSchema(title:string,description:string){
   const crumbs=[{name:'CR2',path:'/'},{name:'Episodes',path:'/episodes/'}];
   const list={'@type':'ItemList','@id':absolute('/episodes/#list'),name:'Chill with R2 episodes',numberOfItems:episodes.length,itemListOrder:'https://schema.org/ItemListOrderDescending',itemListElement:episodes.map((e,i)=>{const p=episodePage(e.number);return {'@type':'ListItem',position:i+1,name:`Episode ${e.number}: ${e.title}`,url:p?absolute(p.path):e.url};})};

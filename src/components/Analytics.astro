@@ -1,7 +1,104 @@
 ---
+import { analyticsEndpoint } from '../site-config';
 // Cloudflare Web Analytics (approved by R2D2, 18 Nov 2026). Included in every HTML page
 // via Seo.astro and Redirect.astro. Emitted as raw HTML so the snippet ships byte-for-byte
 // unchanged (Astro neither bundles nor re-quotes it).
 const snippet = `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "00f81c4cb24a43a4b1128ccc641ef3bd"}'></script><!-- End Cloudflare Web Analytics -->`;
+const endpoint = analyticsEndpoint;
 ---
 <Fragment set:html={snippet} />
+<script is:inline define:vars={{ endpoint }}>
+(function () {
+  if (window.__cr2SkipTrack) return;
+  var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  function cleanToken(value) {
+    return String(value || '').trim().toLowerCase().replace(/@/g, '').replace(/[^a-z0-9_]/g, '').slice(0, 64);
+  }
+  function cleanRef(value) {
+    return String(value || '').trim().toLowerCase().replace(/[^a-z0-9_./-]/g, '').slice(0, 120);
+  }
+  function normPath(value) {
+    var path = String(value || '/').split('?')[0].split('#')[0].toLowerCase();
+    if (!path.startsWith('/')) path = '/' + path;
+    path = path.replace(/\/{2,}/g, '/');
+    if (path.length > 1 && !path.endsWith('/')) path += '/';
+    return path;
+  }
+  function utmNow() {
+    var params = new URLSearchParams(location.search);
+    var fromUrl = {};
+    UTM.forEach(function (key) {
+      var clean = cleanToken(params.get(key));
+      if (clean) fromUrl[key] = clean;
+    });
+    var stored = {};
+    try { stored = JSON.parse(sessionStorage.getItem('cr2_utm') || '{}') || {}; } catch (e) { stored = {}; }
+    var merged = {};
+    UTM.forEach(function (key) {
+      var next = fromUrl[key] || cleanToken(stored[key]);
+      if (next) merged[key] = next;
+    });
+    try { if (Object.keys(fromUrl).length) sessionStorage.setItem('cr2_utm', JSON.stringify(merged)); } catch (e) {}
+    return merged;
+  }
+  function refererHost() {
+    try {
+      if (!document.referrer) return 'direct';
+      var host = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '');
+      if (!host || host === location.hostname) return 'direct';
+      return host.slice(0, 253);
+    } catch (e) { return 'direct'; }
+  }
+  function send(event) {
+    if (!endpoint) return;
+    try {
+      var key = [event.event_type, event.go_slug || '', event.ref_page || '', event.path || ''].join('|');
+      if (event.event_type !== 'pageview') {
+        var now = Date.now();
+        var bag = {};
+        try { bag = JSON.parse(sessionStorage.getItem('cr2_dedupe') || '{}') || {}; } catch (e) { bag = {}; }
+        if (bag[key] && now - bag[key] < 8000) return;
+        bag[key] = now;
+        try { sessionStorage.setItem('cr2_dedupe', JSON.stringify(bag)); } catch (e) {}
+      }
+      var body = JSON.stringify(event);
+      var blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
+      if (navigator.sendBeacon && navigator.sendBeacon(endpoint, blob)) return;
+      fetch(endpoint, { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, keepalive: true, mode: 'cors' }).catch(function () {});
+    } catch (e) {}
+  }
+  function inLiveWindow(now) {
+    var day = now.getUTCDay();
+    if (day !== 2 && day !== 4) return false;
+    var mins = now.getUTCHours() * 60 + now.getUTCMinutes();
+    return mins >= 885 && mins < 1020;
+  }
+  var path = normPath(location.pathname);
+  var params = new URLSearchParams(location.search);
+  var utm = utmNow();
+  var go = path.match(/^\/go\/([a-z0-9-]+)\/$/);
+  var base = { path: path, referer_host: refererHost(), go_slug: '', ref_page: '' };
+  UTM.forEach(function (key) { if (utm[key]) base[key] = utm[key]; });
+  if (go) {
+    send(Object.assign({}, base, { event_type: 'outbound_click', go_slug: go[1], ref_page: cleanRef(params.get('ref')) }));
+  } else if (path === '/live/') {
+    if (inLiveWindow(new Date())) send(Object.assign({}, base, { event_type: 'live_redirect', go_slug: 'live' }));
+    else send(Object.assign({}, base, { event_type: 'pageview' }));
+  } else {
+    send(Object.assign({}, base, { event_type: 'pageview' }));
+  }
+  document.addEventListener('click', function (event) {
+    var node = event.target;
+    if (!node || !node.closest) return;
+    var link = node.closest('a[href]');
+    if (!link) return;
+    var url;
+    try { url = new URL(link.href, location.origin); } catch (e) { return; }
+    if (url.origin !== location.origin) return;
+    var match = normPath(url.pathname).match(/^\/go\/([a-z0-9-]+)\/$/);
+    if (!match) return;
+    var ref = cleanRef(url.searchParams.get('ref')) || normPath(location.pathname);
+    send(Object.assign({}, base, { event_type: 'outbound_click', path: normPath(url.pathname), go_slug: match[1], ref_page: ref }));
+  });
+})();
+</script>

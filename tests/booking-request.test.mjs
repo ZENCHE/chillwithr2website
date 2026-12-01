@@ -33,18 +33,40 @@ test('non-JSON, rate limiting and connection failures are retryable failures',as
 
 test('sponsorship accepts an optional X handle and uses its own subject',async()=>{
   let sent;
-  const result=await sendSponsorInquiry(endpoint,{...request,xHandle:''},async(url,options)=>{
+  const result=await sendSponsorInquiry(endpoint,{...request,xHandle:'',website:'',interest:'Not sure yet',start:''},async(url,options)=>{
     assert.equal(url,endpoint);
     sent=JSON.parse(options.body);
     return new Response(JSON.stringify({success:true}));
   });
   assert.equal(result.ok,true);
-  assert.equal(sent._subject,'CR2: Partnership inquiry');
+  assert.equal(sent._subject,'CR2: Partnership enquiry');
   assert.equal(sent.project,request.project);
   assert.equal(sent['X handle'],'');
 });
+test('sponsorship sends the eight enquiry fields and rejects a budget-shaped extra only by omission',async()=>{
+  let sent;
+  const enquiry={...request,xHandle:'@brand',website:'https://brand.example',interest:'Livestream segment',start:'Next month',honey:''};
+  const result=await sendSponsorInquiry(endpoint,enquiry,async(_url,options)=>{
+    sent=JSON.parse(options.body);
+    return new Response(JSON.stringify({success:true}));
+  });
+  assert.equal(result.ok,true);
+  assert.equal(sent.website,enquiry.website);
+  assert.equal(sent.interest,enquiry.interest);
+  assert.equal(sent.start,enquiry.start);
+  assert.equal(sent.budget,undefined);
+  assert.equal(Object.hasOwn(sent,'budget'),false);
+});
+test('sponsorship rejects a bad website, a missing format and an unknown start',async()=>{
+  const noFetch=()=>{throw new Error('Must not call the network');};
+  const base={...request,website:'',interest:'Clips and posts',start:'',honey:''};
+  assert.equal((await sendSponsorInquiry(endpoint,{...base,website:'not a url'},noFetch)).ok,false);
+  assert.equal((await sendSponsorInquiry(endpoint,{...base,interest:''},noFetch)).ok,false);
+  assert.equal((await sendSponsorInquiry(endpoint,{...base,start:'Whenever'},noFetch)).ok,false);
+  assert.equal((await sendSponsorInquiry(endpoint,{...base,website:'https://brand.example'},async()=>new Response(JSON.stringify({success:true})))).ok,true);
+});
 test('sponsorship stays closed without an endpoint and validates supplied handles',async()=>{
   const noFetch=()=>{throw new Error('Must not call the network');};
-  assert.equal((await sendSponsorInquiry('',request,noFetch)).ok,false);
-  assert.equal((await sendSponsorInquiry(endpoint,{...request,xHandle:'not valid'},noFetch)).ok,false);
+  assert.equal((await sendSponsorInquiry('',{...request,website:'',interest:'Not sure yet',start:''},noFetch)).ok,false);
+  assert.equal((await sendSponsorInquiry(endpoint,{...request,xHandle:'not valid',website:'',interest:'Not sure yet',start:''},noFetch)).ok,false);
 });

@@ -1,7 +1,8 @@
 import { episodes, hosts, guests, communities, permanentGuests, listedCommunityChannels } from '../data';
 import { ycv, ycvLongDate } from './ycv';
 import { episodePages, replayLink, type EpisodePage } from './episode-pages';
-import { SITE_URL, SITE_DESCRIPTION, YOUTUBE_SUBSCRIBE, bookingEndpoint, sponsorEndpoint } from '../site-config';
+import { SITE_URL, SITE_DESCRIPTION, YOUTUBE_SUBSCRIBE, bookingEndpoint, sponsorEndpoint, LIVE_STREAM_URL } from '../site-config';
+import { toolsDescription, toolsIntro, toolsFooterLine, audienceCopy, partnerHero, plainGuestRole } from './monetization';
 export const xml=(value:string)=>value.replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]!));
 export const xmlResponse=(content:string)=>new Response('<?xml version="1.0" encoding="UTF-8"?>\n'+content,{headers:{'Content-Type':'application/xml; charset=utf-8'}});
 export const textResponse=(content:string,type='text/plain')=>new Response(content,{headers:{'Content-Type':`${type}; charset=utf-8`}});
@@ -40,6 +41,8 @@ Put your brand in front of founders, investors and builders. [See the Partners p
 ## More from CR2
 
 - [Every episode](${SITE_URL}/episodes/)
+- [Next live show](${SITE_URL}/live/)
+- [Tools we mention](${SITE_URL}/tools/)
 - [Join the CR2 community](${SITE_URL}/community/)
 - [Partner with CR2: audience, reach and formats](${SITE_URL}/partners/)
 - [CR2 on X](https://x.com/chillwithr2)
@@ -52,7 +55,7 @@ export const partnersMarkdown=()=>`# Partner with CR2: put your brand in the fro
 
 Canonical page: ${SITE_URL}/partners/
 
-Chill with R2 goes live every Tuesday and Thursday with the founders and builders shaping Robinhood Chain. The audience includes founders, high-net-worth investors, technologists and finance professionals. Chill with R2 is currently powered by Mosh.
+Chill with R2 goes live every Tuesday and Thursday with the founders and builders shaping Robinhood Chain. The audience includes founders, high net worth investors, technologists and finance professionals. ${partnerHero.founding}
 
 ## November 2026 snapshot
 
@@ -63,8 +66,9 @@ Chill with R2 goes live every Tuesday and Thursday with the founders and builder
 - 55,258 viewer minutes on one stream, on X.
 - 6 live streams in November 2026.
 - Chill Pill: approximately 100k X followers. R2D2: 15k X followers. Public X counts checked 17 November 2026.
-- United States: 28%; United Kingdom: 8%; rest of the world: 64%.
-- 7,500+ community memberships across the four communities with published sizes. Memberships may overlap; MHH Colony is additional.
+- ${audienceCopy.visitsBody}
+- ${audienceCopy.source}
+- 7,500+ community memberships across the four public communities. Memberships may overlap.
 
 ${communities.map(c=>`- ${c.name}: ${c.count} ${c.label}.`).join('\n')}
 
@@ -72,25 +76,57 @@ ${communities.map(c=>`- ${c.name}: ${c.count} ${c.label}.`).join('\n')}
 
 - Chill with R2 livestream: Tuesday and Thursday, 15:00 UTC, about 90 minutes, with a replay. Recurring segments: State of Blocks and In the Hood.
 - Posts: five days a week across @chillwithr2, @R2D2zen and @ripchillpill.
-- Live product testing: hands-on usage and feedback on air.
+- Live product testing: hands on usage and feedback on air.
 - Clips and posts across @chillwithr2, @R2D2zen and @ripchillpill.
 
 ## Guests who have appeared on CR2
 
-${guests.map(g=>`- [${g.name}](https://x.com/${g.handle}): ${g.role.replace(/[¹²]/g,'')}.`).join('\n')}
+${guests.map(g=>`- [${g.name}](https://x.com/${g.handle}): ${plainGuestRole(g.role)}.`).join('\n')}
 
 Zona won the Open Category at the Arbitrum × Robinhood Chain Open House buildathon, which drew 1,200+ builders. Guest appearances do not imply endorsements.
 
 ## How to partner
 
-1. Send an enquiry through the [partnership form](${SITE_URL}/partners/#partner). It asks for name, email, company or project, an optional X handle, and a message.
+1. Send an enquiry through the [partnership form](${SITE_URL}/partners/#partner). It asks for name, email, company or project, an optional company website, an optional X handle, what you are interested in, an optional start window, and a message. There is no budget field.
 2. Shape the fit: formats, segments, timing and posts.
 3. Go live in front of the CR2 audience.
 
 ${sponsorEndpoint ? "Partnership inquiries are open." : "Partnership inquiries are opening soon; the form is currently closed and collects no details."} No rates, packages or audience guarantees are published. CR2 is not affiliated with Robinhood Markets, Inc.
 
 - [CR2 homepage](${SITE_URL}/)
+- [Tools we mention](${SITE_URL}/tools/)
 - [CR2 on X](https://x.com/chillwithr2)
+`;
+export const toolsMarkdown=()=>`# Tools we mention on CR2
+
+> ${toolsDescription}
+
+Canonical page: ${SITE_URL}/tools/
+
+${toolsIntro}
+
+${toolsFooterLine}
+
+- [Mosh](${SITE_URL}/go/mosh): Mosh is a paid partner of Chill with R2.
+- [Nansen](${SITE_URL}/go/nansen): referral link. Code R2D2ZEN. If you sign up through this link, R2D2 may earn a fee.
+
+This is research, not financial advice.
+
+- [CR2 homepage](${SITE_URL}/)
+- [Partner with CR2](${SITE_URL}/partners/)
+`;
+export const liveMarkdown=()=>`# Next live show
+
+> Chill with R2 is live Tuesday and Thursday at 15:00 UTC.
+
+Canonical page: ${SITE_URL}/live/
+
+While the show is on (Tuesday and Thursday, 14:45 to 17:00 UTC), open the livestream: ${LIVE_STREAM_URL}
+
+At any other time, watch the latest episode from ${SITE_URL}/episodes/.
+
+- [CR2 homepage](${SITE_URL}/)
+- [Every episode](${SITE_URL}/episodes/)
 `;
 export const communityMarkdown=()=>`# Join the CR2 community
 
@@ -156,6 +192,8 @@ ${p.guests.map(g=>`- [${g.name}](${g.url}), @${g.handle}${g.role?`: ${g.role}`:'
 Topics: ${p.topics.join(', ')}.
 
 ${p.communityLine}${p.communityUrl?` [${p.communityCta??'Join the community'}](${p.communityUrl})`:''}
+${p.timestampedTakeaways?.length?`\n## Timestamped takeaways\n\n${p.timestampedTakeaways.map(t=>`- ${t.timestamp} ${t.headline} (${t.speakerHandle}) ${t.summary}`).join('\n')}`:''}
+${p.linksMentioned?.length?`\n## Links mentioned\n\n${p.linksMentioned.map(l=>`- [${l.label}](${l.url.startsWith('/')?SITE_URL+l.url:l.url}) (${l.category})${l.disclosureNote?`. ${l.disclosureNote}`:''}`).join('\n')}`:''}
 `;
 
 export const ycvMarkdown=()=>`# Young Crypto Voices

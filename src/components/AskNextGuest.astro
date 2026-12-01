@@ -1,0 +1,111 @@
+---
+import { guestQuestionEndpoint } from '../site-config';
+interface Props { slug: string; }
+const { slug } = Astro.props;
+const endpoint = guestQuestionEndpoint;
+---
+<section class="episode-block ask-next" id="ask-next-guest" aria-labelledby="ask-title">
+  <div class="ask-layout">
+    <div>
+      <p class="eyebrow">NEXT EPISODE</p>
+      <h2 id="ask-title">Suggest a question for the next show</h2>
+      <p class="ask-sub" data-ask-when>Live Tuesday and Thursday, 15:00 UTC. Best questions get asked on air.</p>
+      <form class="ask-form" data-ask-form data-endpoint={endpoint} data-slug={slug} novalidate>
+        <label for={'ask-question-' + slug}>Question
+          <textarea id={'ask-question-' + slug} name="question" required minlength="15" maxlength="280" rows="4" placeholder="What do you want R2D2 and ChillPill to ask?"></textarea>
+        </label>
+        <p class="ask-count" data-ask-count>0 / 280</p>
+        <label for={'ask-handle-' + slug}><span>Your X handle <span class="field-optional">(optional, for an on air shout out)</span></span>
+          <input id={'ask-handle-' + slug} name="x_handle" maxlength="16" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@yourhandle" />
+        </label>
+        <fieldset class="ask-pills">
+          <legend>Topic <span class="field-optional">(optional)</span></legend>
+          <label><input type="radio" name="topic_tag" value="Strategy / Growth" /> Strategy / Growth</label>
+          <label><input type="radio" name="topic_tag" value="Markets / Macro" /> Markets / Macro</label>
+          <label><input type="radio" name="topic_tag" value="Product / Tech" /> Product / Tech</label>
+          <label><input type="radio" name="topic_tag" value="Other" /> Other</label>
+        </fieldset>
+        <div class="booking-honey" aria-hidden="true"><label>Leave this blank<input name="website_url" type="text" tabindex="-1" autocomplete="off" /></label></div>
+        <input type="hidden" name="source_episode_slug" value={slug} />
+        <input type="hidden" name="target_guest_handle" value="" />
+        <button class="about-primary" type="submit">Send question</button>
+        <p class="ask-feedback" data-ask-feedback role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <aside class="next-preview">
+      <p class="eyebrow">NEXT EPISODE</p>
+      <p>The next guest slot is still open.</p>
+      <p data-ask-clock>Live Tuesday and Thursday, 15:00 UTC.</p>
+    </aside>
+  </div>
+</section>
+<script is:inline define:vars={{ endpoint }}>
+  document.querySelectorAll('[data-ask-form]').forEach(function (form) {
+    var question = form.querySelector('textarea');
+    var counter = form.parentElement.querySelector('[data-ask-count]');
+    var feedback = form.querySelector('[data-ask-feedback]');
+    function paint() {
+      if (counter && question) counter.textContent = question.value.length + ' / 280';
+    }
+    question && question.addEventListener('input', paint);
+    paint();
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var text = question ? question.value.trim() : '';
+      if (text.length < 15 || text.length > 280) {
+        feedback.textContent = text.length < 15 ? 'Write at least 15 characters.' : 'Keep the question to 280 characters.';
+        return;
+      }
+      var handle = (form.elements.x_handle.value || '').trim();
+      if (handle && !/^@?[A-Za-z0-9_]{1,15}$/.test(handle)) {
+        feedback.textContent = 'Use an X handle of up to 15 letters, numbers or underscores.';
+        return;
+      }
+      if (form.elements.website_url.value) {
+        feedback.textContent = 'That question could not be sent.';
+        return;
+      }
+      if (!endpoint) {
+        feedback.textContent = 'This form is not open yet. Follow @chillwithr2 and bring your question to the next live show.';
+        return;
+      }
+      var topic = '';
+      form.querySelectorAll('input[name="topic_tag"]').forEach(function (input) { if (input.checked) topic = input.value; });
+      var payload = {
+        question: text,
+        x_handle: handle,
+        topic_tag: topic,
+        source_episode_slug: form.dataset.slug || '',
+        target_guest_handle: '',
+        submitted_at_utc: new Date().toISOString()
+      };
+      feedback.textContent = 'Sending your question.';
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(payload) })
+        .then(function (response) {
+          if (!response.ok) throw new Error('status');
+          feedback.textContent = 'Question saved for the next show. Tune in live at 15:00 UTC.';
+          form.reset();
+          paint();
+        })
+        .catch(function () {
+          feedback.textContent = 'That question was not saved. Your text is still here. Please try again.';
+        });
+    });
+  });
+  (function () {
+    var now = new Date();
+    var next = null;
+    for (var i = 0; i < 8; i++) {
+      var day = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i, 15, 0, 0, 0));
+      if (day.getUTCDay() !== 2 && day.getUTCDay() !== 4) continue;
+      if (day.getTime() > now.getTime()) { next = day; break; }
+    }
+    if (!next) return;
+    var when = next.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', timeZone: 'UTC' });
+    var bucharest = next.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Bucharest' });
+    var line = 'Live ' + when + ', 15:00 UTC / ' + bucharest + ' Bucharest. Best questions get asked on air.';
+    document.querySelectorAll('[data-ask-when], [data-ask-clock]').forEach(function (node) {
+      node.textContent = node.hasAttribute('data-ask-clock') ? 'Live ' + when + ', 15:00 UTC / ' + bucharest + ' Bucharest.' : line;
+    });
+  })();
+</script>

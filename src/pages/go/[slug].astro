@@ -1,0 +1,9 @@
+---
+import GoRedirect from '../../components/GoRedirect.astro';
+import { goRoutes, goSlugs } from '../../lib/go';
+export function getStaticPaths() {
+  return goSlugs.map((slug) => ({ params: { slug }, props: goRoutes[slug] }));
+}
+const { destination, label, disclosure } = Astro.props;
+---
+<GoRedirect to={destination} label={label} disclosure={disclosure} />
