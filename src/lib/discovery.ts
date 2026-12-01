@@ -72,7 +72,7 @@ ${communities.map(c=>`- ${c.name}: ${c.count} ${c.label}.`).join('\n')}
 
 ## Formats
 
-- Chill with R2 livestream: Tuesday and Thursday, 15:00 UTC, about 90 minutes, with a replay. Recurring segments: State of Blocks and In the Hood.
+- On Air: Tuesday and Thursday, 15:00 UTC. Partners sit inside the conversation, not around it: live shows, recurring segments and clips shared across the hosts’ accounts and CR2’s communities with your branding on.
 - Posts: five days a week across @chillwithr2, @R2D2zen and @ripchillpill.
 - Live product testing: hands on usage and feedback on air.
 - Clips and posts across @chillwithr2, @R2D2zen and @ripchillpill.
