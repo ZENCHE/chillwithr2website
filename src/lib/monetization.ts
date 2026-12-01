@@ -118,20 +118,6 @@ export const partnerHero = {
   founding: 'Chill with R2 is powered by Mosh, our founding paid partner. Mosh is a paid partner. Other brands can partner with CR2 in formats that do not compete with Mosh.'
 };
 
-export const partnerInterestOptions = [
-  'Livestream segment',
-  'Live product testing',
-  'Clips and posts',
-  'A recurring segment',
-  'Not sure yet'
-] as const;
-
-export const partnerStartOptions = [
-  'This month',
-  'Next month',
-  'Exploring for later'
-] as const;
-
 /** Plain role line for the partners grid. Episode pages keep the source role string. */
 export function plainGuestRole(role: string): string {
   return role

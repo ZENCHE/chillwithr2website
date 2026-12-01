@@ -90,7 +90,7 @@ Zona won the Open Category at the Arbitrum × Robinhood Chain Open House buildat
 
 ## How to partner
 
-1. Send an enquiry through the [partnership form](${SITE_URL}/partners/#partner). It asks for name, email, company or project, an optional company website, an optional X handle, what you are interested in, an optional start window, and a message. There is no budget field.
+1. Send an enquiry through the [partnership form](${SITE_URL}/partners/#partner). It asks for name, email, company or project, an optional company website, an optional X handle, and a message. There is no budget field.
 2. Shape the fit: formats, segments, timing and posts.
 3. Go live in front of the CR2 audience.
 

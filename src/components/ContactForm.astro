@@ -1,7 +1,6 @@
 ---
 import Arrow from './Arrow.astro';
 import { bookingEndpoint, sponsorEndpoint } from '../site-config';
-import { partnerInterestOptions, partnerStartOptions } from '../lib/monetization';
 import '../styles/booking.css';
 interface Props { kind: 'guest' | 'sponsor'; id: string; }
 const { kind, id } = Astro.props;
@@ -23,19 +22,7 @@ const submitLabel = sponsor ? 'Send partnership enquiry' : 'Send guest request';
           <>
             <label for={id + '-project'}>Company or project<input id={id + '-project'} name="project" autocomplete="organization" maxlength="160" required placeholder="Your company or project" /></label>
             <label for={id + '-website'}><span>Company website<span class="field-optional"> (optional)</span></span><input id={id + '-website'} name="website" type="url" maxlength="200" placeholder="https://yourcompany.com" /></label>
-            <label for={id + '-x'}><span>X handle<span class="field-optional"> (optional)</span></span><input id={id + '-x'} name="xHandle" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="16" pattern="@?[A-Za-z0-9_]{1,15}" title="Optional @ plus 1 to 15 letters, numbers or underscores" placeholder="@yourhandle" /></label>
-            <label for={id + '-interest'}>What are you interested in?
-              <select id={id + '-interest'} name="interest" required>
-                <option value="" disabled selected>Select a format</option>
-                {partnerInterestOptions.map((option) => <option value={option}>{option}</option>)}
-              </select>
-            </label>
-            <label for={id + '-start'}><span>When would you like to start?<span class="field-optional"> (optional)</span></span>
-              <select id={id + '-start'} name="start">
-                <option value="">Select a time</option>
-                {partnerStartOptions.map((option) => <option value={option}>{option}</option>)}
-              </select>
-            </label>
+            <label class="booking-wide" for={id + '-x'}><span>X handle<span class="field-optional"> (optional)</span></span><input id={id + '-x'} name="xHandle" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="16" pattern="@?[A-Za-z0-9_]{1,15}" title="Optional @ plus 1 to 15 letters, numbers or underscores" placeholder="@yourhandle" /></label>
           </>
         ) : (
           <>

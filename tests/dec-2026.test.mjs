@@ -30,7 +30,7 @@ test('tools copy hides Green Feed and keeps the Mosh paid partner line', () => {
 test('homepage has no tools strip and partners lists Mosh under Existing Partners', () => {
   const home = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
   assert.equal(banned.test(home), false);
-  assert.doesNotMatch(home, /TOOLS AND PARTNERS|Tools we mention on the show|tools-strip|ToolCards|Paid partner/);
+  assert.doesNotMatch(home, /TOOLS AND PARTNERS|Tools we mention on the show|tools-strip|ToolCards|Paid partner|Powered by|not affiliated with Robinhood/);
   const partners = readFileSync(new URL('../src/pages/partners.astro', import.meta.url), 'utf8');
   assert.equal(banned.test(partners), false);
   assert.match(partners, /existingPartnersHeading/);
@@ -62,7 +62,7 @@ test('partners audience map and guest brands replace the old visit stats and pro
     assert.match(copy, new RegExp(region.replace(/[()]/g, '\\$&')));
   }
   assert.doesNotMatch(copy, /130 visits|Desktop share|Who visits the site|Cloudflare Web Analytics recorded/);
-  assert.doesNotMatch(partners, /130 visits|Who visits the site|Guests have included|proof-row|permanent-proof|Brands already working/);
+  assert.doesNotMatch(partners, /130 visits|Who visits the site|Guests have included|proof-row|permanent-proof|Brands already working|About the numbers|not affiliated with Robinhood|Powered by/);
   assert.match(partners, /audienceCopy\.visitsTitle/);
   assert.match(partners, /Brands on CR2\./);
   assert.match(partners, /Guests on CR2\./);

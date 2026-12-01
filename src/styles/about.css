@@ -92,14 +92,6 @@
 .guest:hover .guest-portrait img,.guest:focus-visible .guest-portrait img { transform: translateY(-3px); outline-color: var(--guest-accent); }
 .about-close { padding-block: 54px; display: flex; justify-content: space-between; align-items: center; gap: 30px; }
 .about-close .eyebrow { margin: 0 0 14px; }
-.metrics-notes { padding-bottom: 32px; }
-.metrics-notes details { border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
-.metrics-notes summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; cursor: pointer; list-style: none; }
-.metrics-notes summary::-webkit-details-marker { display: none; }
-.metrics-notes summary > span { color: var(--green); font-size: 22px; line-height: 1; }
-.metrics-notes details[open] summary > span { transform: rotate(45deg); }
-.metrics-notes details > div { max-width: 960px; padding-bottom: 12px; line-height: 1.7; }
-.metrics-notes p { margin: 0 0 13px; }
 .about-page .footer { border-top: 1px solid var(--line); }
 @media (max-width:1100px) {
   .about-intro { gap: 36px; padding-block: 60px; }
@@ -162,7 +154,6 @@
   .guest-handle { font-size: 9px; }
   .about-close { display: block; padding-block: 40px; }
   .about-close .about-primary { margin-top: 25px; }
-  .metrics-notes summary { min-height: 52px; }
 }
 @media (max-width:380px) {
   .about-copy h1 { font-size: 51px; }

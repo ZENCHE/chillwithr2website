@@ -10,7 +10,6 @@ import { communities, episodes, guests } from '../data';
 import { audienceCopy, existingPartners, existingPartnersHeading, partnerHero, plainGuestRole } from '../lib/monetization';
 import { guestBrands } from '../lib/brands';
 import AudienceMap from '../components/AudienceMap.astro';
-import { goHref } from '../lib/go';
 import '@fontsource-variable/fredoka';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource/ibm-plex-mono/400.css';
@@ -154,14 +153,8 @@ const schema = partnersSchema(title,description,portraits.map(guest=>({...guest,
           <a class="about-primary sponsor-cta" href="#partner">Start the conversation <Arrow direction="south" /></a>
         </section>
         <Sponsorship inline />
-        <div class="wrap metrics-notes">
-          <details>
-            <summary>About the numbers <span aria-hidden="true">+</span></summary>
-            <div><p>November 2026 snapshot. X views on CR2 posts are the combined public X view counts on CR2-related posts from @chillwithr2, @R2D2zen and @ripchillpill, September to November 2026. A 16 November pull counted 512,863 excluding reposts and 646,527 including them. Posts published after that pull through 30 November added 116,822 excluding reposts and 165,705 including them, for totals of 629,685 and 812,232. The 800k+ figure is the including-reposts total, rounded down. They are cumulative views, not unique viewers. Livestream views are the X replay view totals for Episodes 01 to 15 as of 30 November (24,761); they count live and replay views, not unique viewers. The audience map is based on X analytics and website traffic. It shows where the main audience is, not a count of unique people, and it is not a livestream view count.</p><p>Top 1% of StreamYard streamers is StreamYard’s ranking of users who broadcast in the last 30 days, as shown in StreamYard in November 2026. 55,258 viewer minutes is the total for one stream on X. 6 live streams is the November 2026 count in StreamYard. Guest roles reflect the supplied guest list and guests’ own X bios. Community sizes are reported memberships and subscriptions, not deduplicated people.</p></div>
-          </details>
-        </div>
       </main>
     </div>
-    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><p>Powered by <a href={goHref('mosh', 'partners')}>Mosh <Arrow /></a>. Mosh is a paid partner.<small>CR2 is not affiliated with Robinhood Markets, Inc.</small></p><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
+    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
   </body>
 </html>
