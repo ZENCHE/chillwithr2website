@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { SITE_DESCRIPTION, SHOW_GREENFEED_CARD } from '../src/site-config.ts';
 import { goTargets } from '../src/lib/go-targets.ts';
 import { isLiveWindow, nextShowUtc } from '../src/lib/live-schedule.ts';
@@ -30,7 +30,7 @@ test('tools copy hides Green Feed and keeps the Mosh paid partner line', () => {
 test('homepage has no tools strip and partners lists Mosh under Existing Partners', () => {
   const home = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
   assert.equal(banned.test(home), false);
-  assert.doesNotMatch(home, /TOOLS AND PARTNERS|Tools we mention on the show|tools-strip|ToolCards|Paid partner/);
+  assert.doesNotMatch(home, /TOOLS AND PARTNERS|Tools we mention on the show|tools-strip|ToolCards|Paid partner|Powered by|not affiliated with Robinhood/);
   const partners = readFileSync(new URL('../src/pages/partners.astro', import.meta.url), 'utf8');
   assert.equal(banned.test(partners), false);
   assert.match(partners, /existingPartnersHeading/);
@@ -39,6 +39,8 @@ test('homepage has no tools strip and partners lists Mosh under Existing Partner
   const copy = readFileSync(new URL('../src/lib/monetization.ts', import.meta.url), 'utf8');
   assert.match(copy, /eyebrow: 'EXISTING PARTNERS'/);
   assert.match(copy, /title: 'Existing partners\.'/);
+  assert.doesNotMatch(partners, /Brands already working with Chill with R2/);
+  assert.doesNotMatch(copy, /Brands already working with Chill with R2/);
   const partnersBlock = copy.slice(copy.indexOf('export const existingPartners'), copy.indexOf('export function toolCards'));
   assert.match(partnersBlock, /title: 'Mosh'/);
   assert.match(partnersBlock, /body: 'Powering Chill with R2\.'/);
@@ -46,6 +48,42 @@ test('homepage has no tools strip and partners lists Mosh under Existing Partner
   assert.match(partnersBlock, /disclosure: ''/);
   assert.match(partnersBlock, /goHref\('mosh', 'existing_partners'\)/);
   assert.doesNotMatch(partnersBlock, /paid partner|Sponsored by Mosh/i);
+});
+
+test('partners audience map and guest brands replace the old visit stats and proof cards', () => {
+  const partners = readFileSync(new URL('../src/pages/partners.astro', import.meta.url), 'utf8');
+  const copy = readFileSync(new URL('../src/lib/monetization.ts', import.meta.url), 'utf8');
+  const brands = readFileSync(new URL('../src/lib/brands.ts', import.meta.url), 'utf8');
+  const data = readFileSync(new URL('../src/data.ts', import.meta.url), 'utf8');
+  const map = readFileSync(new URL('../src/components/AudienceMap.astro', import.meta.url), 'utf8');
+  assert.match(copy, /visitsTitle: 'Our main audience\.'/);
+  assert.match(copy, /Based on X analytics and website traffic\./);
+  for (const region of ['US', 'Canada', 'UK', 'EU (including Switzerland)', 'China', 'Singapore', 'Japan', 'UAE', 'Nigeria', 'India', 'Indonesia']) {
+    assert.match(copy, new RegExp(region.replace(/[()]/g, '\\$&')));
+  }
+  assert.doesNotMatch(copy, /130 visits|Desktop share|Who visits the site|Cloudflare Web Analytics recorded/);
+  assert.doesNotMatch(partners, /130 visits|Who visits the site|Guests have included|proof-row|permanent-proof|Brands already working|About the numbers|not affiliated with Robinhood|Powered by/);
+  assert.match(partners, /audienceCopy\.visitsTitle/);
+  assert.match(partners, /Brands on CR2\./);
+  assert.match(partners, /Guests on CR2\./);
+  assert.match(partners, /guest-grid/);
+  assert.doesNotMatch(map, /https?:\/\//);
+  assert.match(map, /<svg/);
+  assert.equal(banned.test(brands), false);
+  assert.doesNotMatch(brands, /Nansen|Toon Protocol|M3LEE/i);
+  assert.match(data, /handle: 'mil_itia'/);
+  assert.match(data, /handle: 'marcellovtv'/);
+  const required = ['Mosh', 'State of Blocks', 'Bubblemaps', 'Katana', 'Entropy Advisors', 'Mezzanine', 'PonderCorp', 'OpenSea', 'Blockworks', 'Clutch Markets / StonkBrokers', 'UV', 'DeFi Dojo', 'Zona', 'SlopCash', 'Umia Finance', 'AP Collective'];
+  for (const name of required) assert.match(brands, new RegExp(`name: '${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}'`));
+  const entries = [...brands.matchAll(/guest: '([^']+)', mark: '([^']+)'/g)];
+  assert.ok(entries.length >= required.length);
+  for (const [, guest, mark] of entries) {
+    assert.match(data, new RegExp(`handle: '${guest}'`));
+    assert.match(data, new RegExp(mark.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
+  for (const logo of brands.matchAll(/logo: '(\/brands\/[^']+)'/g)) {
+    assert.equal(existsSync(new URL('..' + '/public' + logo[1], import.meta.url)), true);
+  }
 });
 
 test('go destinations are the confirmed December URLs', () => {

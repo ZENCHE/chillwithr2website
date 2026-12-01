@@ -70,8 +70,7 @@ ${existingPartners.map(partner => `- [${partner.title}](${SITE_URL}${partner.hre
 - 55,258 viewer minutes on one stream, on X.
 - 6 live streams in November 2026.
 - Chill Pill: approximately 100k X followers. R2D2: 15k X followers. Public X counts checked 17 November 2026.
-- ${audienceCopy.visitsBody}
-- ${audienceCopy.source}
+- Main audience: ${audienceCopy.regions.join(', ')}. ${audienceCopy.caption}
 - 7,500+ community memberships across the four public communities. Memberships may overlap.
 
 ${communities.map(c=>`- ${c.name}: ${c.count} ${c.label}.`).join('\n')}
@@ -91,7 +90,7 @@ Zona won the Open Category at the Arbitrum × Robinhood Chain Open House buildat
 
 ## How to partner
 
-1. Send an enquiry through the [partnership form](${SITE_URL}/partners/#partner). It asks for name, email, company or project, an optional company website, an optional X handle, what you are interested in, an optional start window, and a message. There is no budget field.
+1. Send an enquiry through the [partnership form](${SITE_URL}/partners/#partner). It asks for name, email, company or project, an optional company website, an optional X handle, and a message. There is no budget field.
 2. Shape the fit: formats, segments, timing and posts.
 3. Go live in front of the CR2 audience.
 
