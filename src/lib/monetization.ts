@@ -36,7 +36,6 @@ export const audienceCopy = {
   eyebrow: 'AUDIENCE',
   titleLead: 'People who build.',
   titleTail: 'People who invest.',
-  intro: 'Founders, high net worth investors, technologists and finance professionals. A focused audience for brands working in crypto, finance and tech.',
   visitsTitle: 'Our main audience.',
   regions: audienceRegions,
   caption: audienceCaption,
