@@ -39,8 +39,7 @@ export const toolsFooterLine = 'Paid partners and referral links are labelled in
 
 export const existingPartnersHeading = {
   eyebrow: 'EXISTING PARTNERS',
-  title: 'Existing partners.',
-  intro: 'Brands already working with Chill with R2.'
+  title: 'Existing partners.'
 };
 
 export const existingPartners: ToolCardCopy[] = [
@@ -85,20 +84,30 @@ export function railCopy(ref: string) {
   };
 }
 
+export const audienceRegions = [
+  'US',
+  'Canada',
+  'UK',
+  'EU (including Switzerland)',
+  'China',
+  'Singapore',
+  'Japan',
+  'UAE',
+  'Nigeria',
+  'India',
+  'Indonesia'
+] as const;
+
+export const audienceCaption = 'Based on X analytics and website traffic.';
+
 export const audienceCopy = {
   eyebrow: 'AUDIENCE',
   titleLead: 'People who build.',
   titleTail: 'People who invest.',
   intro: 'Founders, high net worth investors, technologists and finance professionals. A focused audience for brands working in crypto, finance and tech.',
-  visitsTitle: 'Who visits the site.',
-  visitsBody: 'In the 14 days from 18 Nov to 1 Dec 2026, Cloudflare Web Analytics recorded 130 visits and 150 page views on chillwithr2.com, with bots excluded. 77% of visits were on desktop and 23% were on mobile. The top country was the United States at 46%, then Romania at 15%. Other recorded countries in this window were Germany, Indonesia, China, Canada and Japan.',
-  stats: [
-    { label: 'Desktop share', value: '77%' },
-    { label: 'United States', value: '46%' },
-    { label: 'Romania', value: '15%' },
-    { label: 'Also recorded', value: 'Germany, Indonesia, China, Canada, Japan' }
-  ],
-  source: 'Source: Cloudflare Web Analytics, 18 Nov to 1 Dec 2026, bots excluded. Counts use adaptive sampling.',
+  visitsTitle: 'Our main audience.',
+  regions: audienceRegions,
+  caption: audienceCaption,
   beyondTitle: 'Beyond the broadcast.',
   beyondStat: '7,500+ community memberships',
   beyondBody: "Every show and clip is shared across CR2's communities.",
@@ -108,17 +117,6 @@ export const audienceCopy = {
 export const partnerHero = {
   founding: 'Chill with R2 is powered by Mosh, our founding paid partner. Mosh is a paid partner. Other brands can partner with CR2 in formats that do not compete with Mosh.'
 };
-
-export const proofGuests = [
-  { name: 'Deebs', handle: 'Deebs_DeFi', role: 'Lead Detective at Bubblemaps' },
-  { name: 'Matthew Fisher', handle: 'mfisher10x', role: 'CEO of Katana' },
-  { name: 'Tom Wan', handle: 'tomwanhh', role: 'Head of Data at Entropy Advisors, formerly of 21Shares' },
-  { name: 'Stephen', handle: 'phtevenstrong', role: 'co founder of Mezzanine and founder of DeFi Dojo' },
-  { name: 'banditxbt', handle: 'banditxbt', role: 'VP at PonderCorp' },
-  { name: 'Berdyn', handle: 'berdyn', role: 'founder of PonderCorp' },
-  { name: 'Zack Brenner', handle: 'zjbrenner', role: 'Product Marketing at OpenSea, formerly of Rally' },
-  { name: 'Nill', handle: 'BigNillCollect', role: 'Blockworks, formerly of Polygon and Magic Eden' }
-];
 
 export const partnerInterestOptions = [
   'Livestream segment',

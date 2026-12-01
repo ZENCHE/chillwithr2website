@@ -70,8 +70,7 @@ ${existingPartners.map(partner => `- [${partner.title}](${SITE_URL}${partner.hre
 - 55,258 viewer minutes on one stream, on X.
 - 6 live streams in November 2026.
 - Chill Pill: approximately 100k X followers. R2D2: 15k X followers. Public X counts checked 17 November 2026.
-- ${audienceCopy.visitsBody}
-- ${audienceCopy.source}
+- Main audience: ${audienceCopy.regions.join(', ')}. ${audienceCopy.caption}
 - 7,500+ community memberships across the four public communities. Memberships may overlap.
 
 ${communities.map(c=>`- ${c.name}: ${c.count} ${c.label}.`).join('\n')}
