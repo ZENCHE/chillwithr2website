@@ -12,6 +12,15 @@ export interface Episode {
 // Each entry is grounded in an announcement or replay on @chillwithr2.
 export const episodes: Episode[] = [
   {
+    number: '16',
+    title: 'Who’s still paying attention?',
+    guests: '@0xAbhiP · @that1618guy',
+    date: '01 DEC 2026',
+    dateTime: '2026-12-01',
+    url: 'https://x.com/i/broadcasts/2LPzBrQQbnnadJ',
+    accent: 'pink'
+  },
+  {
     number: '15',
     title: 'Win with AI, or lose to it?',
     guests: '@thegreatola · @justinbebis',
@@ -176,7 +185,8 @@ export const guests = [
   { name: 'OKES', handle: 'horkays', role: 'Video & AI content creator · AI × Web3' },
   { name: 'Marcello', handle: 'marcellovtv', role: 'Co-founder, Nova Gaming Guild · Host, M3LEE Live' },
   { name: 'Matthew Fisher', handle: 'mfisher10x', role: 'CEO, Katana' },
-  { name: 'Ola', handle: 'thegreatola', role: 'AI engineer, building Vano · ex-growth, Irys' }
+  { name: 'Ola', handle: 'thegreatola', role: 'AI engineer, building Vano · ex-growth, Irys' },
+  { name: 'Abhi', handle: '0xAbhiP', role: 'Founder, AP Collective · Full-stack growth for crypto & AI' }
 ];
 // Four public communities only. Do not add MHH Colony.
 export const communities = [
