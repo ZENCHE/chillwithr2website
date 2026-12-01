@@ -110,7 +110,7 @@ ${toolsIntro}
 
 ${toolsFooterLine}
 
-- [Mosh](${SITE_URL}/go/mosh): Mosh is a paid partner of Chill with R2.
+- [Mosh](${SITE_URL}/go/mosh): Mosh is a partner of Chill with R2.
 
 This is research, not financial advice.
 

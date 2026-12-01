@@ -13,7 +13,7 @@ export const goRoutes: Record<string, GoRoute> = {
     slug: 'mosh',
     destination: goTargets.mosh,
     label: 'Mosh',
-    disclosure: 'Mosh is a paid partner.'
+    disclosure: 'Mosh is a partner.'
   },
   greenfeed: {
     slug: 'greenfeed',

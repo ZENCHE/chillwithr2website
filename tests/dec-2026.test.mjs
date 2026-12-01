@@ -17,14 +17,41 @@ test('homepage description is 140 to 155 characters and does not name a platform
   assert.doesNotMatch(SITE_DESCRIPTION, /YouTube|Spotify|TikTok/i);
 });
 
-test('tools copy hides Green Feed and keeps the Mosh paid partner line', () => {
+test('tools copy hides Green Feed and keeps the Mosh partner line', () => {
   assert.equal(SHOW_GREENFEED_CARD, false);
   const copy = readFileSync(new URL('../src/lib/monetization.ts', import.meta.url), 'utf8');
   assert.equal(banned.test(copy), false);
   assert.match(copy, /card\.id !== 'greenfeed'/);
-  assert.match(copy, /Mosh is a paid partner of Chill with R2/);
+  assert.match(copy, /Mosh is a partner of Chill with R2/);
+  assert.doesNotMatch(copy, /paid partner/i);
   assert.doesNotMatch(copy, /fee discount|airdrop|monthly fee|#ad/i);
   assert.doesNotMatch(copy, /home_strip|TOOLS AND PARTNERS/);
+});
+
+test('rendered partner boilerplate on home, partners and tools does not say paid partner', () => {
+  const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+  const home = read('../src/pages/index.astro');
+  const partners = read('../src/pages/partners.astro');
+  const tools = read('../src/pages/tools.astro');
+  const copy = read('../src/lib/monetization.ts');
+  const pages = read('../src/lib/pages.ts');
+  const discovery = read('../src/lib/discovery.ts');
+  const go = read('../src/lib/go.ts');
+  const llms = read('../src/pages/llms.txt.ts');
+  const rendered = [home, partners, tools, copy, pages, discovery, go, llms].join('\n');
+  assert.doesNotMatch(rendered, /paid partner/i);
+  assert.doesNotMatch(rendered, /\bpaid\b/i);
+  assert.match(copy, /founding: 'Chill with R2 is powered by Mosh, our founding partner\. Other brands can partner with CR2 in formats that do not compete with Mosh\.'/);
+  assert.match(partners, /our founding partner\. Tell us what you want to achieve/);
+  assert.match(copy, /eyebrow: 'Partner'/);
+  assert.match(copy, /Mosh is a partner of Chill with R2\. Visit the official Mosh site to learn more\./);
+  assert.match(copy, /Partners and referral links are labelled in plain English/);
+  assert.match(copy, /body: 'Powering Chill with R2\.'/);
+  assert.match(go, /disclosure: 'Mosh is a partner\.'/);
+  assert.match(discovery, /Mosh is a partner of Chill with R2\./);
+  assert.doesNotMatch(home, /paid partner/i);
+  assert.doesNotMatch(partners, /paid partner/i);
+  assert.doesNotMatch(tools, /paid partner/i);
 });
 
 test('homepage has no tools strip and partners lists Mosh under Existing Partners', () => {

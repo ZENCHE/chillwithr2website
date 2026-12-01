@@ -14,12 +14,12 @@ export interface ToolCardCopy {
 
 const moshPage: ToolCardCopy = {
   id: 'mosh',
-  eyebrow: 'Paid partner',
+  eyebrow: 'Partner',
   title: 'Mosh',
-  body: 'Mosh is a paid partner of Chill with R2. Visit the official Mosh site to learn more.',
+  body: 'Mosh is a partner of Chill with R2. Visit the official Mosh site to learn more.',
   button: 'Visit Mosh',
   href: goHref('mosh', 'tools'),
-  disclosure: 'Sponsored by Mosh. Mosh is a paid partner.'
+  disclosure: 'Sponsored by Mosh. Mosh is a partner.'
 };
 
 const greenfeedPage: ToolCardCopy = {
@@ -33,9 +33,9 @@ const greenfeedPage: ToolCardCopy = {
 };
 
 export const toolsTitle = 'Tools we mention on CR2 | Chill with R2';
-export const toolsDescription = 'Partners and tools mentioned on Chill with R2, with paid partners and referral links labelled in plain English. Not financial advice.';
-export const toolsIntro = 'These are the partners and tools we point to from Chill with R2. Paid partners and referral links are labelled in plain English. This is research, not financial advice. Read the official terms before you sign up.';
-export const toolsFooterLine = 'Paid partners and referral links are labelled in plain English. This is not financial advice.';
+export const toolsDescription = 'Partners and tools mentioned on Chill with R2. Partners and referral links are labelled in plain English. Not financial advice.';
+export const toolsIntro = 'These are the partners and tools we point to from Chill with R2. Partners and referral links are labelled in plain English. This is research, not financial advice. Read the official terms before you sign up.';
+export const toolsFooterLine = 'Partners and referral links are labelled in plain English. This is not financial advice.';
 
 export const existingPartnersHeading = {
   eyebrow: 'EXISTING PARTNERS',
@@ -62,9 +62,9 @@ export function toolCards(): ToolCardCopy[] {
 export function railCopy(ref: string) {
   return {
     mosh: {
-      eyebrow: 'Paid partner',
+      eyebrow: 'Partner',
       title: 'Mosh',
-      body: 'Mosh is a paid partner of this show.',
+      body: 'Powering Chill with R2.',
       button: 'Visit Mosh',
       href: goHref('mosh', ref),
       disclosure: 'Sponsored by Mosh.'
@@ -115,7 +115,7 @@ export const audienceCopy = {
 };
 
 export const partnerHero = {
-  founding: 'Chill with R2 is powered by Mosh, our founding paid partner. Mosh is a paid partner. Other brands can partner with CR2 in formats that do not compete with Mosh.'
+  founding: 'Chill with R2 is powered by Mosh, our founding partner. Other brands can partner with CR2 in formats that do not compete with Mosh.'
 };
 
 /** Plain role line for the partners grid. Episode pages keep the source role string. */
