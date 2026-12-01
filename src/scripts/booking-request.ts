@@ -1,4 +1,4 @@
-export interface GuestRequest { name:string; xHandle:string; email:string; project:string; message:string; honey:string; }
+export interface GuestRequest { name:string; xHandle:string; email:string; project:string; message:string; honey:string; showDay?:string; }
 export interface SponsorInquiry extends GuestRequest { website:string; }
 export type DeliveryResult = { ok:true } | { ok:false; message:string };
 
@@ -23,11 +23,19 @@ async function sendContactRequest(endpoint:string, data:GuestRequest | SponsorIn
   if (!/^https:\/\/formsubmit\.co\/ajax\/[^/\s?#]+$/.test(endpoint)) return { ok:false, message:'This form isn’t open yet. Please check back soon.' };
   if (data.honey) return { ok:false, message:'Unable to send this request. Please try again.' };
   const handle=data.xHandle.trim();
+  const contact=data.email.trim();
+  const showDay=(data.showDay ?? '').trim();
+  const showDays=['Tuesday, 15:20 UTC','Thursday, 15:20 UTC','Either'];
+  const validEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+  const validTelegram=/^@[A-Za-z0-9_]{3,32}$/.test(contact);
+  const validContact=kind==='guest' ? validEmail || validTelegram : validEmail;
   const invalidHandle=(kind==='guest'||Boolean(handle))&&!/^@?[A-Za-z0-9_]{1,15}$/.test(handle);
   const sponsor = kind === 'sponsor' ? data as SponsorInquiry : null;
   const invalidSponsor = sponsor && !validWebsite(sponsor.website.trim());
-  if (!data.name.trim() || data.name.length>100 || invalidHandle || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim()) || data.email.length>254 || !data.project.trim() || data.project.length>160 || !data.message.trim() || data.message.length>3000 || invalidSponsor) return { ok:false, message:'Please complete the required fields with valid details.' };
-  const payload: Record<string, string> = {name:data.name.trim(),'X handle':handle,email:data.email.trim(),project:data.project.trim(),message:data.message.trim(),_subject:kind==='sponsor'?'CR2: Partnership enquiry':'CR2: Guest spot request',_template:'table',_honey:''};
+  const invalidDay = showDay !== '' && !showDays.includes(showDay);
+  if (!data.name.trim() || data.name.length>100 || invalidHandle || !validContact || contact.length>254 || !data.project.trim() || data.project.length>160 || !data.message.trim() || data.message.length>3000 || invalidSponsor || invalidDay) return { ok:false, message:'Please complete the required fields with valid details.' };
+  const payload: Record<string, string> = {name:data.name.trim(),'X handle':handle,email:contact,project:data.project.trim(),message:data.message.trim(),_subject:kind==='sponsor'?'CR2: Partnership enquiry':'CR2: Guest spot request',_template:'table',_honey:''};
+  if (showDay) payload['Preferred show day'] = showDay;
   if (sponsor) payload.website = sponsor.website.trim();
   const controller = new AbortController();
   const timeout = setTimeout(()=>controller.abort(),15000);

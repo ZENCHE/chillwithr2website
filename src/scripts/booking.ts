@@ -49,7 +49,7 @@ document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach(form =
     const result = await send(form.dataset.endpoint, {
       name: value('name'), xHandle: value('xHandle'), email: value('email'),
       project: value('project'), message: value('message'), honey: value('_honey'),
-      website: value('website')
+      website: value('website'), showDay: value('showDay')
     });
     sending = false;
     fields.disabled = false;

@@ -32,7 +32,7 @@ ${permanentGuests.map(g=>`- [${g.name}](https://x.com/${g.handle}), @${g.handle}
 
 ## Guest appearances
 
-${bookingEndpoint ? `Guest requests are open through the [booking form](${SITE_URL}/#guest-spot). The form asks for name, X handle, email, project and message. A request is not a confirmed booking.` : 'Guest bookings are opening soon. The request form is currently closed and does not collect submissions.'}
+${bookingEndpoint ? `Guest requests are open through the [booking form](${SITE_URL}/book/). The form asks for name, project or company, X handle, email or Telegram, preferred show day and what you want to talk about. A request is not a confirmed booking.` : 'Guest bookings are opening soon. The request form is currently closed and does not collect submissions.'}
 
 ## Partnerships
 
@@ -43,6 +43,7 @@ Put your brand in front of founders, investors and builders. [See the Partners p
 - [Every episode](${SITE_URL}/episodes/)
 - [Next live show](${SITE_URL}/live/)
 - [Join the CR2 community](${SITE_URL}/community/)
+- [Book a spot](${SITE_URL}/book/)
 - [Partner with CR2: audience, reach and formats](${SITE_URL}/partners/)
 - [CR2 on X](https://x.com/chillwithr2)
 - [Subscribe on YouTube](${YOUTUBE_SUBSCRIBE})
@@ -102,6 +103,19 @@ Canonical page: ${SITE_URL}/live/
 While the show is on (Tuesday and Thursday, 14:45 to 17:00 UTC), open the livestream: ${LIVE_STREAM_URL}
 
 At any other time, watch the latest episode from ${SITE_URL}/episodes/.
+
+- [CR2 homepage](${SITE_URL}/)
+- [Every episode](${SITE_URL}/episodes/)
+`;
+export const bookMarkdown=()=>`# Book a spot
+
+> Book a guest spot on Chill with R2. Guest slots are live every Tuesday and Thursday at 15:20 UTC.
+
+Canonical page: ${SITE_URL}/book/
+
+Come on the show. Join the lineup of guests. Guest slots are every Tuesday and Thursday at 15:20 UTC, a 20 to 30 minute segment.
+
+${bookingEndpoint ? `The booking request form is open. It asks for your name, project or company, X handle, email or Telegram, preferred show day (Tuesday, Thursday, or either), and what you want to talk about. We review every request and reply with a booking link if it is a fit. A request is not a confirmed booking.` : 'Guest bookings are opening soon. The request form is currently closed and does not collect submissions.'}
 
 - [CR2 homepage](${SITE_URL}/)
 - [Every episode](${SITE_URL}/episodes/)

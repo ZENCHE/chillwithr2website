@@ -31,6 +31,22 @@ test('non-JSON, rate limiting and connection failures are retryable failures',as
   for(const fetcher of replies)assert.equal((await sendGuestRequest(endpoint,request,fetcher)).ok,false);
 });
 
+test('a guest request can use a telegram contact and a show day',async()=>{
+  let sent;
+  const data={...request,email:'@telegram',showDay:'Either'};
+  const result=await sendGuestRequest(endpoint,data,async(_url,options)=>{
+    sent=JSON.parse(options.body);
+    return new Response(JSON.stringify({success:true}));
+  });
+  assert.equal(result.ok,true);
+  assert.equal(sent.email,'@telegram');
+  assert.equal(sent['Preferred show day'],'Either');
+  assert.equal(sent._subject,'CR2: Guest spot request');
+});
+test('an unknown show day is rejected',async()=>{
+  const noFetch=()=>{throw new Error('Must not call the network');};
+  assert.equal((await sendGuestRequest(endpoint,{...request,showDay:'Monday'},noFetch)).ok,false);
+});
 test('sponsorship accepts an optional X handle and uses its own subject',async()=>{
   let sent;
   const result=await sendSponsorInquiry(endpoint,{...request,xHandle:'',website:''},async(url,options)=>{

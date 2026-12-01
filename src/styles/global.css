@@ -195,6 +195,7 @@ a {
   align-items: center;
   min-height: 44px;
   color: #cbc2d3;
+  white-space: nowrap;
   transition: color 0.2s;
 }
 .header nav a:hover {
@@ -1395,7 +1396,7 @@ h2 > span {
 .socials a:hover, .socials a:focus-visible { color:var(--green); border-color:var(--green); background:#ffffff10; }
 @media (max-width: 700px) {
   .header { flex-wrap: wrap; height: auto; min-height: 80px; padding-block: 8px; row-gap: 4px; }
-  .header nav { gap: 16px; }
+  .header nav { flex-wrap: wrap; justify-content: flex-end; gap: 0 16px; max-width: 100%; }
   .socials { flex: 1 0 100%; justify-content: flex-end; gap: 8px; padding-bottom: 4px; }
   .socials a { width: 44px; height: 44px; border: 1px solid #ffffff40; background: #22192a66; }
   .socials svg { width: 16px; height: 16px; }
