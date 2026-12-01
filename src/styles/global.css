@@ -195,6 +195,7 @@ a {
   align-items: center;
   min-height: 44px;
   color: #cbc2d3;
+  white-space: nowrap;
   transition: color 0.2s;
 }
 .header nav a:hover {
@@ -267,8 +268,9 @@ h1 > span {
   color: #bbb1c6;
   margin: 0 0 12px;
 }
+.intro-dek,
 .intro-body {
-  margin: 0 0 18px;
+  margin-bottom: 18px;
 }
 .intro-when {
   margin: 0 0 18px;
@@ -735,6 +737,15 @@ h2 > span {
 .enhanced:not(.motion-off) .halo-wide {
   animation: warmup 1.1s ease-out both;
 }
+/* Hero sign stroke is #FFF0FB, with a 7px tight halo and a 28px wide halo behind the sharp artwork. */
+@keyframes sign-float {
+  from {
+    transform: rotate(var(--board-tilt, 0deg)) translate3d(0, 0, 0);
+  }
+  to {
+    transform: rotate(var(--board-tilt, 0deg)) translate3d(0, -7px, 0);
+  }
+}
 @media (min-width: 1600px) {
   .hero-content {
     min-height: 650px;
@@ -1127,6 +1138,10 @@ h2 > span {
   .watch:hover .watch-icon {
     transform: none;
   }
+  .host-board,
+  .week-board {
+    animation: none;
+  }
 }
 
 /* Keep functional metadata legible at every viewport. Artwork labels are decorative. */
@@ -1247,9 +1262,7 @@ h2 > span {
   .intro-body {
     font-size: 15px;
   }
-  .intro-dek {
-    margin-bottom: 10px;
-  }
+  .intro-dek,
   .intro-body {
     margin-bottom: 22px;
   }
@@ -1272,6 +1285,11 @@ h2 > span {
   margin-top: 54px;
   border-top: 1px solid var(--line);
   padding-top: 26px;
+}
+.program-archive .program-list {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
 }
 .program-title {
   font-size: 22px;
@@ -1378,7 +1396,7 @@ h2 > span {
 .socials a:hover, .socials a:focus-visible { color:var(--green); border-color:var(--green); background:#ffffff10; }
 @media (max-width: 700px) {
   .header { flex-wrap: wrap; height: auto; min-height: 80px; padding-block: 8px; row-gap: 4px; }
-  .header nav { gap: 16px; }
+  .header nav { flex-wrap: wrap; justify-content: flex-end; gap: 0 16px; max-width: 100%; }
   .socials { flex: 1 0 100%; justify-content: flex-end; gap: 8px; padding-bottom: 4px; }
   .socials a { width: 44px; height: 44px; border: 1px solid #ffffff40; background: #22192a66; }
   .socials svg { width: 16px; height: 16px; }

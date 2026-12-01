@@ -21,7 +21,7 @@ export const sponsorEndpoint = sponsorshipContact.activated && /^[^\s@]+@[^\s@]+
   ? `https://formsubmit.co/ajax/${encodeURIComponent(sponsorshipContact.recipient)}` : '';
 
 // Change only when the corresponding page's content materially changes.
-export const pageDates = { home: '2026-12-01', partners: '2026-12-01', community: '2026-11-30', episodes: '2026-11-19', ycv: '2026-11-30', live: '2026-12-01' };
+export const pageDates = { home: '2026-12-01', partners: '2026-12-01', community: '2026-11-30', episodes: '2026-11-19', ycv: '2026-11-30', live: '2026-12-01', book: '2026-12-01' };
 
 // Green Feed's public site was still a construction page on 1 Dec 2026.
 // Keep the /go/greenfeed route, and hide every public card until this is true.
