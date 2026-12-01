@@ -48,10 +48,10 @@ export const existingPartners: ToolCardCopy[] = [
     id: 'mosh',
     eyebrow: 'EXISTING PARTNERS',
     title: 'Mosh',
-    body: 'A paid partner of Chill with R2.',
+    body: 'Powering Chill with R2.',
     button: 'Visit Mosh',
     href: goHref('mosh', 'existing_partners'),
-    disclosure: 'Sponsored by Mosh.'
+    disclosure: ''
   }
 ];
 

@@ -77,7 +77,7 @@ const schema = partnersSchema(title,description,portraits.map(guest=>({...guest,
                 <h3>{partner.title}</h3>
                 <p>{partner.body}</p>
                 <a class="about-primary" href={partner.href}>{partner.button} <Arrow /></a>
-                <p class="format-meta">{partner.disclosure}</p>
+                {partner.disclosure && <p class="format-meta">{partner.disclosure}</p>}
               </li>
             ))}
           </ul>

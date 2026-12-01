@@ -39,9 +39,13 @@ test('homepage has no tools strip and partners lists Mosh under Existing Partner
   const copy = readFileSync(new URL('../src/lib/monetization.ts', import.meta.url), 'utf8');
   assert.match(copy, /eyebrow: 'EXISTING PARTNERS'/);
   assert.match(copy, /title: 'Existing partners\.'/);
-  assert.match(copy, /title: 'Mosh'/);
-  assert.match(copy, /button: 'Visit Mosh'/);
-  assert.match(copy, /goHref\('mosh', 'existing_partners'\)/);
+  const partnersBlock = copy.slice(copy.indexOf('export const existingPartners'), copy.indexOf('export function toolCards'));
+  assert.match(partnersBlock, /title: 'Mosh'/);
+  assert.match(partnersBlock, /body: 'Powering Chill with R2\.'/);
+  assert.match(partnersBlock, /button: 'Visit Mosh'/);
+  assert.match(partnersBlock, /disclosure: ''/);
+  assert.match(partnersBlock, /goHref\('mosh', 'existing_partners'\)/);
+  assert.doesNotMatch(partnersBlock, /paid partner|Sponsored by Mosh/i);
 });
 
 test('go destinations are the confirmed December URLs', () => {

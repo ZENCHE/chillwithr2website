@@ -59,7 +59,7 @@ Chill with R2 goes live every Tuesday and Thursday with the founders and builder
 
 ## Existing partners
 
-${existingPartners.map(partner => `- [${partner.title}](${SITE_URL}${partner.href}): ${partner.body} ${partner.disclosure}`).join('\n')}
+${existingPartners.map(partner => `- [${partner.title}](${SITE_URL}${partner.href}): ${[partner.body, partner.disclosure].filter(Boolean).join(' ')}`).join('\n')}
 
 ## November 2026 snapshot
 
