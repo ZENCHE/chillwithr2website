@@ -1,0 +1,57 @@
+---
+import Header from '../components/Header.astro';
+import Seo from '../components/Seo.astro';
+import Arrow from '../components/Arrow.astro';
+import { basicSchema } from '../lib/seo';
+import { liveTitle, liveDescription } from '../lib/pages';
+import { episodes } from '../data';
+import { episodeHref } from '../lib/episode-pages';
+import { LIVE_STREAM_URL } from '../site-config';
+import '@fontsource-variable/fredoka';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import '../styles/about.css';
+import '../styles/tools.css';
+
+const latest = episodes[0];
+const latestHref = episodeHref(latest) ?? '/episodes/';
+const title = liveTitle;
+const description = liveDescription;
+const schema = basicSchema('/live/', title, description, 'Live');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#15101d" />
+    <Seo {title} {description} path="/live/" {schema} markdown="/live.md" />
+  </head>
+  <body class="about-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="top"></div>
+    <Header active="none" />
+    <main id="main" class="wrap about-intro">
+      <div class="about-copy">
+        <p class="eyebrow"><span></span> NEXT LIVE SHOW</p>
+        <h1 id="live-title">Tuesday and Thursday, 15:00 UTC.</h1>
+        <p class="about-dek" id="live-when">Live every Tuesday and Thursday at 15:00 UTC. The next show is the following Tuesday or Thursday at 15:00 UTC.</p>
+        <div class="live-clock" aria-hidden="true">
+          <span><b id="live-d">0</b><small>Days</small></span>
+          <span><b id="live-h">00</b><small>Hours</small></span>
+          <span><b id="live-m">00</b><small>Minutes</small></span>
+          <span><b id="live-s">00</b><small>Seconds</small></span>
+        </div>
+        <div class="live-actions">
+          <a class="about-primary sponsor-cta" href={latestHref}>Latest episode <Arrow /></a>
+          <a class="text-link" href={LIVE_STREAM_URL} rel="noopener noreferrer">Open the livestream <Arrow /></a>
+        </div>
+        <noscript>
+          <p class="tools-foot">The countdown uses JavaScript. Both links above work without it. During Tuesday and Thursday from 14:45 to 17:00 UTC, open the livestream. At any other time, the latest episode is ready.</p>
+        </noscript>
+      </div>
+    </main>
+    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><p><a href="/episodes/">All episodes</a><small>CR2 is not affiliated with Robinhood Markets, Inc.</small></p><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
+  </body>
+</html>

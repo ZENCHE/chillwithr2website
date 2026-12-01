@@ -1,0 +1,69 @@
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.episode-shell { width: min(100% - 40px, 1328px); margin-inline: auto; }
+.tools-strip { padding: 28px 0 64px; }
+.tools-strip .eyebrow { margin-bottom: 12px; }
+.tools-sub, .tools-foot, .tools-intro { color: #c1b8ca; line-height: 1.6; }
+.tools-sub { margin: 14px 0 28px; max-width: 640px; }
+.tools-foot { margin: 22px 0 0; font-size: 14px; max-width: 720px; }
+.tools-page .about-intro { grid-template-columns: 1fr; }
+.tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.tool-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tool-card { min-width: 0; padding: 22px 22px 20px; border: 1px solid #ffffff24; border-radius: 12px; background: linear-gradient(160deg, #8b4dff14, transparent 70%), #1b1425; }
+.tool-card .eyebrow { margin-bottom: 12px; }
+.tool-card h2, .tool-card h3 { margin: 0 0 10px; font-size: 28px; font-weight: 500; letter-spacing: -0.04em; }
+.tool-card p { margin: 0; color: #c1b8ca; line-height: 1.55; }
+.tool-cta { margin-top: 18px; min-height: 44px; }
+.tool-disclosure { margin-top: 12px !important; color: var(--muted) !important; font-size: 13px; line-height: 1.5; }
+.code-chip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px !important; }
+.code-chip code { padding: 8px 12px; border: 1px solid #33e06a80; border-radius: 4px; color: var(--green); font: 14px/1.4 var(--mono); letter-spacing: 0.08em; }
+.code-copy { min-height: 44px; padding: 8px 14px; border: 1px solid #ffffff40; border-radius: 4px; background: transparent; color: var(--cream); cursor: pointer; }
+.episode-rail { display: grid; gap: 16px; margin: 28px 0; }
+.episode-rail .tool-card h2 { font-size: 22px; }
+.rail-links { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.rail-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.episode-b2b { margin: 8px 0 36px; padding-top: 8px; color: #c1b8ca; }
+.episode-b2b a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
+.live-clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 520px; margin: 28px 0; }
+.live-clock span { display: grid; justify-items: center; gap: 6px; padding: 14px 8px; border: 1px solid #ffffff24; border-radius: 10px; background: #1b1425; }
+.live-clock b { font-size: clamp(28px, 6vw, 42px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+.live-clock small { color: var(--muted); font: 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.live-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+.takeaway-stamps, .mentioned-links { list-style: none; margin: 0; padding: 0; }
+.takeaway-stamps li, .mentioned-links li { padding: 18px 0; border-top: 1px solid var(--line); }
+.takeaway-stamps a, .mentioned-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--green); font: 12px var(--mono); }
+.stamp-headline, .mentioned-links strong { display: block; margin-top: 4px; font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
+.stamp-summary, .mentioned-links p { margin: 8px 0 0; color: #c1b8ca; line-height: 1.55; }
+.stamp-speaker, .mention-cat { color: var(--muted); font: 12px var(--mono); }
+.episode-transcript { margin: 12px 0 28px; border-top: 1px solid var(--line); }
+.episode-transcript summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; cursor: pointer; list-style: none; font-size: 18px; }
+.episode-transcript summary::-webkit-details-marker { display: none; }
+.episode-transcript summary span { color: var(--green); }
+.episode-transcript pre { white-space: pre-wrap; font: 15px/1.6 var(--mono); color: #c1b8ca; margin: 0 0 20px; }
+.episode-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0 28px; }
+.episode-nav a { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-height: 72px; padding: 14px 16px; border: 1px solid #ffffff24; border-radius: 10px; }
+.episode-nav a + a { text-align: right; align-items: flex-end; }
+.episode-nav small { color: var(--muted); font: 11px var(--mono); letter-spacing: 0.08em; }
+.episode-nav strong { font-weight: 500; letter-spacing: -0.02em; }
+.proof-row { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0 0 36px; padding: 0; }
+.proof-row a { display: flex; flex-direction: column; gap: 4px; min-height: 72px; padding: 12px 0; border-top: 1px solid var(--line); }
+.proof-row strong { font-weight: 500; }
+.proof-row span { color: #c1b8ca; font-size: 14px; line-height: 1.45; }
+.permanent-blurb { display: grid; gap: 16px; margin: 0 0 28px; }
+.permanent-blurb p { margin: 0; color: #c1b8ca; line-height: 1.6; }
+.site-stats dd { white-space: normal; text-align: right; max-width: 62%; }
+.founding-line { margin: 0 0 26px; max-width: 560px; color: #c1b8ca; line-height: 1.6; }
+@media (min-width: 1180px) {
+  .episode-shell { display: grid; grid-template-columns: minmax(0, 1fr) 280px; column-gap: 40px; align-items: start; width: min(100% - 80px, 1328px); margin-inline: auto; }
+  .episode-rail { position: sticky; top: 24px; grid-column: 2; grid-row: 1; margin: 48px 0 0; align-self: start; }
+  .episode-main { grid-column: 1; grid-row: 1; min-width: 0; }
+  .episode-b2b { grid-column: 1 / -1; width: auto; margin-inline: 0; }
+}
+.episode-page .episode-main .wrap { width: auto; margin-inline: 0; }
+@media (max-width: 900px) {
+  .tool-grid, .tool-grid-two, .proof-row, .episode-nav { grid-template-columns: 1fr; }
+  .episode-nav a + a { text-align: left; align-items: flex-start; }
+  .tool-disclosure, .tools-foot, .founding-line, .permanent-blurb p { font-size: 16px; }
+}
+@media (max-width: 700px) {
+  .tool-card h3 { font-size: 24px; }
+}

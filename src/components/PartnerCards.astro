@@ -1,0 +1,51 @@
+---
+import Arrow from './Arrow.astro';
+import { goHref } from '../lib/go-links';
+import { SHOW_GREENFEED_CARD } from '../site-config';
+interface Props { variant: 'home' | 'tools'; refSlug: string }
+const { variant, refSlug } = Astro.props;
+const home = variant === 'home';
+const mosh = goHref('mosh', refSlug);
+const nansen = goHref('nansen', refSlug);
+const greenfeed = goHref('greenfeed', refSlug);
+---
+<div class:list={['tool-grid', { 'tool-grid-two': !SHOW_GREENFEED_CARD }]}>
+  <article class="tool-card">
+    <p class="eyebrow">Paid partner</p>
+    <h3>Mosh</h3>
+    <p>{home ? 'A paid partner of Chill with R2.' : 'Mosh is a paid partner of Chill with R2. Visit the official Mosh site to learn more.'}</p>
+    <a class="about-primary tool-cta" href={mosh}>Visit Mosh <Arrow /></a>
+    <p class="tool-disclosure">{home ? 'Sponsored by Mosh.' : 'Sponsored by Mosh. Mosh is a paid partner.'}</p>
+  </article>
+  <article class="tool-card">
+    <p class="eyebrow">Referral partner</p>
+    <h3>Nansen</h3>
+    <p>{home ? "Use code R2D2ZEN with R2D2's referral link." : "Open Nansen with R2D2's referral link. Use code R2D2ZEN when you sign up."}</p>
+    {!home && (
+      <p class="code-chip"><span class="visually-hidden">Referral code</span><code id="nansen-code">R2D2ZEN</code><button type="button" class="code-copy" data-copy="R2D2ZEN">Copy code</button></p>
+    )}
+    <a class="about-primary tool-cta" href={nansen}>Open Nansen <Arrow /></a>
+    <p class="tool-disclosure">{home ? 'Referral link. If you sign up through this link, R2D2 may earn a fee.' : 'Referral link. If you sign up through this link, R2D2 may earn a fee. This is not financial advice.'}</p>
+  </article>
+  {SHOW_GREENFEED_CARD && (
+    <article class="tool-card">
+      <p class="eyebrow">From the CR2 team</p>
+      <h3>Green Feed</h3>
+      <p>{home ? 'Money apps, offers, referrals and tools, explained in plain English.' : 'Green Feed is a comparison site for money apps, offers, referrals and tools, explained in plain English.'}</p>
+      <a class="about-primary tool-cta" href={greenfeed}>Open Green Feed <Arrow /></a>
+      <p class="tool-disclosure">{home ? 'Some links are referrals. We may earn a reward if you use them.' : 'Some Green Feed links are referrals, and we may earn a reward if you use them. This is research, not financial advice.'}</p>
+    </article>
+  )}
+</div>
+{!home && (
+  <script is:inline>
+    document.querySelectorAll('[data-copy]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var value = button.getAttribute('data-copy') || '';
+        var done = function () { button.textContent = 'Copied'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(done);
+        else done();
+      });
+    });
+  </script>
+)}

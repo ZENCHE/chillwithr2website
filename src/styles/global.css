@@ -834,10 +834,10 @@ h2 > span {
     margin-bottom: 18px;
   }
   h1 {
-    font-size: clamp(68px, 14.7vw, 100px);
+    font-size: clamp(46px, 12vw, 60px);
     line-height: 0.94;
     letter-spacing: -0.065em;
-    margin-bottom: 22px;
+    margin-bottom: 16px;
   }
   .intro-dek,
   .intro-body {
@@ -865,11 +865,13 @@ h2 > span {
     font-size: 9px;
   }
   .sign-stage {
-    margin: -20px -25px -12px;
-    width: calc(100% + 50px);
-    max-width: 600px;
+    margin: 12px 0 0;
+    width: 100%;
+    max-width: 420px;
     align-self: center;
   }
+  .sign-halo { display: none; }
+  .hero-actions .text-link { white-space: normal; }
   .sign {
     max-width: 600px;
     aspect-ratio: 820/620;
@@ -1325,6 +1327,8 @@ h2 > span {
   .program-row a {
     grid-template-columns: 56px 1fr 20px;
     gap: 4px 12px;
+    min-height: 44px;
+    align-items: center;
   }
   .program-row time {
     grid-column: 2;

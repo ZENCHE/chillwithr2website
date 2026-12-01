@@ -31,20 +31,30 @@ test('non-JSON, rate limiting and connection failures are retryable failures',as
   for(const fetcher of replies)assert.equal((await sendGuestRequest(endpoint,request,fetcher)).ok,false);
 });
 
+const sponsor={...request,xHandle:'',website:'',interest:'Livestream segment',start:''};
 test('sponsorship accepts an optional X handle and uses its own subject',async()=>{
   let sent;
-  const result=await sendSponsorInquiry(endpoint,{...request,xHandle:''},async(url,options)=>{
+  const result=await sendSponsorInquiry(endpoint,sponsor,async(url,options)=>{
     assert.equal(url,endpoint);
     sent=JSON.parse(options.body);
     return new Response(JSON.stringify({success:true}));
   });
   assert.equal(result.ok,true);
-  assert.equal(sent._subject,'CR2: Partnership inquiry');
+  assert.equal(sent._subject,'CR2: Partnership enquiry');
   assert.equal(sent.project,request.project);
   assert.equal(sent['X handle'],'');
+  assert.equal(sent['What are you interested in?'],'Livestream segment');
+  assert.equal(sent['When would you like to start?'],'');
 });
 test('sponsorship stays closed without an endpoint and validates supplied handles',async()=>{
   const noFetch=()=>{throw new Error('Must not call the network');};
-  assert.equal((await sendSponsorInquiry('',request,noFetch)).ok,false);
-  assert.equal((await sendSponsorInquiry(endpoint,{...request,xHandle:'not valid'},noFetch)).ok,false);
+  assert.equal((await sendSponsorInquiry('',sponsor,noFetch)).ok,false);
+  assert.equal((await sendSponsorInquiry(endpoint,{...sponsor,xHandle:'not valid'},noFetch)).ok,false);
+  assert.equal((await sendSponsorInquiry(endpoint,{...sponsor,interest:'A budget'},noFetch)).ok,false);
+  assert.equal((await sendSponsorInquiry(endpoint,{...sponsor,website:'javascript:alert(1)'},noFetch)).ok,false);
+  assert.equal((await sendSponsorInquiry('https://example.org/inbox',sponsor,noFetch)).ok,false);
+});
+test('an unconfigured https endpoint never sends a partnership enquiry',async()=>{
+  const noFetch=()=>{throw new Error('Must not call the network');};
+  assert.equal((await sendSponsorInquiry('https://analytics.example/partner',sponsor,noFetch)).ok,false);
 });

@@ -1,0 +1,32 @@
+---
+import { goHref } from '../lib/go-links';
+import { SHOW_GREENFEED_CARD } from '../site-config';
+interface Props { refSlug: string }
+const { refSlug } = Astro.props;
+---
+<aside class="episode-rail" aria-label="Partners and tools">
+  <article class="tool-card">
+    <p class="eyebrow">Paid partner</p>
+    <h2>Mosh</h2>
+    <p>Mosh is a paid partner of this show.</p>
+    <a class="about-primary tool-cta" href={goHref('mosh', refSlug)}>Visit Mosh</a>
+    <p class="tool-disclosure">Sponsored by Mosh.</p>
+  </article>
+  <article class="tool-card">
+    <h2>Tools mentioned</h2>
+    <p>See the tools we mention on CR2, including referral offers.</p>
+    <ul class="rail-links">
+      <li>
+        <a href={goHref('nansen', refSlug)}>Open Nansen</a>
+        <p class="tool-disclosure">Referral link. If you sign up through this link, R2D2 may earn a fee.</p>
+      </li>
+      <li><a href="/tools/">See all tools</a></li>
+      {SHOW_GREENFEED_CARD && (
+        <li>
+          <a href={goHref('greenfeed', refSlug)}>Open Green Feed</a>
+          <p class="tool-disclosure">Some Green Feed links are referrals, and we may earn a reward if you use them.</p>
+        </li>
+      )}
+    </ul>
+  </article>
+</aside>

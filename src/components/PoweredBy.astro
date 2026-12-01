@@ -1,0 +1,7 @@
+---
+import Arrow from './Arrow.astro';
+import { goHref } from '../lib/go-links';
+interface Props { refSlug: string }
+const { refSlug } = Astro.props;
+---
+<span class="footer-powered">Powered by <a href={goHref('mosh', refSlug)} target="_blank" rel="noopener noreferrer">Mosh <Arrow /></a>. Mosh is a paid partner.</span>

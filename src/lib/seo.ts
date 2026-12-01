@@ -40,6 +40,10 @@ const breadcrumb=(path:string,crumbs:Crumb[])=>({'@type':'BreadcrumbList','@id':
 const webPage=(type:string,path:string,title:string,description:string,extra:Record<string,unknown>={})=>({'@type':type,'@id':absolute(path+'#webpage'),url:absolute(path),name:title,description,inLanguage:'en',isPartOf:{'@id':WEBSITE_ID},about:{'@id':ORG_ID},primaryImageOfPage:{'@type':'ImageObject',url:SOCIAL_IMAGE},breadcrumb:{'@id':absolute(path+'#breadcrumbs')},...extra});
 const graph=(nodes:unknown[],seriesNode:Record<string,unknown>=series)=>({'@context':'https://schema.org','@graph':[organization,website,...hostPeople,...regularPeople,seriesNode,...nodes]});
 
+export function basicSchema(path:string,title:string,description:string,crumb:string){
+  const crumbs=[{name:'CR2',path:'/'},{name:crumb,path}];
+  return graph([webPage('WebPage',path,title,description),breadcrumb(path,crumbs)]);
+}
 export function homeSchema(title:string,description:string){const crumbs=[{name:'CR2',path:'/'}];return graph([webPage('WebPage','/',title,description,{mainEntity:{'@id':SERIES_ID}}),breadcrumb('/',crumbs)]);}
 export function partnersSchema(title:string,description:string,people:Array<{name:string;handle:string;role:string;image:string}>){
   const crumbs=[{name:'CR2',path:'/'},{name:'Partners',path:'/partners/'}];

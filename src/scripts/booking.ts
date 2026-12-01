@@ -1,4 +1,5 @@
 import { sendGuestRequest, sendSponsorInquiry } from './booking-request';
+import { bookingEndpoint, partnerFormEndpoint } from '../site-config';
 
 document.querySelectorAll<HTMLDialogElement>('[data-contact-dialog]').forEach(dialog => {
   let opener: HTMLElement | null = null;
@@ -33,23 +34,29 @@ document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach(form =
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (sending || !form.dataset.endpoint || !form.reportValidity()) return;
+    const endpoint = sponsor ? partnerFormEndpoint : (bookingEndpoint || form.dataset.endpoint || '');
+    if (sending || !endpoint || !form.reportValidity()) return;
     const values = new FormData(form);
     const value = (key: string) => String(values.get(key) ?? '');
     sending = true;
     fields.disabled = true;
     form.setAttribute('aria-busy', 'true');
-    feedback.textContent = sponsor ? 'Sending your partnership inquiry…' : 'Sending your guest request…';
+    feedback.textContent = sponsor ? 'Sending your partnership enquiry…' : 'Sending your guest request…';
     const submitLabelEl = submit.querySelector<HTMLElement>('[data-submit-text]');
     const submitArrow = submit.querySelector<HTMLElement>('.icon-arrow');
     if (submitLabelEl) submitLabelEl.textContent = 'Sending…';
     else submit.textContent = 'Sending…';
     if (submitArrow) submitArrow.hidden = true;
-    const send = sponsor ? sendSponsorInquiry : sendGuestRequest;
-    const result = await send(form.dataset.endpoint, {
-      name: value('name'), xHandle: value('xHandle'), email: value('email'),
-      project: value('project'), message: value('message'), honey: value('_honey')
-    });
+    const result = sponsor
+      ? await sendSponsorInquiry(endpoint, {
+          name: value('name'), xHandle: value('xHandle'), email: value('email'),
+          project: value('project'), message: value('message'), honey: value('_honey'),
+          website: value('website'), interest: value('interest'), start: value('start'),
+        })
+      : await sendGuestRequest(endpoint, {
+          name: value('name'), xHandle: value('xHandle'), email: value('email'),
+          project: value('project'), message: value('message'), honey: value('_honey'),
+        });
     sending = false;
     fields.disabled = false;
     form.removeAttribute('aria-busy');
