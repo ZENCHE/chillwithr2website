@@ -108,7 +108,6 @@ ${toolsIntro}
 ${toolsFooterLine}
 
 - [Mosh](${SITE_URL}/go/mosh): Mosh is a paid partner of Chill with R2.
-- [Nansen](${SITE_URL}/go/nansen): referral link. Code R2D2ZEN. If you sign up through this link, R2D2 may earn a fee.
 
 This is research, not financial advice.
 

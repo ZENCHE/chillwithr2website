@@ -5,7 +5,6 @@ export const BOT_RE = /bot|crawler|spider|slurp|facebookexternalhit|twitterbot|d
 
 export const GO_DESTINATIONS: Record<string, string> = {
   mosh: 'https://mosh.trade',
-  nansen: 'https://nsn.ai/R2D2zen',
   greenfeed: 'https://greenfeedhq.com',
   youtube: 'https://www.youtube.com/@chillwithr2official',
   spotify: 'https://open.spotify.com/show/5JWjx7TDqlVgUEwuuccipa',

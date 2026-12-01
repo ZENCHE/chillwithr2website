@@ -7,19 +7,13 @@ export interface GoRoute {
   disclosure: string;
 }
 
-// Destinations confirmed 1 Dec 2026. Nansen stays on the short link, never the expanded app URL.
+// Destinations confirmed 1 Dec 2026.
 export const goRoutes: Record<string, GoRoute> = {
   mosh: {
     slug: 'mosh',
     destination: goTargets.mosh,
     label: 'Mosh',
     disclosure: 'Mosh is a paid partner.'
-  },
-  nansen: {
-    slug: 'nansen',
-    destination: goTargets.nansen,
-    label: 'Nansen',
-    disclosure: 'Referral link. If you sign up through this link, R2D2 may earn a fee.'
   },
   greenfeed: {
     slug: 'greenfeed',

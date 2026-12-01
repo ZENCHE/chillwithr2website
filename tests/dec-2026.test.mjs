@@ -17,19 +17,17 @@ test('homepage description is 140 to 155 characters and does not name a platform
   assert.doesNotMatch(SITE_DESCRIPTION, /YouTube|Spotify|TikTok/i);
 });
 
-test('tools copy hides Green Feed and keeps the approved Nansen and Mosh lines', () => {
+test('tools copy hides Green Feed and keeps the Mosh paid partner line', () => {
   assert.equal(SHOW_GREENFEED_CARD, false);
   const copy = readFileSync(new URL('../src/lib/monetization.ts', import.meta.url), 'utf8');
   assert.equal(banned.test(copy), false);
   assert.match(copy, /card\.id !== 'greenfeed'/);
-  assert.match(copy, /R2D2ZEN/);
   assert.match(copy, /Mosh is a paid partner of Chill with R2/);
   assert.doesNotMatch(copy, /fee discount|airdrop|monthly fee|#ad/i);
 });
 
 test('go destinations are the confirmed December URLs', () => {
   assert.equal(goTargets.mosh, 'https://mosh.trade');
-  assert.equal(goTargets.nansen, 'https://nsn.ai/R2D2zen');
   assert.equal(goTargets.greenfeed, 'https://greenfeedhq.com');
   assert.equal(goTargets.youtube, 'https://www.youtube.com/@chillwithr2official');
   assert.equal(goTargets.spotify, 'https://open.spotify.com/show/5JWjx7TDqlVgUEwuuccipa');

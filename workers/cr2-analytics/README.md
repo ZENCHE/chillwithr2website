@@ -19,7 +19,7 @@ It does not store IP addresses, cookies, full query strings, or full User-Agent 
 ## Routes
 
 - `POST /` accepts a JSON beacon (`text/plain` or JSON). Responds `204`.
-- `GET /go/mosh`, `/go/nansen`, `/go/greenfeed`, `/go/youtube`, `/go/spotify`, `/go/x` return `302` with `Cache-Control: no-store` and `Referrer-Policy: no-referrer-when-downgrade`.
+- `GET /go/mosh`, `/go/greenfeed`, `/go/youtube`, `/go/spotify`, and `/go/x` return `302` with `Cache-Control: no-store` and `Referrer-Policy: no-referrer-when-downgrade`.
 - `GET /live` during Tuesday and Thursday 14:45 to 17:00 UTC returns `302` to `https://x.com/chillwithr2` and logs `live_redirect`.
 - If `ORIGIN` is set, other GETs are proxied there and logged as pageviews.
 

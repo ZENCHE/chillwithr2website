@@ -5,7 +5,7 @@ interface Props { variant: 'page' | 'strip'; }
 const { variant } = Astro.props;
 const cards = toolCards(variant);
 ---
-<div class:list={['tools-grid', { 'is-two': cards.length === 2 }]}>
+<div class:list={['tools-grid', { 'is-one': cards.length === 1, 'is-two': cards.length === 2 }]}>
   {cards.map((card) => (
     <article class="tool-card">
       <p class="eyebrow">{card.eyebrow}</p>

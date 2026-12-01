@@ -2,7 +2,7 @@ import { SHOW_GREENFEED_CARD } from '../site-config';
 import { goHref } from './go';
 
 export interface ToolCardCopy {
-  id: 'mosh' | 'nansen' | 'greenfeed';
+  id: 'mosh' | 'greenfeed';
   eyebrow: string;
   title: string;
   body: string;
@@ -20,17 +20,6 @@ const moshPage: ToolCardCopy = {
   button: 'Visit Mosh',
   href: goHref('mosh', 'tools'),
   disclosure: 'Sponsored by Mosh. Mosh is a paid partner.'
-};
-
-const nansenPage: ToolCardCopy = {
-  id: 'nansen',
-  eyebrow: 'Referral partner',
-  title: 'Nansen',
-  body: "Open Nansen with R2D2's referral link. Use code R2D2ZEN when you sign up.",
-  button: 'Open Nansen',
-  href: goHref('nansen', 'tools'),
-  disclosure: 'Referral link. If you sign up through this link, R2D2 may earn a fee. This is not financial advice.',
-  code: 'R2D2ZEN'
 };
 
 const greenfeedPage: ToolCardCopy = {
@@ -53,17 +42,6 @@ const moshStrip: ToolCardCopy = {
   disclosure: 'Sponsored by Mosh.'
 };
 
-const nansenStrip: ToolCardCopy = {
-  id: 'nansen',
-  eyebrow: 'Referral partner',
-  title: 'Nansen',
-  body: "Use code R2D2ZEN with R2D2's referral link.",
-  button: 'Open Nansen',
-  href: goHref('nansen', 'home_strip'),
-  disclosure: 'Referral link. If you sign up through this link, R2D2 may earn a fee.',
-  code: 'R2D2ZEN'
-};
-
 const greenfeedStrip: ToolCardCopy = {
   id: 'greenfeed',
   eyebrow: 'From the CR2 team',
@@ -81,8 +59,8 @@ export const toolsFooterLine = 'Paid partners and referral links are labelled in
 
 export function toolCards(variant: 'page' | 'strip'): ToolCardCopy[] {
   const cards = variant === 'page'
-    ? [moshPage, nansenPage, greenfeedPage]
-    : [moshStrip, nansenStrip, greenfeedStrip];
+    ? [moshPage, greenfeedPage]
+    : [moshStrip, greenfeedStrip];
   return SHOW_GREENFEED_CARD ? cards : cards.filter((card) => card.id !== 'greenfeed');
 }
 
@@ -98,10 +76,7 @@ export function railCopy(ref: string) {
     },
     tools: {
       title: 'Tools mentioned',
-      body: 'See the tools we mention on CR2, including referral offers.',
-      nansenLabel: 'Open Nansen',
-      nansenHref: goHref('nansen', ref),
-      nansenDisclosure: 'Referral link. If you sign up through this link, R2D2 may earn a fee.',
+      body: 'See the tools we mention on CR2.',
       toolsLabel: 'See all tools',
       toolsHref: '/tools/',
       greenfeedLabel: 'Open Green Feed',

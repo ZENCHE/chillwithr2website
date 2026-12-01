@@ -16,8 +16,6 @@ const rail = railCopy(refCode);
   <article class="rail-card">
     <h2>{rail.tools.title}</h2>
     <p>{rail.tools.body}</p>
-    <a class="rail-link" href={rail.tools.nansenHref}>{rail.tools.nansenLabel} <Arrow /></a>
-    <p class="tool-disclosure">{rail.tools.nansenDisclosure}</p>
     <a class="rail-link" href={rail.tools.toolsHref}>{rail.tools.toolsLabel} <Arrow /></a>
     {rail.tools.showGreenfeed && (
       <>
