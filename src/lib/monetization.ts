@@ -32,35 +32,31 @@ const greenfeedPage: ToolCardCopy = {
   disclosure: 'Some Green Feed links are referrals, and we may earn a reward if you use them. This is research, not financial advice.'
 };
 
-const moshStrip: ToolCardCopy = {
-  id: 'mosh',
-  eyebrow: 'Paid partner',
-  title: 'Mosh',
-  body: 'A paid partner of Chill with R2.',
-  button: 'Visit Mosh',
-  href: goHref('mosh', 'home_strip'),
-  disclosure: 'Sponsored by Mosh.'
-};
-
-const greenfeedStrip: ToolCardCopy = {
-  id: 'greenfeed',
-  eyebrow: 'From the CR2 team',
-  title: 'Green Feed',
-  body: 'Money apps, offers, referrals and tools, explained in plain English.',
-  button: 'Open Green Feed',
-  href: goHref('greenfeed', 'home_strip'),
-  disclosure: 'Some links are referrals. We may earn a reward if you use them.'
-};
-
 export const toolsTitle = 'Tools we mention on CR2 | Chill with R2';
 export const toolsDescription = 'Partners and tools mentioned on Chill with R2, with paid partners and referral links labelled in plain English. Not financial advice.';
 export const toolsIntro = 'These are the partners and tools we point to from Chill with R2. Paid partners and referral links are labelled in plain English. This is research, not financial advice. Read the official terms before you sign up.';
 export const toolsFooterLine = 'Paid partners and referral links are labelled in plain English. This is not financial advice.';
 
-export function toolCards(variant: 'page' | 'strip'): ToolCardCopy[] {
-  const cards = variant === 'page'
-    ? [moshPage, greenfeedPage]
-    : [moshStrip, greenfeedStrip];
+export const existingPartnersHeading = {
+  eyebrow: 'EXISTING PARTNERS',
+  title: 'Existing partners.',
+  intro: 'Brands already working with Chill with R2.'
+};
+
+export const existingPartners: ToolCardCopy[] = [
+  {
+    id: 'mosh',
+    eyebrow: 'EXISTING PARTNERS',
+    title: 'Mosh',
+    body: 'A paid partner of Chill with R2.',
+    button: 'Visit Mosh',
+    href: goHref('mosh', 'existing_partners'),
+    disclosure: 'Sponsored by Mosh.'
+  }
+];
+
+export function toolCards(): ToolCardCopy[] {
+  const cards = [moshPage, greenfeedPage];
   return SHOW_GREENFEED_CARD ? cards : cards.filter((card) => card.id !== 'greenfeed');
 }
 

@@ -11,7 +11,6 @@
 .code-chip { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 16px; padding: 0 14px; border: 1px solid #ffffff30; border-radius: 4px; background: #120e1b; }
 .code-chip code { font: 14px/1 var(--mono); letter-spacing: 0.08em; color: var(--green); }
 .tool-disclosure, .tools-footnote { color: var(--muted); font-size: 13px; line-height: 1.55; }
-.tools-more { margin: 22px 0 8px; }
 .tools-page .about-dek { max-width: 640px; }
 .live-intro { grid-template-columns: minmax(0, 760px); }
 .live-next, .live-count { margin: 0 0 12px; color: var(--green); font: 15px/1.5 var(--mono); }

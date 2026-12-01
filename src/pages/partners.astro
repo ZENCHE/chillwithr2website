@@ -7,7 +7,7 @@ import { partnersSchema } from '../lib/seo';
 import { partnersTitle, partnersDescription } from '../lib/pages';
 import { guestPortraits } from '../lib/guest-portraits';
 import { communities, episodes, guests } from '../data';
-import { audienceCopy, partnerHero, plainGuestRole, proofGuests } from '../lib/monetization';
+import { audienceCopy, existingPartners, existingPartnersHeading, partnerHero, plainGuestRole, proofGuests } from '../lib/monetization';
 import { goHref } from '../lib/go';
 import '@fontsource-variable/fredoka';
 import '@fontsource-variable/space-grotesk';
@@ -64,6 +64,23 @@ const schema = partnersSchema(title,description,portraits.map(guest=>({...guest,
               <div class="reach-stat"><strong>{guests.length}</strong><p>Guests on air<small>Founders, builders, investors and creators</small></p></div>
             </div>
           </div>
+        </section>
+        <section class="existing-partners wrap" aria-labelledby="existing-partners-title">
+          <div class="about-section-heading">
+            <p class="eyebrow">{existingPartnersHeading.eyebrow}</p>
+            <h2 id="existing-partners-title">{existingPartnersHeading.title}</h2>
+            <p>{existingPartnersHeading.intro}</p>
+          </div>
+          <ul class="format-grid">
+            {existingPartners.map((partner) => (
+              <li class="format-card violet existing-partner">
+                <h3>{partner.title}</h3>
+                <p>{partner.body}</p>
+                <a class="about-primary" href={partner.href}>{partner.button} <Arrow /></a>
+                <p class="format-meta">{partner.disclosure}</p>
+              </li>
+            ))}
+          </ul>
         </section>
         <section class="why-section wrap" aria-labelledby="why-title">
           <div class="about-section-heading"><p class="eyebrow">WHY PARTNER WITH CR2</p><h2 id="why-title">A live room for<br />crypto’s builders.</h2><p>Partners sit inside the conversation, not around it: live shows, recurring segments and clips shared across the hosts’ accounts and CR2’s communities.</p></div>

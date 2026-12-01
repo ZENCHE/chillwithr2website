@@ -7,7 +7,6 @@ import Seo from '../components/Seo.astro';
 import Arrow from '../components/Arrow.astro';
 import { homeSchema } from '../lib/seo';
 import { homeTitle, homeDescription } from '../lib/pages';
-import ToolCards from '../components/ToolCards.astro';
 import { goHref } from '../lib/go';
 import { permanentGuestPortraits } from '../lib/guest-portraits';
 import { episodeHref, replayLink } from '../lib/episode-pages';
@@ -15,9 +14,7 @@ import '@fontsource-variable/fredoka';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/global.css';
-import '../styles/about.css';
 import '../styles/episode.css';
-import '../styles/tools.css';
 
 const featured = episodes[0];
 const featuredPage = episodeHref(featured);
@@ -105,12 +102,6 @@ const schema = homeSchema(title,description);
             </ol>
           </div>
         </div>
-      </section>
-      <section class="tools-strip wrap" aria-labelledby="tools-strip-title">
-        <p class="eyebrow">TOOLS AND PARTNERS</p>
-        <h2 id="tools-strip-title">Tools we mention on the show.</h2>
-        <p class="tools-subline">Paid partners and referral links are labelled clearly.</p>
-        <ToolCards variant="strip" />
       </section>
       <GuestBooking />
       <Sponsorship />
