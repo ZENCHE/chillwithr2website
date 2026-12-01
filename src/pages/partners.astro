@@ -75,7 +75,7 @@ const schema = partnersSchema(title,description,portraits.map(guest=>({...guest,
         </section>
         <section class="formats-section" id="formats" aria-labelledby="formats-title">
           <div class="wrap">
-            <div class="about-section-heading"><p class="eyebrow">FORMATS</p><h2 id="formats-title">Where your brand shows up.</h2><p>Every format is hosted by Chill Pill and R2D2.</p></div>
+            <div class="about-section-heading"><p class="eyebrow">FORMATS</p><h2 id="formats-title">Where your brand shows up.</h2></div>
             <div class="format-grid">
               <article class="format-card violet"><p class="format-when">TUE + THU, 15:00 UTC</p><h3>On Air</h3><p>Live guest slots and recurring segments inside the show, putting your team and story directly in front of the audience.</p></article>
               <article class="format-card green"><p class="format-when">HANDS-ON</p><h3>Live product testing</h3><p>We use your product live on stream: real walkthroughs, on-air testing and direct feedback for your team.</p></article>
@@ -90,9 +90,6 @@ const schema = partnersSchema(title,description,portraits.map(guest=>({...guest,
               <h3>{audienceCopy.visitsTitle}</h3>
               <figure class="audience-map-figure">
                 <AudienceMap />
-                <ul class="audience-pills" aria-label="Main audience regions">
-                  {audienceCopy.regions.map((region) => <li>{region}</li>)}
-                </ul>
                 <figcaption class="about-note">{audienceCopy.caption}</figcaption>
               </figure>
             </div>

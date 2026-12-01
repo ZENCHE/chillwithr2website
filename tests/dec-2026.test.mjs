@@ -96,10 +96,14 @@ test('partners audience map and guest brands replace the old visit stats and pro
   assert.doesNotMatch(map, /https?:\/\//);
   assert.match(map, /<svg/);
   assert.equal(banned.test(brands), false);
-  assert.doesNotMatch(brands, /Nansen|Toon Protocol|M3LEE/i);
+  assert.doesNotMatch(brands, /Nansen|Toon Protocol|M3LEE|Ajla Capital|Heeboo|DeFi Dojo|UV/i);
   assert.match(data, /handle: 'mil_itia'/);
   assert.match(data, /handle: 'marcellovtv'/);
-  const required = ['Mosh', 'State of Blocks', 'Bubblemaps', 'Katana', 'Entropy Advisors', 'Mezzanine', 'PonderCorp', 'OpenSea', 'Blockworks', 'Clutch Markets / StonkBrokers', 'UV', 'DeFi Dojo', 'Zona', 'SlopCash', 'Umia Finance', 'AP Collective'];
+  assert.match(data, /handle: 'honey8bb'/);
+  assert.match(data, /handle: 'AndrewAsksHow'/);
+  assert.match(data, /handle: 'phtevenstrong'/);
+  assert.match(data, /handle: 'justinbebis'/);
+  const required = ['Mosh', 'State of Blocks', 'Bubblemaps', 'Katana', 'Entropy Advisors', 'Mezzanine', 'PonderCorp', 'OpenSea', 'Blockworks', 'Clutch Markets / StonkBrokers', 'Zona', 'SlopCash', 'Umia Finance', 'AP Collective'];
   for (const name of required) assert.match(brands, new RegExp(`name: '${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}'`));
   const entries = [...brands.matchAll(/guest: '([^']+)', mark: '([^']+)'/g)];
   assert.ok(entries.length >= required.length);
