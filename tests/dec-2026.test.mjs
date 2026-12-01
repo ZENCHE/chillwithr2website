@@ -17,41 +17,40 @@ test('homepage description is 140 to 155 characters and does not name a platform
   assert.doesNotMatch(SITE_DESCRIPTION, /YouTube|Spotify|TikTok/i);
 });
 
-test('tools copy hides Green Feed and keeps the Mosh partner line', () => {
+test('tools page is gone and Green Feed stays off the public pages', () => {
   assert.equal(SHOW_GREENFEED_CARD, false);
+  assert.equal(existsSync(new URL('../src/pages/tools.astro', import.meta.url)), false);
+  assert.equal(existsSync(new URL('../src/pages/tools/index.md.ts', import.meta.url)), false);
   const copy = readFileSync(new URL('../src/lib/monetization.ts', import.meta.url), 'utf8');
   assert.equal(banned.test(copy), false);
-  assert.match(copy, /card\.id !== 'greenfeed'/);
-  assert.match(copy, /Mosh is a partner of Chill with R2/);
-  assert.doesNotMatch(copy, /paid partner/i);
-  assert.doesNotMatch(copy, /fee discount|airdrop|monthly fee|#ad/i);
+  assert.match(copy, /goHref\('mosh', 'existing_partners'\)/);
+  assert.match(copy, /body: 'Powering Chill with R2\.'/);
+  assert.doesNotMatch(copy, /\/tools\/?|paid partner|fee discount|airdrop|monthly fee|#ad/i);
   assert.doesNotMatch(copy, /home_strip|TOOLS AND PARTNERS/);
 });
 
-test('rendered partner boilerplate on home, partners and tools does not say paid partner', () => {
+test('partner boilerplate on home and partners does not say paid partner', () => {
   const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
   const home = read('../src/pages/index.astro');
   const partners = read('../src/pages/partners.astro');
-  const tools = read('../src/pages/tools.astro');
+  const rail = read('../src/components/EpisodeRail.astro');
+  const episode = read('../src/pages/episodes/[slug]/index.astro');
+  const header = read('../src/components/Header.astro');
   const copy = read('../src/lib/monetization.ts');
   const pages = read('../src/lib/pages.ts');
   const discovery = read('../src/lib/discovery.ts');
   const go = read('../src/lib/go.ts');
   const llms = read('../src/pages/llms.txt.ts');
-  const rendered = [home, partners, tools, copy, pages, discovery, go, llms].join('\n');
+  const rendered = [home, partners, rail, episode, header, copy, pages, discovery, go, llms].join('\n');
   assert.doesNotMatch(rendered, /paid partner/i);
   assert.doesNotMatch(rendered, /\bpaid\b/i);
+  assert.doesNotMatch(rendered, /\/tools\/?(?!\.css)/);
+  assert.doesNotMatch(partners, /Tell us what you want to achieve/);
   assert.match(copy, /founding: 'Chill with R2 is powered by Mosh, our founding partner\. Other brands can partner with CR2 in formats that do not compete with Mosh\.'/);
-  assert.match(partners, /our founding partner\. Tell us what you want to achieve/);
-  assert.match(copy, /eyebrow: 'Partner'/);
-  assert.match(copy, /Mosh is a partner of Chill with R2\. Visit the official Mosh site to learn more\./);
-  assert.match(copy, /Partners and referral links are labelled in plain English/);
+  assert.match(partners, /Three steps to go live\./);
   assert.match(copy, /body: 'Powering Chill with R2\.'/);
   assert.match(go, /disclosure: 'Mosh is a partner\.'/);
-  assert.match(discovery, /Mosh is a partner of Chill with R2\./);
-  assert.doesNotMatch(home, /paid partner/i);
-  assert.doesNotMatch(partners, /paid partner/i);
-  assert.doesNotMatch(tools, /paid partner/i);
+  assert.match(copy, /goHref\('mosh', 'existing_partners'\)/);
 });
 
 test('homepage has no tools strip and partners lists Mosh under Existing Partners', () => {
@@ -68,7 +67,7 @@ test('homepage has no tools strip and partners lists Mosh under Existing Partner
   assert.match(copy, /title: 'Existing partners\.'/);
   assert.doesNotMatch(partners, /Brands already working with Chill with R2/);
   assert.doesNotMatch(copy, /Brands already working with Chill with R2/);
-  const partnersBlock = copy.slice(copy.indexOf('export const existingPartners'), copy.indexOf('export function toolCards'));
+  const partnersBlock = copy.slice(copy.indexOf('export const existingPartners'), copy.indexOf('export function railCopy'));
   assert.match(partnersBlock, /title: 'Mosh'/);
   assert.match(partnersBlock, /body: 'Powering Chill with R2\.'/);
   assert.match(partnersBlock, /button: 'Visit Mosh'/);
@@ -154,8 +153,8 @@ test('analytics points follow the cr2_web_events blob order and drop raw user ag
   assert.equal(isStaticAsset('/episodes/'), false);
   assert.equal(isBot('Mozilla/5.0 (compatible; Googlebot/2.1)'), true);
   const request = new Request('https://analytics.example/', { headers: { 'user-agent': 'Mozilla/5.0 (iPhone)', referer: 'https://t.co/abc' } });
-  const event = eventFromBeacon({ event_type: 'pageview', path: '/tools', utm_source: '@X', referer_host: 't.co' }, request);
-  assert.equal(event.path, '/tools/');
+  const event = eventFromBeacon({ event_type: 'pageview', path: '/partners', utm_source: '@X', referer_host: 't.co' }, request);
+  assert.equal(event.path, '/partners/');
   assert.equal(event.utm_source, 'x');
   assert.equal(event.device_type, 'mobile');
   assert.equal(JSON.stringify(event).includes('iPhone'), false);

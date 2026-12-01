@@ -2,7 +2,7 @@ import { episodes, hosts, guests, communities, permanentGuests, listedCommunityC
 import { ycv, ycvLongDate } from './ycv';
 import { episodePages, replayLink, type EpisodePage } from './episode-pages';
 import { SITE_URL, SITE_DESCRIPTION, YOUTUBE_SUBSCRIBE, bookingEndpoint, sponsorEndpoint, LIVE_STREAM_URL } from '../site-config';
-import { toolsDescription, toolsIntro, toolsFooterLine, audienceCopy, existingPartners, partnerHero, plainGuestRole } from './monetization';
+import { audienceCopy, existingPartners, partnerHero, plainGuestRole } from './monetization';
 export const xml=(value:string)=>value.replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]!));
 export const xmlResponse=(content:string)=>new Response('<?xml version="1.0" encoding="UTF-8"?>\n'+content,{headers:{'Content-Type':'application/xml; charset=utf-8'}});
 export const textResponse=(content:string,type='text/plain')=>new Response(content,{headers:{'Content-Type':`${type}; charset=utf-8`}});
@@ -42,7 +42,6 @@ Put your brand in front of founders, investors and builders. [See the Partners p
 
 - [Every episode](${SITE_URL}/episodes/)
 - [Next live show](${SITE_URL}/live/)
-- [Tools we mention](${SITE_URL}/tools/)
 - [Join the CR2 community](${SITE_URL}/community/)
 - [Partner with CR2: audience, reach and formats](${SITE_URL}/partners/)
 - [CR2 on X](https://x.com/chillwithr2)
@@ -97,25 +96,7 @@ Zona won the Open Category at the Arbitrum × Robinhood Chain Open House buildat
 ${sponsorEndpoint ? "Partnership inquiries are open." : "Partnership inquiries are opening soon; the form is currently closed and collects no details."} No rates, packages or audience guarantees are published. CR2 is not affiliated with Robinhood Markets, Inc.
 
 - [CR2 homepage](${SITE_URL}/)
-- [Tools we mention](${SITE_URL}/tools/)
 - [CR2 on X](https://x.com/chillwithr2)
-`;
-export const toolsMarkdown=()=>`# Tools we mention on CR2
-
-> ${toolsDescription}
-
-Canonical page: ${SITE_URL}/tools/
-
-${toolsIntro}
-
-${toolsFooterLine}
-
-- [Mosh](${SITE_URL}/go/mosh): Mosh is a partner of Chill with R2.
-
-This is research, not financial advice.
-
-- [CR2 homepage](${SITE_URL}/)
-- [Partner with CR2](${SITE_URL}/partners/)
 `;
 export const liveMarkdown=()=>`# Next live show
 

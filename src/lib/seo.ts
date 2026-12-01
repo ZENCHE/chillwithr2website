@@ -68,10 +68,6 @@ export function episodeSchema(page:EpisodePage){
   const own=found&&video?{...found,video:{'@id':videoId}}:found;
   return graph([...(own?[own]:[]),...(video?[video]:[]),webPage('WebPage',page.path,page.title,page.description,{mainEntity:{'@id':episodeId(page.number)},datePublished:page.episode.dateTime}),breadcrumb(page.path,crumbs)],seriesLite);
 }
-export function toolsSchema(title:string,description:string){
-  const crumbs=[{name:'CR2',path:'/'},{name:'Tools',path:'/tools/'}];
-  return graph([webPage('WebPage','/tools/',title,description),breadcrumb('/tools/',crumbs)]);
-}
 export function liveSchema(title:string,description:string){
   const crumbs=[{name:'CR2',path:'/'},{name:'Live',path:'/live/'}];
   return graph([webPage('WebPage','/live/',title,description),breadcrumb('/live/',crumbs)]);

@@ -1,4 +1,3 @@
-import { SHOW_GREENFEED_CARD } from '../site-config';
 import { goHref } from './go';
 
 export interface ToolCardCopy {
@@ -11,31 +10,6 @@ export interface ToolCardCopy {
   disclosure: string;
   code?: string;
 }
-
-const moshPage: ToolCardCopy = {
-  id: 'mosh',
-  eyebrow: 'Partner',
-  title: 'Mosh',
-  body: 'Mosh is a partner of Chill with R2. Visit the official Mosh site to learn more.',
-  button: 'Visit Mosh',
-  href: goHref('mosh', 'tools'),
-  disclosure: 'Sponsored by Mosh. Mosh is a partner.'
-};
-
-const greenfeedPage: ToolCardCopy = {
-  id: 'greenfeed',
-  eyebrow: 'From the CR2 team',
-  title: 'Green Feed',
-  body: 'Green Feed is a comparison site for money apps, offers, referrals and tools, explained in plain English.',
-  button: 'Open Green Feed',
-  href: goHref('greenfeed', 'tools'),
-  disclosure: 'Some Green Feed links are referrals, and we may earn a reward if you use them. This is research, not financial advice.'
-};
-
-export const toolsTitle = 'Tools we mention on CR2 | Chill with R2';
-export const toolsDescription = 'Partners and tools mentioned on Chill with R2. Partners and referral links are labelled in plain English. Not financial advice.';
-export const toolsIntro = 'These are the partners and tools we point to from Chill with R2. Partners and referral links are labelled in plain English. This is research, not financial advice. Read the official terms before you sign up.';
-export const toolsFooterLine = 'Partners and referral links are labelled in plain English. This is not financial advice.';
 
 export const existingPartnersHeading = {
   eyebrow: 'EXISTING PARTNERS',
@@ -54,11 +28,6 @@ export const existingPartners: ToolCardCopy[] = [
   }
 ];
 
-export function toolCards(): ToolCardCopy[] {
-  const cards = [moshPage, greenfeedPage];
-  return SHOW_GREENFEED_CARD ? cards : cards.filter((card) => card.id !== 'greenfeed');
-}
-
 export function railCopy(ref: string) {
   return {
     mosh: {
@@ -68,15 +37,6 @@ export function railCopy(ref: string) {
       button: 'Visit Mosh',
       href: goHref('mosh', ref),
       disclosure: 'Sponsored by Mosh.'
-    },
-    tools: {
-      title: 'Tools mentioned',
-      body: 'See the tools we mention on CR2.',
-      toolsLabel: 'See all tools',
-      toolsHref: '/tools/',
-      greenfeedLabel: 'Open Green Feed',
-      greenfeedHref: goHref('greenfeed', ref),
-      showGreenfeed: SHOW_GREENFEED_CARD
     },
     partnerLine: 'Want your brand on CR2? See how to partner with us.',
     partnerLabel: 'Partner with CR2',
