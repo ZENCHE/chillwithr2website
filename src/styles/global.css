@@ -736,6 +736,15 @@ h2 > span {
 .enhanced:not(.motion-off) .halo-wide {
   animation: warmup 1.1s ease-out both;
 }
+/* Hero sign stroke is #FFF0FB, with a 7px tight halo and a 28px wide halo behind the sharp artwork. */
+@keyframes sign-float {
+  from {
+    transform: rotate(var(--board-tilt, 0deg)) translate3d(0, 0, 0);
+  }
+  to {
+    transform: rotate(var(--board-tilt, 0deg)) translate3d(0, -7px, 0);
+  }
+}
 @media (min-width: 1600px) {
   .hero-content {
     min-height: 650px;
@@ -1127,6 +1136,10 @@ h2 > span {
   .episode:hover .art-number,
   .watch:hover .watch-icon {
     transform: none;
+  }
+  .host-board,
+  .week-board {
+    animation: none;
   }
 }
 
