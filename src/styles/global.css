@@ -268,7 +268,14 @@ h1 > span {
   margin: 0 0 12px;
 }
 .intro-body {
-  margin: 0 0 27px;
+  margin: 0 0 18px;
+}
+.intro-when {
+  margin: 0 0 18px;
+  color: var(--green);
+  font: 12px/1.5 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 .intro-dek strong {
   font-weight: 500;
@@ -864,10 +871,14 @@ h2 > span {
   .watch-meta {
     font-size: 9px;
   }
+  .intro-body { display: none; }
+  .intro-dek br { display: none; }
+  .hero-actions { flex-direction: column; align-items: flex-start; gap: 4px 0; }
+  .hero-actions .watch, .hero-actions .text-link { min-height: 48px; }
   .sign-stage {
-    margin: -20px -25px -12px;
-    width: calc(100% + 50px);
-    max-width: 600px;
+    margin: 8px auto 0;
+    width: 100%;
+    max-width: 420px;
     align-self: center;
   }
   .sign {

@@ -1,0 +1,47 @@
+---
+import Header from '../components/Header.astro';
+import Seo from '../components/Seo.astro';
+import Arrow from '../components/Arrow.astro';
+import ToolCards from '../components/ToolCards.astro';
+import { toolsSchema } from '../lib/seo';
+import { toolsTitle, toolsDescription, toolsIntro } from '../lib/monetization';
+import '@fontsource-variable/fredoka';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import '../styles/about.css';
+import '../styles/tools.css';
+
+const title = toolsTitle;
+const description = toolsDescription;
+const schema = toolsSchema(title, description);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#15101d" />
+    <Seo {title} {description} path="/tools/" {schema} markdown="/tools/index.md" />
+  </head>
+  <body class="about-page tools-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="top"></div>
+    <div class="about-opening">
+      <Header active="none" />
+      <main id="main">
+        <section class="about-intro wrap" aria-labelledby="tools-title">
+          <div class="about-copy">
+            <p class="eyebrow"><span></span> TOOLS</p>
+            <h1 id="tools-title">Tools we mention on CR2.</h1>
+            <p class="about-dek">{toolsIntro}</p>
+          </div>
+        </section>
+        <section class="wrap tools-strip" aria-label="Tools and partners">
+          <ToolCards variant="page" />
+        </section>
+      </main>
+    </div>
+    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><p><a href="/partners/">Partner with CR2 <Arrow /></a><small>CR2 is not affiliated with Robinhood Markets, Inc.</small></p><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
+  </body>
+</html>

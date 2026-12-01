@@ -1,0 +1,75 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { SITE_DESCRIPTION, SHOW_GREENFEED_CARD } from '../src/site-config.ts';
+import { goTargets } from '../src/lib/go-targets.ts';
+import { isLiveWindow, nextShowUtc } from '../src/lib/live-schedule.ts';
+import { toDataPoint, utmOrNone, isStaticAsset, isBot, eventFromBeacon } from '../workers/cr2-analytics/src/schema.ts';
+
+const banned = /[—–]|#ad|MHH Colony|TikTok|tiktok/i;
+
+test('homepage description is 140 to 155 characters and does not name a platform', () => {
+  assert.ok(SITE_DESCRIPTION.length >= 140 && SITE_DESCRIPTION.length <= 155, String(SITE_DESCRIPTION.length));
+  assert.equal(banned.test(SITE_DESCRIPTION), false);
+  assert.match(SITE_DESCRIPTION, /R2D2/);
+  assert.match(SITE_DESCRIPTION, /ChillPill/);
+  assert.match(SITE_DESCRIPTION, /15:00 UTC/);
+  assert.doesNotMatch(SITE_DESCRIPTION, /YouTube|Spotify|TikTok/i);
+});
+
+test('tools copy hides Green Feed and keeps the Mosh paid partner line', () => {
+  assert.equal(SHOW_GREENFEED_CARD, false);
+  const copy = readFileSync(new URL('../src/lib/monetization.ts', import.meta.url), 'utf8');
+  assert.equal(banned.test(copy), false);
+  assert.match(copy, /card\.id !== 'greenfeed'/);
+  assert.match(copy, /Mosh is a paid partner of Chill with R2/);
+  assert.doesNotMatch(copy, /fee discount|airdrop|monthly fee|#ad/i);
+});
+
+test('go destinations are the confirmed December URLs', () => {
+  assert.equal(goTargets.mosh, 'https://mosh.trade');
+  assert.equal(goTargets.greenfeed, 'https://greenfeedhq.com');
+  assert.equal(goTargets.youtube, 'https://www.youtube.com/@chillwithr2official');
+  assert.equal(goTargets.spotify, 'https://open.spotify.com/show/5JWjx7TDqlVgUEwuuccipa');
+  assert.equal(goTargets.x, 'https://x.com/chillwithr2');
+});
+
+test('live window is Tuesday and Thursday 14:45 to 17:00 UTC only', () => {
+  assert.equal(isLiveWindow(new Date('2026-12-01T14:44:00Z')), false);
+  assert.equal(isLiveWindow(new Date('2026-12-01T14:45:00Z')), true);
+  assert.equal(isLiveWindow(new Date('2026-12-03T16:59:00Z')), true);
+  assert.equal(isLiveWindow(new Date('2026-12-03T17:00:00Z')), false);
+  assert.equal(isLiveWindow(new Date('2026-12-02T15:00:00Z')), false);
+  const next = nextShowUtc(new Date('2026-12-01T18:00:00Z'));
+  assert.equal(next.toISOString(), '2026-12-03T15:00:00.000Z');
+});
+
+test('analytics points follow the cr2_web_events blob order and drop raw user agents', () => {
+  const point = toDataPoint({
+    event_type: 'outbound_click',
+    path: '/go/mosh/',
+    go_slug: 'mosh',
+    ref_page: 'ep16',
+    utm_source: 'x',
+    utm_medium: 'reply',
+    utm_campaign: 'ep16',
+    utm_content: 'cr2_live',
+    referer_host: 't.co',
+    country: 'US',
+    device_type: 'desktop',
+    http_status: 302
+  });
+  assert.deepEqual(point.indexes, ['outbound_click']);
+  assert.deepEqual(point.blobs, ['/go/mosh/', 'x', 'reply', 'ep16', 'cr2_live', 't.co', 'US', 'desktop', 'mosh', 'ep16']);
+  assert.deepEqual(point.doubles, [302, 1]);
+  assert.equal(utmOrNone(''), 'none');
+  assert.equal(isStaticAsset('/assets/studio-sign.svg'), true);
+  assert.equal(isStaticAsset('/episodes/'), false);
+  assert.equal(isBot('Mozilla/5.0 (compatible; Googlebot/2.1)'), true);
+  const request = new Request('https://analytics.example/', { headers: { 'user-agent': 'Mozilla/5.0 (iPhone)', referer: 'https://t.co/abc' } });
+  const event = eventFromBeacon({ event_type: 'pageview', path: '/tools', utm_source: '@X', referer_host: 't.co' }, request);
+  assert.equal(event.path, '/tools/');
+  assert.equal(event.utm_source, 'x');
+  assert.equal(event.device_type, 'mobile');
+  assert.equal(JSON.stringify(event).includes('iPhone'), false);
+});

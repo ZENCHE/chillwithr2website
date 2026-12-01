@@ -1,5 +1,50 @@
 /* Episode pages. Mobile first; reuses the Partners layout (about.css) and homepage rows (global.css). */
-.episode-intro { grid-template-columns: 1fr; padding-block: 40px 48px; }
+.episode-intro { grid-template-columns: minmax(0, 860px); padding-block: 40px 8px; }
+.episode-frame { display: flex; flex-direction: column; gap: 8px; }
+.episode-main { min-width: 0; }
+.episode-player { margin: 12px 0 8px; }
+.episode-rail { display: grid; gap: 16px; margin: 28px 0; }
+.rail-card { border: 1px solid #ffffff24; border-radius: 10px; padding: 18px 18px 8px; background: #1b1425; }
+.rail-card h2 { font-size: 26px; margin: 0 0 8px; }
+.rail-card p { color: #c1b8ca; line-height: 1.55; margin: 0 0 12px; }
+.rail-card .about-primary, .rail-link { min-height: 44px; }
+.rail-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; color: var(--green); }
+.episode-partner-line { margin: 8px 0 48px; color: #c1b8ca; line-height: 1.6; }
+.episode-partner-line a { display: inline-flex; align-items: center; min-height: 44px; margin-left: 8px; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.stamped-list, .mentioned-list { list-style: none; margin: 0; padding: 0; }
+.stamped-list li, .mentioned-list li { border-top: 1px solid var(--line); padding: 16px 0; }
+.stamped-list a, .stamped-list > li > span { color: var(--green); font: 12px var(--mono); }
+.stamped-list h3 { margin: 8px 0; font-size: 20px; }
+.stamped-list p, .mentioned-list small { color: #c1b8ca; line-height: 1.55; margin: 0; }
+.mentioned-list a { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; }
+.mentioned-list span { display: block; color: var(--muted); font: 11px var(--mono); }
+.transcript { border-top: 1px solid var(--line); padding-top: 12px; }
+.transcript summary { min-height: 44px; cursor: pointer; font-size: 18px; }
+.transcript-body { white-space: pre-wrap; color: #c1b8ca; line-height: 1.6; max-width: 72ch; }
+.episode-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0; }
+.episode-pager a { display: flex; flex-direction: column; gap: 6px; min-height: 44px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
+.episode-pager span { color: var(--muted); font: 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.episode-pager a[rel="next"] { text-align: right; }
+.ask-layout { display: grid; gap: 28px; }
+.ask-sub, .next-preview p { color: #c1b8ca; line-height: 1.6; }
+.ask-form { display: grid; gap: 12px; }
+.ask-form label, .ask-form textarea, .ask-form input[type="text"] { display: grid; gap: 8px; }
+.ask-form textarea, .ask-form input[type="text"] { width: 100%; border: 1px solid #ffffff26; border-radius: 4px; padding: 12px 13px; font: 400 16px/1.4 "Space Grotesk Variable", sans-serif; color: var(--cream); background: #120e1b; }
+.ask-pills { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ask-pills label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 99px; }
+.ask-count, .ask-feedback { color: var(--muted); font-size: 13px; margin: 0; }
+.next-preview { border: 1px solid #ffffff24; border-radius: 10px; padding: 18px; background: #1b1425; }
+@media (min-width: 1100px) {
+  .episode-frame { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 40px; align-items: start; }
+  .episode-main { grid-column: 1; }
+  .episode-rail { grid-column: 2; grid-row: 1; position: sticky; top: 24px; align-self: start; margin: 48px 0 0; }
+  .episode-partner-line { grid-column: 1 / -1; }
+  .ask-layout { grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.8fr); align-items: start; }
+}
+@media (max-width: 700px) {
+  .episode-pager { grid-template-columns: 1fr; }
+  .episode-pager a[rel="next"] { text-align: left; }
+}
 .episode-page .about-copy h1 { font-size: clamp(42px, 9vw, 84px); margin: 18px 0 22px; }
 .episode-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 26px; color: var(--muted); font: 11px var(--mono); }
 .episode-crumbs a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }

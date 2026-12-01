@@ -39,7 +39,7 @@ document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach(form =
     sending = true;
     fields.disabled = true;
     form.setAttribute('aria-busy', 'true');
-    feedback.textContent = sponsor ? 'Sending your partnership inquiry…' : 'Sending your guest request…';
+    feedback.textContent = sponsor ? 'Sending your partnership enquiry…' : 'Sending your guest request…';
     const submitLabelEl = submit.querySelector<HTMLElement>('[data-submit-text]');
     const submitArrow = submit.querySelector<HTMLElement>('.icon-arrow');
     if (submitLabelEl) submitLabelEl.textContent = 'Sending…';
@@ -48,7 +48,8 @@ document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach(form =
     const send = sponsor ? sendSponsorInquiry : sendGuestRequest;
     const result = await send(form.dataset.endpoint, {
       name: value('name'), xHandle: value('xHandle'), email: value('email'),
-      project: value('project'), message: value('message'), honey: value('_honey')
+      project: value('project'), message: value('message'), honey: value('_honey'),
+      website: value('website'), interest: value('interest'), start: value('start')
     });
     sending = false;
     fields.disabled = false;

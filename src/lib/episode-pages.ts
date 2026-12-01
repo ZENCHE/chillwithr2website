@@ -31,7 +31,22 @@ export const episodePageSchema=z.object({
   youtube_id:youtubeIdField.nullable().optional(),
   youtubeId:youtubeIdField.nullable().optional(),
   episode:z.union([z.string(),z.number()]).optional(),
-  number:z.union([z.string(),z.number()]).optional()
+  number:z.union([z.string(),z.number()]).optional(),
+  // Optional companion blocks. Omit them until the post-show notes are verified. Do not invent them.
+  timestamped_takeaways:z.array(z.object({
+    timestamp:z.string().trim().regex(/^\d{1,2}:\d{2}$/,'must be MM:SS'),
+    seconds:z.number().int().nonnegative(),
+    headline:text(75),
+    summary:text(180),
+    speakerHandle:handle
+  }).refine(t=>toSeconds(t.timestamp)===t.seconds,'seconds must match timestamp')).length(5).optional(),
+  links_mentioned:z.array(z.object({
+    label:text(80),
+    url:z.string().trim().refine(v=>v.startsWith('/')||/^https:\/\/\S+$/.test(v),'must be a site path or https URL'),
+    category:z.enum(['Guest project','Tool / Data','Partner offer','Community']),
+    disclosureNote:text(200).optional()
+  })).max(12).optional(),
+  transcript:z.string().trim().min(1).max(80000).refine(noEmDash,'contains an em-dash or en-dash').optional()
 }).refine(d=>!(d.youtube_id&&d.youtubeId&&d.youtube_id!==d.youtubeId),{message:'youtube_id and youtubeId disagree; keep one',path:['youtubeId']});
 
 // Guard: names that must never appear on the site are checked by hash, so the
@@ -52,11 +67,16 @@ export function replayLink(e:Episode){const id=episodePage(e.number)?.youtubeId;
 
 const bare=(h:string)=>h.replace(/^@/,'');
 
+export interface TimestampedTakeaway { timestamp:string; seconds:number; headline:string; summary:string; speakerHandle:string; }
+export interface LinkMentioned { label:string; url:string; category:string; disclosureNote?:string; }
 export interface EpisodePage {
   number:string; episode:Episode; path:string; title:string; description:string; summary:string;
   takeaways:string[]; chapters:{seconds:number;label:string;title:string}[];
   guests:{handle:string;name:string;role?:string;url:string}[]; topics:string[]; communityLine:string; communityUrl?:string; communityCta?:string;
   youtubeId?:string; durationIso?:string;
+  timestampedTakeaways?:TimestampedTakeaway[];
+  linksMentioned?:LinkMentioned[];
+  transcript?:string;
 }
 function build():EpisodePage[]{
   const pages=Object.entries(raw).map(([file,data])=>{
@@ -84,7 +104,9 @@ function build():EpisodePage[]{
     const slug=d.slug.startsWith(`ep-${number}-`)?d.slug.slice(6):d.slug;
     const page:EpisodePage={number:number!,episode,path:`/episodes/ep-${number}-${slug}/`,title:d.seo_title,description:d.meta_description,summary:d.summary,takeaways:d.takeaways,
       chapters:d.chapters.map(c=>{const s=toSeconds((c.time??c.start??c.timestamp)!);return {seconds:s,label:clock(s),title:c.title};}).sort((a,b)=>a.seconds-b.seconds),
-      guests:people,topics:d.topics,communityLine:d.community_line,communityUrl:d.community_url,communityCta:d.community_cta,youtubeId:d.youtubeId??d.youtube_id??undefined};
+      guests:people,topics:d.topics,communityLine:d.community_line,communityUrl:d.community_url,communityCta:d.community_cta,youtubeId:d.youtubeId??d.youtube_id??undefined,
+      timestampedTakeaways:d.timestamped_takeaways?.map(t=>({timestamp:t.timestamp,seconds:t.seconds,headline:t.headline,summary:t.summary,speakerHandle:t.speakerHandle.replace(/^@/,'')})),
+      linksMentioned:d.links_mentioned,transcript:d.transcript};
     page.durationIso=page.youtubeId?durationIso(number!):undefined;
     const hit=blockedWord(JSON.stringify(d)); if(hit!==undefined) fail('contains a name that must not appear on the site. Replace it with the X handle (that1618guy) in the draft, or add it to the redaction list, and sync again.');
     return page;
@@ -94,6 +116,13 @@ function build():EpisodePage[]{
 export const episodePages=build();
 export const episodePage=(number:string)=>episodePages.find(p=>p.number===number);
 export const episodeHref=(e:Episode)=>episodePage(e.number)?.path;
+
+// Archive neighbours by episode number. Previous is older. Next is newer.
+export function adjacentEpisodes(number:string){
+  const ordered=[...episodes].sort((a,b)=>Number(a.number)-Number(b.number));
+  const index=ordered.findIndex(e=>e.number===number);
+  return {previous:index>0?ordered[index-1]:undefined,next:index>=0&&index<ordered.length-1?ordered[index+1]:undefined};
+}
 
 // Up to 3 related episodes: shared guests first, then the nearest episodes by number.
 export function relatedEpisodes(number:string){

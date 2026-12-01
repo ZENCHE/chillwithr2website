@@ -188,12 +188,12 @@ export const guests = [
   { name: 'Ola', handle: 'thegreatola', role: 'AI engineer, building Vano · ex-growth, Irys' },
   { name: 'Abhi', handle: '0xAbhiP', role: 'Founder, AP Collective · Full-stack growth for crypto & AI' }
 ];
+// Four public communities only. Do not add MHH Colony.
 export const communities = [
   { name: 'Mosh Pit', count: '5,000+', label: 'members' },
-  { name: 'GreenFeed', count: '800+', label: 'subscribers' },
+  { name: 'Green Feed', count: '800+', label: 'subscribers' },
   { name: 'Gypsy Traders', count: '440+', label: 'subscribers' },
-  { name: 'State of Blocks', count: '1,480+', label: 'members' },
-  { name: 'MHH Colony - Private Crypto Network group', count: 'Private', label: 'network' }
+  { name: 'State of Blocks', count: '1,480+', label: 'members' }
 ];
 
 

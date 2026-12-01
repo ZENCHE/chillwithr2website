@@ -1,0 +1,26 @@
+---
+import { SITE_URL } from '../site-config';
+import Analytics from './Analytics.astro';
+interface Props { to: string; label: string; disclosure?: string; }
+const { to, label, disclosure = '' } = Astro.props;
+const target = new URL(to, SITE_URL).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`Continue to ${label} | CR2`}</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <Analytics />
+    <script is:inline define:vars={{ target }}>location.replace(target);</script>
+  </head>
+  <body>
+    <p>Continuing to <a href={target}>{label}</a>.</p>
+    {disclosure && <p>{disclosure}</p>}
+  </body>
+</html>

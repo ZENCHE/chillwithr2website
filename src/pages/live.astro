@@ -1,0 +1,113 @@
+---
+import Header from '../components/Header.astro';
+import Seo from '../components/Seo.astro';
+import Arrow from '../components/Arrow.astro';
+import { episodes } from '../data';
+import { episodeHref } from '../lib/episode-pages';
+import { liveSchema } from '../lib/seo';
+import { liveTitle, liveDescription } from '../lib/pages';
+import { analyticsEndpoint, LIVE_STREAM_URL } from '../site-config';
+import { goHref } from '../lib/go';
+import '@fontsource-variable/fredoka';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import '../styles/about.css';
+import '../styles/tools.css';
+
+const latest = episodes[0];
+const latestHref = episodeHref(latest) ?? latest.url;
+const latestExternal = !episodeHref(latest);
+const title = liveTitle;
+const description = liveDescription;
+const schema = liveSchema(title, description);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#15101d" />
+    <script is:inline define:vars={{ endpoint: analyticsEndpoint, liveUrl: LIVE_STREAM_URL }}>
+      (function () {
+        var now = new Date();
+        var day = now.getUTCDay();
+        var mins = now.getUTCHours() * 60 + now.getUTCMinutes();
+        if (!((day === 2 || day === 4) && mins >= 885 && mins < 1020)) return;
+        window.__cr2SkipTrack = true;
+        if (endpoint) {
+          try {
+            var body = JSON.stringify({ event_type: 'live_redirect', path: '/live/', go_slug: 'live', ref_page: '', referer_host: 'direct' });
+            var blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
+            if (!(navigator.sendBeacon && navigator.sendBeacon(endpoint, blob))) {
+              fetch(endpoint, { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, keepalive: true, mode: 'cors' }).catch(function () {});
+            }
+          } catch (e) {}
+        }
+        location.replace(liveUrl);
+      })();
+    </script>
+    <Seo {title} {description} path="/live/" {schema} markdown="/live/index.md" />
+  </head>
+  <body class="about-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="top"></div>
+    <div class="about-opening">
+      <Header active="none" />
+      <main id="main">
+        <section class="about-intro wrap live-intro" aria-labelledby="live-title">
+          <div class="about-copy">
+            <p class="eyebrow"><span></span> LIVE</p>
+            <h1 id="live-title">Next live show.</h1>
+            <p class="about-dek">Chill with R2 is live Tuesday and Thursday at 15:00 UTC. While the show is on, the livestream opens on X. At any other time, watch the latest episode.</p>
+            <p class="live-next" data-live-next>The next show is the coming Tuesday or Thursday at 15:00 UTC.</p>
+            <p class="live-count" data-live-count aria-live="polite"></p>
+            <div class="sponsor-hero-actions">
+              <a class="about-primary sponsor-cta" href={LIVE_STREAM_URL}>Watch the livestream <Arrow /></a>
+              <a class="about-primary" href={latestHref} {...(latestExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>Latest episode <Arrow /></a>
+            </div>
+            <p class="live-fallbacks">
+              <a href={goHref('youtube', 'live')}>YouTube</a>
+              <a href={goHref('spotify', 'live')}>Spotify</a>
+              <a href={goHref('x', 'live')}>X</a>
+            </p>
+            <noscript>
+              <p>Live Tuesday and Thursday, 15:00 UTC. If the show is on now, open the livestream. Otherwise watch the latest episode.</p>
+            </noscript>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><p><small>CR2 is not affiliated with Robinhood Markets, Inc.</small></p><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
+    <script is:inline>
+      (function () {
+        var slot = document.querySelector('[data-live-next]');
+        var count = document.querySelector('[data-live-count]');
+        if (!slot || !count) return;
+        function nextShow(now) {
+          for (var i = 0; i < 8; i++) {
+            var day = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i, 15, 0, 0, 0));
+            if (day.getUTCDay() !== 2 && day.getUTCDay() !== 4) continue;
+            if (day.getTime() > now.getTime()) return day;
+          }
+          return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 7, 15, 0, 0, 0));
+        }
+        function paint() {
+          var now = new Date();
+          var next = nextShow(now);
+          var when = next.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short', timeZone: 'UTC' });
+          slot.textContent = 'Next show: ' + when + ', 15:00 UTC.';
+          var delta = Math.max(0, next.getTime() - now.getTime());
+          var total = Math.floor(delta / 1000);
+          var days = Math.floor(total / 86400);
+          var hours = Math.floor((total % 86400) / 3600);
+          var minutes = Math.floor((total % 3600) / 60);
+          var seconds = total % 60;
+          count.textContent = days + 'd ' + hours + 'h ' + minutes + 'm ' + seconds + 's';
+        }
+        paint();
+        setInterval(paint, 1000);
+      })();
+    </script>
+  </body>
+</html>
