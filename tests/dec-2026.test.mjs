@@ -46,7 +46,9 @@ test('partner boilerplate on home and partners does not say paid partner', () =>
   assert.doesNotMatch(rendered, /\bpaid\b/i);
   assert.doesNotMatch(rendered, /\/tools\/?(?!\.css)/);
   assert.doesNotMatch(partners, /Tell us what you want to achieve/);
-  assert.match(copy, /founding: 'Chill with R2 is powered by Mosh, our founding partner\. Other brands can partner with CR2 in formats that do not compete with Mosh\.'/);
+  assert.match(partners, /<p class="about-dek">Partner with us to reach the people who build and invest\.<\/p>/);
+  assert.doesNotMatch(partners, /independent media for crypto, finance and tech|founding partner|founders and builders shaping Robinhood Chain/);
+  assert.doesNotMatch(rendered, /powered by Mosh, our founding partner/);
   assert.match(partners, /Three steps to go live\./);
   assert.match(copy, /body: 'Powering Chill with R2\.'/);
   assert.match(go, /disclosure: 'Mosh is a partner\.'/);

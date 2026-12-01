@@ -74,10 +74,6 @@ export const audienceCopy = {
   beyondNote: 'Combined published sizes of these four communities. Memberships may overlap.'
 };
 
-export const partnerHero = {
-  founding: 'Chill with R2 is powered by Mosh, our founding partner. Other brands can partner with CR2 in formats that do not compete with Mosh.'
-};
-
 /** Plain role line for the partners grid. Episode pages keep the source role string. */
 export function plainGuestRole(role: string): string {
   return role
