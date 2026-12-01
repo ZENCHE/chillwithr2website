@@ -7,7 +7,8 @@ import { partnersSchema } from '../lib/seo';
 import { partnersTitle, partnersDescription } from '../lib/pages';
 import { guestPortraits } from '../lib/guest-portraits';
 import { communities, episodes, guests } from '../data';
-import { audienceCopy, existingPartners, existingPartnersHeading, partnerHero, plainGuestRole } from '../lib/monetization';
+import { audienceCopy, plainGuestRole } from '../lib/monetization';
+import { goHref } from '../lib/go';
 import { guestBrands } from '../lib/brands';
 import AudienceMap from '../components/AudienceMap.astro';
 import '@fontsource-variable/fredoka';
@@ -15,7 +16,6 @@ import '@fontsource-variable/space-grotesk';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/global.css';
 import '../styles/about.css';
-import '../styles/tools.css';
 
 const title = partnersTitle;
 const description = partnersDescription;
@@ -40,8 +40,7 @@ const schema = partnersSchema(title,description,portraits.map(guest=>({...guest,
           <div class="about-copy">
             <p class="eyebrow">PARTNERS <span class="about-divider">/</span> WORK WITH CR2</p>
             <h1 id="about-title">Put your brand<br />in the <em>front row.</em></h1>
-            <p class="about-dek">CR2 is independent media for crypto, finance and tech. Our flagship show, <strong>Chill with R2</strong>, goes live every Tuesday and Thursday with the founders and builders shaping Robinhood Chain. Partner with us to reach the people who build and invest.</p>
-            <p class="about-dek">{partnerHero.founding}</p>
+            <p class="about-dek">Partner with us to reach the people who build and invest.</p>
             <div class="sponsor-hero-actions">
               <a class="about-primary sponsor-cta" href="#partner">Become a partner <Arrow direction="south" /></a>
               <a class="text-link" href="#audience">See the audience <Arrow direction="south" /></a>
@@ -50,7 +49,7 @@ const schema = partnersSchema(title,description,portraits.map(guest=>({...guest,
           <aside class="host-board" aria-label="Live reach on StreamYard">
             <div class="host-board-heading"><span>PROOF</span><img src="/assets/studio-mark.svg" width="62" height="56" alt="" /></div>
             <figure class="proof-shot">
-              <img src="/assets/streamyard-nov-2026.webp" width="672" height="462" loading="lazy" decoding="async" alt="StreamYard stats for Chill with R2: top 1% of streamers, 55,258 viewer minutes on X, 6 streams in November 2026" />
+              <img src="/assets/streamyard-nov-2026.webp" width="672" height="462" loading="lazy" decoding="async" alt="StreamYard stats for Chill with R2: top 1% of streamers, 55,258 viewer minutes on X, 8 episodes in November 2026" />
             </figure>
             <p class="host-board-footer proof-source">Source: StreamYard, Nov 2026</p>
           </aside>
@@ -66,42 +65,26 @@ const schema = partnersSchema(title,description,portraits.map(guest=>({...guest,
             </div>
           </div>
         </section>
-        <section class="existing-partners wrap" aria-labelledby="existing-partners-title">
-          <div class="about-section-heading">
-            <p class="eyebrow">{existingPartnersHeading.eyebrow}</p>
-            <h2 id="existing-partners-title">{existingPartnersHeading.title}</h2>
-          </div>
-          <ul class="format-grid">
-            {existingPartners.map((partner) => (
-              <li class="format-card violet existing-partner">
-                <h3>{partner.title}</h3>
-                <p>{partner.body}</p>
-                <a class="about-primary" href={partner.href}>{partner.button} <Arrow /></a>
-                {partner.disclosure && <p class="format-meta">{partner.disclosure}</p>}
-              </li>
-            ))}
-          </ul>
-        </section>
         <section class="why-section wrap" aria-labelledby="why-title">
-          <div class="about-section-heading"><p class="eyebrow">WHY PARTNER WITH CR2</p><h2 id="why-title">A live room for<br />crypto’s builders.</h2><p>Partners sit inside the conversation, not around it: live shows, recurring segments and clips shared across the hosts’ accounts and CR2’s communities.</p></div>
+          <div class="about-section-heading"><p class="eyebrow">WHY PARTNER WITH CR2</p><h2 id="why-title">A live room for<br />crypto’s builders.</h2></div>
           <div class="why-grid">
-            <article class="why-card"><span class="why-num">01</span><h3>A focused audience</h3><p>Founders, high net worth investors, technologists and finance professionals following Robinhood Chain and onchain markets.</p></article>
-            <article class="why-card"><span class="why-num">02</span><h3>Live twice a week, posting five</h3><p>Tuesday and Thursday livestreams, plus posts five days a week across CR2 and both hosts. Every livestream stays up as a replay.</p></article>
-            <article class="why-card"><span class="why-num">03</span><h3>Distribution beyond the show</h3><p>Episodes and clips go out on @chillwithr2 and both hosts’ accounts, and into CR2’s communities: 7,500+ memberships.</p></article>
+            <article class="why-card"><span class="why-num">01</span><h3>A focused audience</h3><p>Founders, high net worth investors, technologists and finance professionals following crypto, finance and tech.</p></article>
+            <article class="why-card"><span class="why-num">02</span><h3>Live twice a week, posting five</h3><p>Tuesday and Thursday livestreams, plus posts five days a week across CR2 and both hosts. Every livestream is part of our website library, indexed across all major search engines and LLMs. Available on X, YouTube and Spotify.</p></article>
+            <article class="why-card"><span class="why-num">03</span><h3>Distribution beyond the show</h3><p>Episodes and clips go out on @chillwithr2 and both hosts’ accounts, and into CR2’s communities: 7,500+ memberships. Shorts and key highlights from each livestream are distributed on X and YouTube.</p></article>
           </div>
         </section>
         <section class="formats-section" id="formats" aria-labelledby="formats-title">
           <div class="wrap">
             <div class="about-section-heading"><p class="eyebrow">FORMATS</p><h2 id="formats-title">Where your brand shows up.</h2><p>Every format is hosted by Chill Pill and R2D2.</p></div>
             <div class="format-grid">
-              <article class="format-card violet"><p class="format-when">TUE + THU, 15:00 UTC</p><h3>Chill with R2 livestream</h3><p>The flagship show, live with guests from across crypto, finance and tech. About 90 minutes, with a full replay after.</p><p class="format-meta">Recurring segments: State of Blocks and In the Hood.</p></article>
-              <article class="format-card green"><p class="format-when">ON AIR</p><h3>Live product testing</h3><p>We use your product live on the show: hands on testing, real usage and honest feedback for your team.</p></article>
-              <article class="format-card pink"><p class="format-when">EVERY EPISODE</p><h3>Clips and posts</h3><p>Highlights and episode posts across @chillwithr2, @R2D2zen and @ripchillpill.</p></article>
+              <article class="format-card violet"><p class="format-when">TUE + THU, 15:00 UTC</p><h3>On Air</h3><p>Live guest slots and recurring segments inside the show, putting your team and story directly in front of the audience.</p></article>
+              <article class="format-card green"><p class="format-when">HANDS-ON</p><h3>Live product testing</h3><p>We use your product live on stream: real walkthroughs, on-air testing and direct feedback for your team.</p></article>
+              <article class="format-card pink"><p class="format-when">EVERY EPISODE</p><h3>Branding & distribution</h3><p>On-screen brand placement across all livestreams, plus clipped highlights and posts across @chillwithr2, @R2D2zen, @ripchillpill and CR2’s communities.</p></article>
             </div>
           </div>
         </section>
         <section class="audience-section wrap" id="audience" aria-labelledby="audience-title">
-          <div class="about-section-heading"><p class="eyebrow">{audienceCopy.eyebrow}</p><h2 id="audience-title">{audienceCopy.titleLead}<br />{audienceCopy.titleTail}</h2><p>{audienceCopy.intro}</p></div>
+          <div class="about-section-heading"><p class="eyebrow">{audienceCopy.eyebrow}</p><h2 id="audience-title">{audienceCopy.titleLead}<br />{audienceCopy.titleTail}</h2></div>
           <div class="audience-grid">
             <div class="geography">
               <h3>{audienceCopy.visitsTitle}</h3>
@@ -144,7 +127,7 @@ const schema = partnersSchema(title,description,portraits.map(guest=>({...guest,
           </div>
         </section>
         <section class="partner-steps wrap" aria-labelledby="partner-title">
-          <div class="about-section-heading"><p class="eyebrow">HOW TO PARTNER</p><h2 id="partner-title">Three steps to go live.</h2><p>Chill with R2 is powered by Mosh, our founding paid partner. Tell us what you want to achieve and we will shape the partnership with you.</p></div>
+          <div class="about-section-heading"><p class="eyebrow">HOW TO PARTNER</p><h2 id="partner-title">Three steps to go live.</h2></div>
           <ol class="step-list">
             <li><span>01</span><h3>Send an enquiry</h3><p>Use the form below: who you are, who you want to reach, and what you have in mind.</p></li>
             <li><span>02</span><h3>Shape the fit</h3><p>We talk through formats, segments, timing and posts together.</p></li>
@@ -155,6 +138,6 @@ const schema = partnersSchema(title,description,portraits.map(guest=>({...guest,
         <Sponsorship inline />
       </main>
     </div>
-    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
+    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><p>CR2 is powered by Mosh. <a href={goHref('mosh', 'footer')}>Visit Mosh <Arrow /></a></p><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
   </body>
 </html>

@@ -7,6 +7,7 @@ import { episodesSchema } from '../../lib/seo';
 import { episodesTitle, episodesDescription } from '../../lib/pages';
 import { episodeHref, replayLink } from '../../lib/episode-pages';
 import { YOUTUBE_SUBSCRIBE } from '../../site-config';
+import { goHref } from '../../lib/go';
 import '@fontsource-variable/fredoka';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource/ibm-plex-mono/400.css';
@@ -62,6 +63,6 @@ const schema = episodesSchema(title, description);
         </section>
       </main>
     </div>
-    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><p><a href={YOUTUBE_SUBSCRIBE} target="_blank" rel="noopener noreferrer">Subscribe on YouTube <Arrow /></a></p><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
+    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><p><a href={YOUTUBE_SUBSCRIBE} target="_blank" rel="noopener noreferrer">Subscribe on YouTube <Arrow /></a><span class="footer-mosh">CR2 is powered by Mosh. <a href={goHref('mosh', 'footer')}>Visit Mosh <Arrow /></a></span></p><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
   </body>
 </html>

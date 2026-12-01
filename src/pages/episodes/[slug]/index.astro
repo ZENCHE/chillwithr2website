@@ -9,6 +9,7 @@ import type { ImageMetadata } from 'astro';
 import { episodePages, relatedEpisodes, episodeHref, adjacentEpisodes, youtubeWatch, type EpisodePage } from '../../../lib/episode-pages';
 import { episodeSchema } from '../../../lib/seo';
 import { railCopy } from '../../../lib/monetization';
+import { goHref } from '../../../lib/go';
 import '@fontsource-variable/fredoka';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource/ibm-plex-mono/400.css';
@@ -182,6 +183,6 @@ const slug = page.path.split('/').filter(Boolean).at(-1) ?? '';
         else if (frame && start) { event.preventDefault(); const url = new URL(frame.src); url.searchParams.set('start', start); frame.src = url.toString(); frame.focus(); }
       }));
     </script>}
-    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
+    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><p>CR2 is powered by Mosh. <a href={goHref('mosh', 'footer')}>Visit Mosh <Arrow /></a></p><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
   </body>
 </html>

@@ -7,6 +7,7 @@ import { communityTitle, communityDescription } from '../lib/pages';
 import { listedCommunityChannels, weekRunOrder } from '../data';
 import YoungCryptoVoices from '../components/YoungCryptoVoices.astro';
 import { ycvCards } from '../lib/ycv-cards';
+import { goHref } from '../lib/go';
 import '@fontsource-variable/fredoka';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource/ibm-plex-mono/400.css';
@@ -91,6 +92,6 @@ const schema = communitySchema(title, description, founders.filter(founder => fo
         <YoungCryptoVoices />
       </main>
     </div>
-    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
+    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><p>CR2 is powered by Mosh. <a href={goHref('mosh', 'footer')}>Visit Mosh <Arrow /></a></p><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
   </body>
 </html>

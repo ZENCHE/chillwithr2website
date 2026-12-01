@@ -692,7 +692,7 @@ h2 > span {
   font-size: 11px;
   color: var(--muted);
 }
-.footer p > a {
+.footer p a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -700,6 +700,7 @@ h2 > span {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.footer p > a + .footer-mosh { margin-left: 22px; }
 .footer small {
   display: block;
   font-size: 10px;

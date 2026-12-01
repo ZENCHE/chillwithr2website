@@ -1,8 +1,7 @@
 import { episodes } from '../data';
 import { SITE_URL, SITE_DESCRIPTION, pageDates } from '../site-config';
-import { homeMarkdown, partnersMarkdown, communityMarkdown, episodeMarkdown, episodesMarkdown, ycvMarkdown, toolsMarkdown, liveMarkdown } from './discovery';
+import { homeMarkdown, partnersMarkdown, communityMarkdown, episodeMarkdown, episodesMarkdown, ycvMarkdown, liveMarkdown } from './discovery';
 import { episodePages } from './episode-pages';
-import { toolsDescription, toolsTitle } from './monetization';
 
 // One registry for every indexable page. The sitemap, llms.txt and llms-full.txt are
 // generated from it at build time. Any .astro route that is missing here is still
@@ -27,7 +26,6 @@ export const sitePages:SitePage[]=[
   {path:'/community/',name:'CR2 community',summary:'How to join: the weekly schedule, YouTube, State of Blocks, GreenFeed, Mosh Pit, Gypsy Traders, and Young Crypto Voices.',title:communityTitle,description:communityDescription,markdown:'/community/index.md',lastmod:pageDates.community,text:communityMarkdown},
   {path:'/young-crypto-voices/',name:'Young Crypto Voices',summary:'Young Crypto Voices, a Chill with R2 series of conversations with young founders, builders and traders.',title:ycvTitle,description:ycvDescription,markdown:'/young-crypto-voices/index.md',lastmod:pageDates.ycv,text:ycvMarkdown},
   {path:'/partners/',name:'Partner with CR2',summary:'Partnerships: audience, reach, formats, guests and measurement notes.',title:partnersTitle,description:partnersDescription,markdown:'/partners/index.md',lastmod:pageDates.partners,text:partnersMarkdown},
-  {path:'/tools/',name:'Tools we mention',summary:'Partners and tools mentioned on Chill with R2, with paid partners and referral links labelled in plain English.',title:toolsTitle,description:toolsDescription,markdown:'/tools/index.md',lastmod:pageDates.tools,text:toolsMarkdown},
   {path:'/live/',name:'Next live show',summary:'Live Tuesday and Thursday at 15:00 UTC, with the latest episode when the show is off air.',title:liveTitle,description:liveDescription,markdown:'/live/index.md',lastmod:pageDates.live,text:liveMarkdown}
 ];
 // Episode pages (one per synced src/content/episodes/ep-XX.json), newest first.
