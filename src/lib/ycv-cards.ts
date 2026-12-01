@@ -1,4 +1,5 @@
-import { getImage, type ImageMetadata } from 'astro:assets';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { ycv } from './ycv';
 
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/guests/*.{jpg,jpeg,png,webp}', { eager: true });
