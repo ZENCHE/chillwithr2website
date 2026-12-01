@@ -23,7 +23,7 @@ const edge=(c,b)=>/\w/.test(c)?b:'';
 // Whole-word match when the phrase starts or ends with a word character; longer phrases first.
 const replacer=(list,flags)=>s=>[...list].sort((a,b)=>b.find.length-a.find.length).reduce((t,r)=>t.replace(new RegExp(`${edge(r.find[0],'\\b')}${esc(r.find)}${edge(r.find.at(-1),'\\b')}`,flags),r.replace),s);
 const redact=replacer(rules,'gi'); const spell=replacer(overrides.spelling??[],'g');
-const KEEP=['episode','slug','seo_title','meta_description','summary','takeaways','chapters','guests','topics','community_line','community_url','community_cta','youtube_id','youtubeId'];
+const KEEP=['episode','slug','seo_title','meta_description','summary','takeaways','chapters','guests','topics','community_line','community_url','community_cta','youtube_id','youtubeId','timestamped_takeaways','links_mentioned'];
 const pick=o=>Object.fromEntries(KEEP.filter(k=>k in o).map(k=>[k,o[k]]));
 const deep=(v,f)=>typeof v==='string'?f(v):Array.isArray(v)?v.map(x=>deep(x,f)):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,deep(x,f)])):v;
 const hms=t=>{if(typeof t==='number'){t=Math.floor(t);return [t/3600|0,(t%3600)/60|0,t%60].map(n=>String(n).padStart(2,'0')).join(':');}const p=String(t).trim().split(':').map(Number);while(p.length<3)p.unshift(0);return p.map(n=>String(n).padStart(2,'0')).join(':');};

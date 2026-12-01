@@ -1,0 +1,28 @@
+---
+import Analytics from '../../components/Analytics.astro';
+import AnalyticsBeacon from '../../components/AnalyticsBeacon.astro';
+import { goLinks } from '../../lib/go-links';
+
+export function getStaticPaths() {
+  return goLinks.map((link) => ({ params: { slug: link.slug }, props: { link } }));
+}
+interface Props { link: (typeof goLinks)[number] }
+const { link } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <AnalyticsBeacon />
+    <meta http-equiv="refresh" content={`0; url=${link.href}`} />
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={link.href} />
+    <title>{`Continue to ${link.label} | CR2`}</title>
+    <Analytics />
+  </head>
+  <body>
+    <p>Continuing to <a href={link.href}>{link.label}</a>.</p>
+  </body>
+</html>

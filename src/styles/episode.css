@@ -50,5 +50,8 @@
 @media (max-width: 760px) {
   .episode-cell:has(.episode-replay) .episode { border-bottom: 0; padding-bottom: 6px; }
   .episode-cell:has(.episode-replay) { border-bottom: 1px solid var(--line); padding-bottom: 20px; }
-  .episode-replay { margin: 0 0 0 130px; }
+  .episode-replay { margin: 0 0 8px; padding-left: calc(112px + 18px); }
+}
+@media (max-width: 380px) {
+  .episode-replay { padding-left: calc(88px + 14px); }
 }

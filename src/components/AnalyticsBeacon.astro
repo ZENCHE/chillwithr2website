@@ -1,0 +1,10 @@
+---
+import { analyticsBootstrap } from '../lib/analytics-bootstrap';
+import { goLinks } from '../lib/go-links';
+import { LIVE_STREAM_URL } from '../site-config';
+
+const endpoint = typeof import.meta.env.PUBLIC_ANALYTICS_ENDPOINT === 'string' ? import.meta.env.PUBLIC_ANALYTICS_ENDPOINT : '';
+const go = Object.fromEntries(goLinks.map((link) => [link.slug, link.href]));
+const script = analyticsBootstrap({ endpoint, go, liveUrl: LIVE_STREAM_URL });
+---
+<script is:inline set:html={script}></script>

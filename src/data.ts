@@ -182,15 +182,14 @@ export const communities = [
   { name: 'Mosh Pit', count: '5,000+', label: 'members' },
   { name: 'GreenFeed', count: '800+', label: 'subscribers' },
   { name: 'Gypsy Traders', count: '440+', label: 'subscribers' },
-  { name: 'State of Blocks', count: '1,480+', label: 'members' },
-  { name: 'MHH Colony - Private Crypto Network group', count: 'Private', label: 'network' }
+  { name: 'State of Blocks', count: '1,480+', label: 'members' }
 ];
 
 
 // Public channels on the /community page. Only include a confirmed join URL.
 // owned: true means a CR2-owned property and may be listed in Organization sameAs.
 // listed: false keeps a reserved slot out of the page until a join URL is confirmed.
-// Do not add MHH Colony.
+// Public community list only. Do not add private groups that are not part of the four published communities.
 export const communityChannels = [
   {
     intent: 'Watch live',
@@ -277,8 +276,8 @@ export const listedCommunityChannels = communityChannels.filter(channel => chann
 // that1618guy appears by X handle only.
 const guestRole = (handle: string) => guests.find(g => g.handle === handle)!.role;
 export const permanentGuests = [
-  { name: 'that1618guy', handle: 'that1618guy', role: guestRole('that1618guy'), slot: 'Every Tuesday · 16:15 UTC · State of Blocks', topics: 'Macro, Crypto Markets, Charts and Robinhood Coverage' },
-  { name: 'Justin', handle: 'justinbebis', role: guestRole('justinbebis'), slot: 'Every Thursday · 16:00 UTC', topics: 'Agentic AI, Markets and Robinhood Chain Coverage' }
+  { name: 'that1618guy', handle: 'that1618guy', role: guestRole('that1618guy'), slot: 'Every Tuesday at 16:15 UTC', topics: 'Macro, crypto markets, charts and Robinhood coverage' },
+  { name: 'Justin', handle: 'justinbebis', role: guestRole('justinbebis'), slot: 'Every Thursday at 16:00 UTC', topics: 'Markets and Robinhood Chain' }
 ];
 export const regulars = permanentGuests.map(g => g.handle);
 
