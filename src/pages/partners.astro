@@ -90,9 +90,6 @@ const schema = partnersSchema(title,description,portraits.map(guest=>({...guest,
               <h3>{audienceCopy.visitsTitle}</h3>
               <figure class="audience-map-figure">
                 <AudienceMap />
-                <ul class="audience-pills" aria-label="Main audience regions">
-                  {audienceCopy.regions.map((region) => <li>{region}</li>)}
-                </ul>
                 <figcaption class="about-note">{audienceCopy.caption}</figcaption>
               </figure>
             </div>
