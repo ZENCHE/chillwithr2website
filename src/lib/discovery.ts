@@ -2,7 +2,7 @@ import { episodes, hosts, guests, communities, permanentGuests, listedCommunityC
 import { ycv, ycvLongDate } from './ycv';
 import { episodePages, replayLink, type EpisodePage } from './episode-pages';
 import { SITE_URL, SITE_DESCRIPTION, YOUTUBE_SUBSCRIBE, bookingEndpoint, sponsorEndpoint, LIVE_STREAM_URL } from '../site-config';
-import { audienceCopy, existingPartners, plainGuestRole } from './monetization';
+import { audienceCopy, plainGuestRole } from './monetization';
 export const xml=(value:string)=>value.replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]!));
 export const xmlResponse=(content:string)=>new Response('<?xml version="1.0" encoding="UTF-8"?>\n'+content,{headers:{'Content-Type':'application/xml; charset=utf-8'}});
 export const textResponse=(content:string,type='text/plain')=>new Response(content,{headers:{'Content-Type':`${type}; charset=utf-8`}});
@@ -54,11 +54,7 @@ export const partnersMarkdown=()=>`# Partner with CR2: put your brand in the fro
 
 Canonical page: ${SITE_URL}/partners/
 
-Chill with R2 goes live every Tuesday and Thursday with the founders and builders shaping Robinhood Chain. The audience includes founders, high net worth investors, technologists and finance professionals.
-
-## Existing partners
-
-${existingPartners.map(partner => `- [${partner.title}](${SITE_URL}${partner.href}): ${[partner.body, partner.disclosure].filter(Boolean).join(' ')}`).join('\n')}
+Chill with R2 goes live every Tuesday and Thursday with the founders and builders shaping Robinhood Chain. The audience includes founders, high net worth investors, technologists and finance professionals following crypto, finance and tech.
 
 ## November 2026 snapshot
 

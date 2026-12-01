@@ -1,33 +1,5 @@
 import { goHref } from './go';
 
-export interface ToolCardCopy {
-  id: 'mosh' | 'greenfeed';
-  eyebrow: string;
-  title: string;
-  body: string;
-  button: string;
-  href: string;
-  disclosure: string;
-  code?: string;
-}
-
-export const existingPartnersHeading = {
-  eyebrow: 'EXISTING PARTNERS',
-  title: 'Existing partners.'
-};
-
-export const existingPartners: ToolCardCopy[] = [
-  {
-    id: 'mosh',
-    eyebrow: 'EXISTING PARTNERS',
-    title: 'Mosh',
-    body: 'Powering Chill with R2.',
-    button: 'Visit Mosh',
-    href: goHref('mosh', 'existing_partners'),
-    disclosure: ''
-  }
-];
-
 export function railCopy(ref: string) {
   return {
     mosh: {
