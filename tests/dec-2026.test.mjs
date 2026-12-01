@@ -70,7 +70,9 @@ test('partners audience map and guest brands replace the old visit stats and pro
   assert.doesNotMatch(map, /https?:\/\//);
   assert.match(map, /<svg/);
   assert.equal(banned.test(brands), false);
-  assert.doesNotMatch(brands, /Nansen/i);
+  assert.doesNotMatch(brands, /Nansen|Toon Protocol|M3LEE/i);
+  assert.match(data, /handle: 'mil_itia'/);
+  assert.match(data, /handle: 'marcellovtv'/);
   const required = ['Mosh', 'State of Blocks', 'Bubblemaps', 'Katana', 'Entropy Advisors', 'Mezzanine', 'PonderCorp', 'OpenSea', 'Blockworks', 'Clutch Markets / StonkBrokers', 'UV', 'DeFi Dojo', 'Zona', 'SlopCash', 'Umia Finance', 'AP Collective'];
   for (const name of required) assert.match(brands, new RegExp(`name: '${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}'`));
   const entries = [...brands.matchAll(/guest: '([^']+)', mark: '([^']+)'/g)];
