@@ -90,9 +90,14 @@ test('partners audience map and guest brands replace the old visit stats and pro
   assert.doesNotMatch(copy, /130 visits|Desktop share|Who visits the site|Cloudflare Web Analytics recorded/);
   assert.doesNotMatch(partners, /130 visits|Who visits the site|Guests have included|proof-row|permanent-proof|Brands already working|About the numbers|not affiliated with Robinhood|Powered by/);
   assert.match(partners, /audienceCopy\.visitsTitle/);
-  assert.match(partners, /Brands on CR2\./);
-  assert.match(partners, /Guests on CR2\./);
-  assert.match(partners, /guest-grid/);
+  assert.doesNotMatch(partners, /Who has been on CR2|Brands on CR2|Guests on CR2|brand-grid|guest-grid/);
+  const home = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+  assert.match(home, /Who has been on CR2\./);
+  assert.match(home, /Brands on CR2\./);
+  assert.match(home, /Guests on CR2\./);
+  assert.match(home, /brand-grid/);
+  assert.match(home, /guest-grid/);
+  assert.match(home, /Zona won the Open Category/);
   assert.doesNotMatch(map, /https?:\/\//);
   assert.match(map, /<svg/);
   assert.equal(banned.test(brands), false);

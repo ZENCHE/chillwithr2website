@@ -61,7 +61,7 @@
 .audience-map-focus path { fill: #33e06a; stroke: #12321c; stroke-width: 0.7; stroke-linejoin: round; }
 .audience-map-pins circle { fill: #33e06a; stroke: #15101d; stroke-width: 1.6; }
 .audience-map-figure .about-note { margin-top: 14px; }
-.guest-subhead { margin: 4px 0 18px; }
+.guest-subhead { margin: 4px 0 18px; font-size: 23px; font-weight: 500; letter-spacing: -.03em; }
 .brand-grid { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 0 0 36px; padding: 0; }
 .brand-grid li { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; padding: 16px 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: #21192d; text-align: center; }
 .brand-grid img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; background: #15101d; }
@@ -69,7 +69,8 @@
 @media (max-width: 1100px) { .brand-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .brand-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .brand-grid img { width: 56px; height: 56px; } }
 @media (max-width: 460px) { .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.about-page .about-note { font-size: 11px; line-height: 1.65; color: #aaa0b5; margin: 15px 0 0; max-width: none; }
+.about-page .about-note,
+.guest-section .about-note { font-size: 11px; line-height: 1.65; color: #aaa0b5; margin: 15px 0 0; max-width: none; }
 .guest-section { padding-block: 65px; background: radial-gradient(ellipse at 15% 0,#8b4dff14,transparent 65%), #1b1425; border-block: 1px solid #ffffff10; }
 .guest-heading { display: flex; justify-content: space-between; gap: 30px; align-items: flex-end; margin-bottom: 40px; }
 .guest-heading .eyebrow { margin: 0 0 19px; }
@@ -191,6 +192,7 @@
 .format-card .format-when { margin: 0 0 18px; font: 11px/1.5 var(--mono); letter-spacing: .12em; color: var(--accent); }
 .format-card .format-meta { font: 11px/1.6 var(--mono); color: var(--muted); margin-top: 18px; }
 .partner-steps { padding-block: 84px 40px; }
+.audience-section + .partner-steps { padding-top: 0; }
 .step-list { list-style: none; margin: 0 0 40px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .step-list li { border-top: 1px solid var(--line); padding-top: 24px; }
 .step-list span { display: block; font-size: 44px; letter-spacing: -.06em; color: var(--green); line-height: 1; margin-bottom: 14px; }

@@ -267,8 +267,9 @@ h1 > span {
   color: #bbb1c6;
   margin: 0 0 12px;
 }
+.intro-dek,
 .intro-body {
-  margin: 0 0 18px;
+  margin-bottom: 18px;
 }
 .intro-when {
   margin: 0 0 18px;
@@ -1247,9 +1248,7 @@ h2 > span {
   .intro-body {
     font-size: 15px;
   }
-  .intro-dek {
-    margin-bottom: 10px;
-  }
+  .intro-dek,
   .intro-body {
     margin-bottom: 22px;
   }
@@ -1272,6 +1271,11 @@ h2 > span {
   margin-top: 54px;
   border-top: 1px solid var(--line);
   padding-top: 26px;
+}
+.program-archive .program-list {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
 }
 .program-title {
   font-size: 22px;
