@@ -72,10 +72,9 @@ ${communities.map(c=>`- ${c.name}: ${c.count} ${c.label}.`).join('\n')}
 
 ## Formats
 
-- On Air: Tuesday and Thursday, 15:00 UTC. Partners sit inside the conversation, not around it: live shows, recurring segments and clips shared across the hosts’ accounts and CR2’s communities with your branding on.
-- Posts: five days a week across @chillwithr2, @R2D2zen and @ripchillpill.
-- Live product testing: hands on usage and feedback on air.
-- Branding: your brand placement on all live episodes, key highlights and posts across @chillwithr2, @R2D2zen and @ripchillpill.
+- On Air (TUE + THU, 15:00 UTC): Live guest slots and recurring segments inside the show, putting your team and story directly in front of the audience.
+- Live product testing (HANDS-ON): We use your product live on stream: real walkthroughs, on-air testing and direct feedback for your team.
+- Branding & distribution (EVERY EPISODE): On-screen brand placement across all livestreams, plus clipped highlights and posts across @chillwithr2, @R2D2zen, @ripchillpill and CR2’s communities.
 
 ## Guests who have appeared on CR2
 
