@@ -71,4 +71,5 @@ html:has(.guest-dialog[open]) { overflow:hidden; }
 .field-optional { color:var(--muted); font-size:11px; }
 @media (max-width: 900px) {
   .booking-dek { font-size:16px; }
+  .booking-fields { grid-template-columns:1fr; gap:16px; }
 }
