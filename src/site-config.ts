@@ -11,14 +11,13 @@ export const X_URL = 'https://x.com/chillwithr2';
 export const SPOTIFY_URL = 'https://open.spotify.com/show/5JWjx7TDqlVgUEwuuccipa';
 export const SOCIAL_IMAGE_ALT = 'Chill with R2 neon sign glowing violet, green and pink against a brick wall.';
 
-// Set the receiving inbox, complete FormSubmit's email activation, then set activated.
-// Do not enable a form with an unverified or placeholder destination.
+// Both open forms post JSON to the CR2 contact worker. Set activated to false to close a form.
+// recipient stays the review inbox on record. It is not part of the public URL.
+export const contactEndpoint = 'https://api.chillwithr2.com/contact';
 export const guestBooking = { recipient: 'michael@ajlaweb3.com', activated: true };
-export const bookingEndpoint = guestBooking.activated && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestBooking.recipient)
-  ? `https://formsubmit.co/ajax/${encodeURIComponent(guestBooking.recipient)}` : '';
+export const bookingEndpoint = guestBooking.activated ? contactEndpoint : '';
 export const sponsorshipContact = { recipient: 'michael@ajlaweb3.com', activated: true };
-export const sponsorEndpoint = sponsorshipContact.activated && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sponsorshipContact.recipient)
-  ? `https://formsubmit.co/ajax/${encodeURIComponent(sponsorshipContact.recipient)}` : '';
+export const sponsorEndpoint = sponsorshipContact.activated ? contactEndpoint : '';
 
 // Change only when the corresponding page's content materially changes.
 export const pageDates = { home: '2026-12-01', partners: '2026-12-01', community: '2026-11-30', episodes: '2026-11-19', ycv: '2026-11-30', live: '2026-12-01', book: '2026-12-01' };

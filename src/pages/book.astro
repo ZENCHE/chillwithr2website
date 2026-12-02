@@ -52,14 +52,14 @@ const days = ['Tuesday, 15:20 UTC', 'Thursday, 15:20 UTC', 'Either'] as const;
           </div>
           <div class="book-form-card contact-panel" data-contact-panel>
             {!ready && <div class="booking-notice"><span class="booking-status-dot" aria-hidden="true"></span><div><strong>Bookings opening soon</strong><p>The request form isn’t open yet. <a href="https://x.com/chillwithr2" target="_blank" rel="noopener noreferrer">Follow CR2 on X for updates <Arrow /></a></p></div></div>}
-            <form id="book-request" method="post" action={ready ? bookingEndpoint.replace('/ajax/', '/') : undefined} data-contact-form data-kind="guest" data-endpoint={bookingEndpoint} data-submit-label="Submit guest request" aria-label="Guest spot request">
+            <form id="book-request" method="post" action={ready ? bookingEndpoint : undefined} data-contact-form data-kind="guest" data-endpoint={bookingEndpoint} data-submit-label="Submit guest request" aria-label="Guest spot request">
               <fieldset disabled={!ready}>
                 <legend class="visually-hidden">Your guest request</legend>
                 <div class="booking-fields">
                   <label for="book-name">Name<input id="book-name" name="name" autocomplete="name" maxlength="100" required placeholder="Your name" /></label>
                   <label for="book-project">Project or company<input id="book-project" name="project" autocomplete="organization" maxlength="160" required placeholder="Project or company" /></label>
-                  <label for="book-x">X handle<input id="book-x" name="xHandle" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="16" pattern="@?[A-Za-z0-9_]{1,15}" title="Your X username, with or without @" required placeholder="@handle" /></label>
-                  <label for="book-email">Email or Telegram<input id="book-email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="you@company.com or @telegram" /></label>
+                  <label for="book-x">X handle<input id="book-x" name="xHandle" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" title="X username, with or without @, or a profile link" required placeholder="@handle" /></label>
+                  <label for="book-email">Email or Telegram<input id="book-email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" title="Email address, or a Telegram username or t.me link" required placeholder="you@company.com or @telegram" /></label>
                   <div class="booking-wide day-field">
                     <span id="book-day-label">Preferred show day</span>
                     <div class="day-picks" role="radiogroup" aria-labelledby="book-day-label">
@@ -74,8 +74,6 @@ const days = ['Tuesday, 15:20 UTC', 'Thursday, 15:20 UTC', 'Either'] as const;
                   <label class="booking-message" for="book-message">What do you want to talk about?<textarea id="book-message" name="message" rows="4" maxlength="3000" required placeholder="Topic, launch, or the story you want to tell"></textarea></label>
                 </div>
                 <div class="booking-honey" aria-hidden="true"><label>Leave this blank<input name="_honey" type="text" tabindex="-1" autocomplete="off" /></label></div>
-                <input type="hidden" name="_subject" value="CR2: Guest spot request" />
-                <input type="hidden" name="_template" value="table" />
                 <button class="booking-submit" type="submit"><span data-submit-text>{ready ? 'Submit guest request' : 'Bookings opening soon'}</span><Arrow /></button>
                 <p class="book-note">We review every request and reply with a booking link if it's a fit.</p>
               </fieldset>

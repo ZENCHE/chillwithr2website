@@ -14,7 +14,7 @@ The CSS/SVG treatment was selected after comparing it with a Three.js normal-map
 
 Edit src/data.ts to update episodes, newest first. Supply real titles, guest handles, display/ISO dates, and canonical replay URLs. The first entry drives the hero replay action, Latest broadcasts previews the first three entries, and the Every episode list below it renders all entries. Update after each Tuesday/Thursday show by adding the new episode at the top (title, guests and the x.com/i/broadcasts replay link from the @chillwithr2 stream post). Company introduction lives in src/pages/index.astro. Styles are in src/styles/global.css; the interaction controller is src/scripts/site.ts. Development builds expose bounded frame statistics in the hero's data-motion-profile attribute; this instrumentation is removed from production.
 
-Keep copy concrete and concise. No repeated mission sections, invented biographies, audience claims, unsupported rankings, or slogans about signals and the next era. Guest booking was requested on November 10, 2026. It remains visibly closed until a receiving inbox is supplied and activated.
+Keep copy concrete and concise. No repeated mission sections, invented biographies, audience claims, unsupported rankings, or slogans about signals and the next era. Guest booking was requested on November 10, 2026. Guest requests and partnership enquiries post to the contact worker while their activated flags are true.
 
 ## Sources and assets
 
@@ -37,13 +37,13 @@ The landing-page section pairs the booking action with a staggered collage of ev
 
 The booking action opens a native dialog with name, X handle, email, project and message. Escape, the close button and backdrop clicks close it; focus returns to the opener. Mobile layouts scroll within the dialog. No visitor data is saved to the site, local storage or a database.
 
-Activated November 17, 2026 at the owner's request: `src/site-config.ts` sets `guestBooking.recipient` to `michael@ajlaweb3.com` with `activated: true`, so the form is open and posts to FormSubmit. FormSubmit sends a one-time activation email to that inbox on the first submission; requests are not delivered until the inbox owner clicks it. No test submission was sent from this repo.
+The guest form on `/book/` and the partnership form on `/partners/` post JSON to `https://api.chillwithr2.com/contact` when `guestBooking.activated` or `sponsorshipContact.activated` is true. Set a flag to false to close that form. The public page does not include an inbox address.
 
-To activate: supply the intended receiving inbox; submit a clearly labeled setup request through FormSubmit for this site; have the inbox owner follow FormSubmit's activation email; then set the real recipient and `activated: true`, rebuild and publish. Test receipt with the owner. The public form endpoint includes the inbox address; after activation, FormSubmit can supply an opaque endpoint if desired. No API secret is required. Never put a placeholder email into production.
+A guest request sends `kind: "guest"` with name, project, X handle, email or Telegram, message, an empty honeypot, and the preferred show day when one is chosen. A partnership enquiry sends `kind: "sponsor"` and may include a company website. X profile links (`https://x.com/handle`, `x.com/handle`, `https://twitter.com/handle`) are normalized to `@handle`. Telegram contacts (`@handle`, `handle`, `t.me/handle`, `https://t.me/handle`) are normalized to `@handle`. A website typed as `example.com` is sent as `https://example.com`. Partnership email stays an email address.
 
-Once enabled, the form posts directly to FormSubmit, using its named email field for reply-to, a fixed subject, a honeypot and the provider's spam controls. Only explicit provider success displays confirmation; activation errors, false/string-false results, rate limits, non-JSON responses and network failures preserve the fields and show retry guidance. A request is not a confirmed guest slot. FormSubmit's provider-side retention and processing are governed by https://formsubmit.co/privacy.pdf. Reference: https://formsubmit.co/documentation and https://formsubmit.co/ajax-documentation.
+The form treats `ok: true`, `success: true`, and `success: "true"` on an HTTP success as delivered. Any other response keeps the fields in place. A non-success response shows `error` from the worker when that field is a string, otherwise a short retry message. Rate limits, non-JSON bodies and network failures also keep the fields. A request is not a confirmed guest slot.
 
-Check the delivery adapter without sending email: `node --experimental-strip-types --test tests/booking-request.test.mjs`. All responses are mocked. Real delivery cannot be verified until the recipient activates it.
+Check the delivery adapter without sending a request: `npm test`. All responses are mocked.
 
 ## Episode pages
 
@@ -84,4 +84,4 @@ References: https://developers.google.com/search/docs/crawling-indexing/sitemaps
 
 Added November 11, 2026. The homepage's understated Sponsor CR2 row sits below guest booking, opens its own contact modal and links Learn more to `/sponsors/`. The Sponsors page ends with the same sponsor form inline at `/sponsors/#sponsor`, replacing the Watch the latest episode closing action. It asks for name, email, company/project, message and an optional X handle. No rates, packages or audience guarantees are invented.
 
-`ContactForm.astro` shares markup and response handling between guest and sponsor forms. Each form has distinct IDs, its own state, and a separate subject: `CR2: Partnership inquiry` (was `CR2 — Sponsorship inquiry` before November 18, 2026) versus `CR2: Guest spot request` (was `CR2 — Guest spot request` before November 18, 2026). `sponsorshipContact` in `src/site-config.ts` was activated on November 17, 2026 at the owner's request with recipient `michael@ajlaweb3.com` (same inbox as guest booking). FormSubmit's one-time activation email for that inbox must be confirmed before deliveries arrive. No test submission was sent. Guest and sponsor delivery can use the same verified inbox or separate addresses. The existing guest-booking activation instructions apply. No inquiry is sent or retained while either form is closed.
+`ContactForm.astro` shares markup and response handling between guest and sponsor forms. Partnership enquiries use the same contact worker with `kind: "sponsor"`. No inquiry is sent while `sponsorshipContact.activated` is false.
