@@ -3,14 +3,68 @@ import Socials from './Socials.astro';
 interface Props { active?: 'home' | 'partners' | 'community' | 'episodes' | 'book' | 'none' }
 const { active = 'home' } = Astro.props;
 const home = active === 'home';
+const links = [
+  { href: '/episodes/', label: 'Episodes', key: 'episodes' },
+  { href: '/community/', label: 'Community', key: 'community' },
+  { href: '/book/', label: 'Book a spot', key: 'book' },
+  { href: '/partners/', label: 'Become a partner', key: 'partners' },
+] as const;
 ---
 <header class="header wrap">
-  <a class="brand" href={home ? '#top' : '/'} aria-label="CR2 home"><img src="/assets/studio-mark.svg" width="62" height="56" alt="CR2" /><span>INDEPENDENT<br />MEDIA</span></a>
-  <nav aria-label="Primary navigation">
-    <a href="/episodes/" aria-current={active === 'episodes' ? 'page' : undefined}>Episodes</a>
-    <a href="/community/" aria-current={active === 'community' ? 'page' : undefined}>Community</a>
-    <a href="/book/" aria-current={active === 'book' ? 'page' : undefined}>Book a spot</a>
-    <a href="/partners/" aria-current={active === 'partners' ? 'page' : undefined}>Become a partner</a>
+  <a class="brand" href={home ? '#top' : '/'} aria-label="CR2 home"><img src="/assets/studio-mark.svg" width="62" height="56" alt="CR2" /></a>
+  <nav id="site-menu" aria-label="Primary navigation">
+    {links.map((link) => <a href={link.href} aria-current={active === link.key ? 'page' : undefined}>{link.label}</a>)}
   </nav>
   <Socials />
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+    <span class="menu-toggle-icon" aria-hidden="true"></span>
+  </button>
 </header>
+<noscript>
+  <style>
+    @media (max-width: 760px) {
+      .menu-toggle { display: none !important; }
+      .header { height: auto !important; flex-wrap: wrap !important; }
+      #site-menu { display: flex !important; position: static !important; flex-direction: row; flex-wrap: wrap; width: auto; padding: 0; border: 0; background: transparent; box-shadow: none; }
+    }
+  </style>
+</noscript>
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('site-menu');
+  if (toggle instanceof HTMLButtonElement && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.classList.toggle('is-open', open);
+    };
+    toggle.addEventListener('click', (event) => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      setOpen(open);
+      if (!open || event.detail !== 0) return;
+      const first = menu.querySelector('a');
+      if (first instanceof HTMLAnchorElement) first.focus();
+    });
+    menu.addEventListener('click', (event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('click', (event) => {
+      if (toggle.getAttribute('aria-expanded') !== 'true') return;
+      const target = event.target;
+      if (!(target instanceof Node) || toggle.contains(target) || menu.contains(target)) return;
+      setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    const desktop = window.matchMedia('(min-width: 761px)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    desktop.addEventListener('change', closeOnDesktop);
+  }
+</script>
