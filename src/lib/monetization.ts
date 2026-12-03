@@ -1,15 +1,5 @@
-import { goHref } from './go';
-
-export function railCopy(ref: string) {
+export function railCopy() {
   return {
-    mosh: {
-      eyebrow: 'Partner',
-      title: 'Mosh',
-      body: 'Powering Chill with R2.',
-      button: 'Visit Mosh',
-      href: goHref('mosh', ref),
-      disclosure: 'Sponsored by Mosh.'
-    },
     partnerLine: 'Want your brand on CR2? See how to partner with us.',
     partnerLabel: 'Partner with CR2',
     partnerHref: '/partners/'

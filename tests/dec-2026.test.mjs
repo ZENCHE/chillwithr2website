@@ -23,7 +23,7 @@ test('tools page is gone and Green Feed stays off the public pages', () => {
   assert.equal(existsSync(new URL('../src/pages/tools/index.md.ts', import.meta.url)), false);
   const copy = readFileSync(new URL('../src/lib/monetization.ts', import.meta.url), 'utf8');
   assert.equal(banned.test(copy), false);
-  assert.match(copy, /body: 'Powering Chill with R2\.'/);
+  assert.doesNotMatch(copy, /Powering Chill with R2|Sponsored by Mosh/);
   assert.doesNotMatch(copy, /existing_partners|EXISTING PARTNERS/);
   assert.doesNotMatch(copy, /\/tools\/?|paid partner|fee discount|airdrop|monthly fee|#ad/i);
   assert.doesNotMatch(copy, /home_strip|TOOLS AND PARTNERS/);
@@ -33,7 +33,6 @@ test('partner boilerplate on home and partners does not say paid partner', () =>
   const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
   const home = read('../src/pages/index.astro');
   const partners = read('../src/pages/partners.astro');
-  const rail = read('../src/components/EpisodeRail.astro');
   const episode = read('../src/pages/episodes/[slug]/index.astro');
   const header = read('../src/components/Header.astro');
   const copy = read('../src/lib/monetization.ts');
@@ -41,7 +40,7 @@ test('partner boilerplate on home and partners does not say paid partner', () =>
   const discovery = read('../src/lib/discovery.ts');
   const go = read('../src/lib/go.ts');
   const llms = read('../src/pages/llms.txt.ts');
-  const rendered = [home, partners, rail, episode, header, copy, pages, discovery, go, llms].join('\n');
+  const rendered = [home, partners, episode, header, copy, pages, discovery, go, llms].join('\n');
   assert.doesNotMatch(rendered, /paid partner/i);
   assert.doesNotMatch(rendered, /\bpaid\b/i);
   assert.doesNotMatch(rendered, /\/tools\/?(?!\.css)/);
@@ -50,7 +49,8 @@ test('partner boilerplate on home and partners does not say paid partner', () =>
   assert.doesNotMatch(partners, /independent media for crypto, finance and tech|founding partner|founders and builders shaping Robinhood Chain/);
   assert.doesNotMatch(rendered, /powered by Mosh, our founding partner/);
   assert.match(partners, /Three steps to go live\./);
-  assert.match(copy, /body: 'Powering Chill with R2\.'/);
+  assert.doesNotMatch(copy, /Powering Chill with R2|Sponsored by Mosh/);
+  assert.doesNotMatch(episode, /EpisodeRail|episode-rail|Powering Chill with R2|Sponsored by Mosh/);
   assert.match(go, /disclosure: 'Mosh is a partner\.'/);
   assert.match(partners, /CR2 is powered by Mosh\./);
   assert.match(partners, /goHref\('mosh', 'footer'\)/);
@@ -58,6 +58,31 @@ test('partner boilerplate on home and partners does not say paid partner', () =>
   assert.doesNotMatch(partners, /EXISTING PARTNERS|Existing partners\.|existing-partners/);
   assert.match(partners, /following crypto, finance and tech\./);
   assert.doesNotMatch(partners, /following Robinhood Chain and onchain markets/);
+});
+
+test('episode pages do not render the Mosh partner sidebar', () => {
+  const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+  const episode = read('../src/pages/episodes/[slug]/index.astro');
+  const css = read('../src/styles/episode.css');
+  const copy = read('../src/lib/monetization.ts');
+  assert.equal(existsSync(new URL('../src/components/EpisodeRail.astro', import.meta.url)), false);
+  assert.doesNotMatch(episode, /EpisodeRail|episode-rail|rail-card|Powering Chill with R2|Sponsored by Mosh|aria-label="Partner"/);
+  assert.doesNotMatch(css, /episode-rail|rail-card|minmax\(0,\s*1fr\)\s*300px/);
+  assert.doesNotMatch(copy, /Powering Chill with R2|Sponsored by Mosh|eyebrow: 'Partner'/);
+  assert.match(episode, /episode-partner-line/);
+  assert.match(episode, /partner\.partnerLabel/);
+  assert.match(copy, /partnerLabel: 'Partner with CR2'/);
+  assert.match(episode, /goHref\('mosh', 'footer'\)/);
+  assert.match(css, /episode-hero-lead/);
+  assert.match(css, /episode-hero-body/);
+  const partners = read('../src/pages/partners.astro');
+  assert.match(partners, /CR2 is powered by Mosh\./);
+  assert.match(partners, /Visit Mosh/);
+  const goPage = read('../src/pages/go/[slug].astro');
+  const go = read('../src/lib/go.ts');
+  assert.match(goPage, /GoRedirect/);
+  assert.match(go, /mosh:/);
+  assert.match(go, /destination: goTargets\.mosh/);
 });
 
 test('homepage has no tools strip and partners has no Existing partners section', () => {
