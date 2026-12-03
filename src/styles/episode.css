@@ -1,14 +1,11 @@
 /* Episode pages. Mobile first; reuses the Partners layout (about.css) and homepage rows (global.css). */
-.episode-intro { grid-template-columns: minmax(0, 860px); padding-block: 40px 8px; }
+.episode-intro { grid-template-columns: minmax(0, 1fr); padding-block: 40px 16px; }
 .episode-frame { display: flex; flex-direction: column; gap: 8px; }
 .episode-main { min-width: 0; }
 .episode-player { margin: 12px 0 8px; }
-.episode-rail { display: grid; gap: 16px; margin: 28px 0; }
-.rail-card { border: 1px solid #ffffff24; border-radius: 10px; padding: 18px 18px 8px; background: #1b1425; }
-.rail-card h2 { font-size: 26px; margin: 0 0 8px; }
-.rail-card p { color: #c1b8ca; line-height: 1.55; margin: 0 0 12px; }
-.rail-card .about-primary, .rail-link { min-height: 44px; }
-.rail-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; color: var(--green); }
+.episode-hero-lead,
+.episode-hero-body { min-width: 0; }
+.episode-hero-body .about-dek { max-width: 42rem; }
 .episode-partner-line { margin: 8px 0 48px; color: #c1b8ca; line-height: 1.6; }
 .episode-partner-line a { display: inline-flex; align-items: center; min-height: 44px; margin-left: 8px; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 .stamped-list, .mentioned-list { list-style: none; margin: 0; padding: 0; }
@@ -35,10 +32,18 @@
 .ask-count, .ask-feedback { color: var(--muted); font-size: 13px; margin: 0; }
 .next-preview { border: 1px solid #ffffff24; border-radius: 10px; padding: 18px; background: #1b1425; }
 @media (min-width: 1100px) {
-  .episode-frame { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 40px; align-items: start; }
-  .episode-main { grid-column: 1; }
-  .episode-rail { grid-column: 2; grid-row: 1; position: sticky; top: 24px; align-self: start; margin: 48px 0 0; }
-  .episode-partner-line { grid-column: 1 / -1; }
+  .episode-page .episode-intro:not(:has(.episode-video)) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    column-gap: clamp(36px, 4vw, 80px);
+    align-items: start;
+    padding-block: 64px 36px;
+  }
+  .episode-page .episode-intro:not(:has(.episode-video)) .about-copy { display: contents; }
+  .episode-page .episode-intro:not(:has(.episode-video)) .episode-crumbs { grid-column: 1 / -1; margin-bottom: 12px; }
+  .episode-page .episode-intro:not(:has(.episode-video)) .episode-hero-lead { grid-column: 1; grid-row: 2; }
+  .episode-page .episode-intro:not(:has(.episode-video)) .episode-hero-body { grid-column: 2; grid-row: 2; align-self: end; }
+  .episode-page .episode-intro:not(:has(.episode-video)) .episode-hero-body .about-dek { max-width: none; }
+  .episode-page .episode-intro:not(:has(.episode-video)) .about-copy h1 { margin-bottom: 0; }
   .ask-layout { grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.8fr); align-items: start; }
 }
 @media (max-width: 700px) {
@@ -77,8 +82,8 @@
 .episode-page .guest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .episode-page .guest-section { margin-top: 56px; }
 @media (min-width: 900px) {
-  .episode-intro { grid-template-columns: 1.2fr 1fr; padding-block: 60px 70px; }
-  .episode-intro:not(:has(.episode-video)) { grid-template-columns: minmax(0, 860px); }
+  .episode-intro,
+  .episode-intro:not(:has(.episode-video)) { grid-template-columns: minmax(0, 1fr); padding-block: 56px 28px; }
   .episode-intro.has-video { grid-template-columns: 1fr 1.2fr; column-gap: clamp(32px, 4vw, 64px); }
   .episode-intro.has-video .about-copy > * { grid-column: 1; }
   .episode-intro.has-video .episode-video { grid-column: 2; grid-row: 1 / span 6; align-self: center; margin: 0; }
