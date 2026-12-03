@@ -34,10 +34,10 @@
       "date": "2026-12-03",
       "label": "Thu 3 Dec",
       "name": "Galileo Wilson",
-      "role": "Wilson Growth.",
+      "role": "Founder of Wilson Growth.",
       "handle": "galileowilson",
       "photo": "galileowilson.jpg",
-      "upcoming": true
+      "episode": "/episodes/ep-17-double-down-or-sit-out/"
     }
   ]
 }
