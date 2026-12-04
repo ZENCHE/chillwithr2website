@@ -23,14 +23,13 @@
 .episode-pager span { color: var(--muted); font: 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
 .episode-pager a[rel="next"] { text-align: right; }
 .ask-layout { display: grid; gap: 28px; }
-.ask-sub, .next-preview p { color: #c1b8ca; line-height: 1.6; }
+.ask-sub { color: #c1b8ca; line-height: 1.6; }
 .ask-form { display: grid; gap: 12px; }
 .ask-form label, .ask-form textarea, .ask-form input[type="text"] { display: grid; gap: 8px; }
 .ask-form textarea, .ask-form input[type="text"] { width: 100%; border: 1px solid #ffffff26; border-radius: 4px; padding: 12px 13px; font: 400 16px/1.4 "Space Grotesk Variable", sans-serif; color: var(--cream); background: #120e1b; }
 .ask-pills { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .ask-pills label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 99px; }
 .ask-count, .ask-feedback { color: var(--muted); font-size: 13px; margin: 0; }
-.next-preview { border: 1px solid #ffffff24; border-radius: 10px; padding: 18px; background: #1b1425; }
 @media (min-width: 1100px) {
   .episode-page .episode-intro:not(:has(.episode-video)) {
     grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
@@ -44,7 +43,6 @@
   .episode-page .episode-intro:not(:has(.episode-video)) .episode-hero-body { grid-column: 2; grid-row: 2; align-self: end; }
   .episode-page .episode-intro:not(:has(.episode-video)) .episode-hero-body .about-dek { max-width: none; }
   .episode-page .episode-intro:not(:has(.episode-video)) .about-copy h1 { margin-bottom: 0; }
-  .ask-layout { grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.8fr); align-items: start; }
 }
 @media (max-width: 700px) {
   .episode-pager { grid-template-columns: 1fr; }

@@ -72,6 +72,8 @@
 .about-page .about-note,
 .guest-section .about-note { font-size: 11px; line-height: 1.65; color: #aaa0b5; margin: 15px 0 0; max-width: none; }
 .guest-section { padding-block: 65px; background: radial-gradient(ellipse at 15% 0,#8b4dff14,transparent 65%), #1b1425; border-block: 1px solid #ffffff10; }
+/* Homepage insets this band with .wrap. Other uses (episode pages) are the panel itself, so the heading and cards need their own inset. */
+.guest-section:not(:has(> .wrap)) { padding-inline: 64px; }
 .guest-heading { display: flex; justify-content: space-between; gap: 30px; align-items: flex-end; margin-bottom: 40px; }
 .guest-heading .eyebrow { margin: 0 0 19px; }
 .guest-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 22px; }
@@ -105,6 +107,10 @@
   .audience-grid { gap: 36px; }
   .about-section-heading { column-gap: 36px; }
   .guest-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+  .guest-section:not(:has(> .wrap)) { padding-inline: 24px; }
+}
+@media (max-width: 760px) {
+  .guest-section:not(:has(> .wrap)) { padding-inline: 16px; }
 }
 @media (max-width:850px) {
   .about-intro { grid-template-columns: 1fr 1fr; gap: 30px; }
