@@ -32,11 +32,6 @@ const endpoint = guestQuestionEndpoint;
         <p class="ask-feedback" data-ask-feedback role="status" aria-live="polite"></p>
       </form>
     </div>
-    <aside class="next-preview">
-      <p class="eyebrow">NEXT EPISODE</p>
-      <p>The next guest slot is still open.</p>
-      <p data-ask-clock>Live Tuesday and Thursday, 15:00 UTC.</p>
-    </aside>
   </div>
 </section>
 <script is:inline define:vars={{ endpoint }}>
@@ -104,8 +99,8 @@ const endpoint = guestQuestionEndpoint;
     var when = next.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', timeZone: 'UTC' });
     var bucharest = next.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Bucharest' });
     var line = 'Live ' + when + ', 15:00 UTC / ' + bucharest + ' Bucharest. Best questions get asked on air.';
-    document.querySelectorAll('[data-ask-when], [data-ask-clock]').forEach(function (node) {
-      node.textContent = node.hasAttribute('data-ask-clock') ? 'Live ' + when + ', 15:00 UTC / ' + bucharest + ' Bucharest.' : line;
+    document.querySelectorAll('[data-ask-when]').forEach(function (node) {
+      node.textContent = line;
     });
   })();
 </script>
