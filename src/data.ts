@@ -270,8 +270,8 @@ export const communityChannels = [
   {
     intent: 'With the hosts',
     name: 'Gypsy Traders on Telegram',
-    handle: 't.me/gypsytrades',
-    url: 'https://t.me/gypsytrades',
+    handle: 't.me/gypsygambles',
+    url: 'https://t.me/gypsygambles',
     note: "Chill Pill's degen corner and his onchain and offchain personal diary.",
     cta: 'Join Gypsy Traders',
     accent: 'pink',
