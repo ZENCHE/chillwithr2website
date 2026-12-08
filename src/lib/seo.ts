@@ -63,10 +63,10 @@ export function episodeSchema(page:EpisodePage){
   const {hasPart:_all,...seriesLite}=series;
   const found=episodeNodes.find(n=>n['@id']===episodeId(page.number));
   // VideoObject only when the episode has a YouTube ID. duration is ISO 8601 from src/lib/youtube-durations.json (from the trimmed YouTube file); omitted if missing.
-  const id=page.youtubeId; const videoId=absolute(page.path+'#video');
-  const video=id?{'@type':'VideoObject','@id':videoId,name:`Episode ${page.number}: ${page.episode.title}`,description:page.description,thumbnailUrl:[`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,`https://i.ytimg.com/vi/${id}/hqdefault.jpg`],uploadDate:page.episode.dateTime,embedUrl:`https://www.youtube-nocookie.com/embed/${id}`,contentUrl:`https://www.youtube.com/watch?v=${id}`,inLanguage:'en',publisher:{'@id':ORG_ID},isPartOf:{'@id':episodeId(page.number)},...(page.durationIso?{duration:page.durationIso}:{})}:undefined;
-  const own=found&&video?{...found,video:{'@id':videoId}}:found;
-  return graph([...(own?[own]:[]),...(video?[video]:[]),webPage('WebPage',page.path,page.title,page.description,{mainEntity:{'@id':episodeId(page.number)},datePublished:page.episode.dateTime}),breadcrumb(page.path,crumbs)],seriesLite);
+  const mk=(id:string,suffix:string,name:string,description:string,iso?:string)=>({'@type':'VideoObject','@id':absolute(page.path+'#video'+suffix),name,description,thumbnailUrl:[`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,`https://i.ytimg.com/vi/${id}/hqdefault.jpg`],uploadDate:page.episode.dateTime,embedUrl:`https://www.youtube-nocookie.com/embed/${id}`,contentUrl:`https://www.youtube.com/watch?v=${id}`,inLanguage:'en',publisher:{'@id':ORG_ID},isPartOf:{'@id':episodeId(page.number)},...(iso?{duration:iso}:{})});
+  const videos=page.parts?page.parts.map((pt,i)=>pt.youtubeId?mk(pt.youtubeId,'-part'+(i+1),`Episode ${page.number} ${pt.label}: ${pt.title}`,pt.summary,pt.durationIso):undefined).filter((v):v is ReturnType<typeof mk>=>!!v):page.youtubeId?[mk(page.youtubeId,'',`Episode ${page.number}: ${page.episode.title}`,page.description,page.durationIso)]:[];
+  const own=found&&videos.length?{...found,video:page.parts?videos.map(v=>({'@id':v['@id']})):{'@id':videos[0]['@id']}}:found;
+  return graph([...(own?[own]:[]),...videos,webPage('WebPage',page.path,page.title,page.description,{mainEntity:{'@id':episodeId(page.number)},datePublished:page.episode.dateTime}),breadcrumb(page.path,crumbs)],seriesLite);
 }
 export function bookSchema(title:string,description:string){
   const crumbs=[{name:'CR2',path:'/'},{name:'Book a spot',path:'/book/'}];

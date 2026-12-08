@@ -16,13 +16,25 @@ const chapter=z.object({time:time.optional(),start:time.optional(),timestamp:tim
 // A YouTube video ID is exactly 11 characters from A-Z, a-z, 0-9, '_' and '-' (not a URL).
 const youtubeIdField=z.string().trim().regex(/^[A-Za-z0-9_-]{11}$/,'must be an 11-character YouTube video ID (the part after watch?v=), not a URL');
 const guest=z.union([handle,z.object({handle,name:text(80).optional(),role:text(160).optional()})]);
+const partSchema=z.object({
+  label:text(20),
+  title:text(140),
+  summary:text(600),
+  youtube_id:youtubeIdField.nullable().optional(),
+  duration:z.string().regex(/^PT(?:\d+H)?(?:\d+M)?(?:\d+S)?$/,'must be an ISO 8601 duration like PT1H4M58S').optional(),
+  takeaways:z.array(text(400)).min(4,'needs 4 or 5 takeaways').max(5,'needs 4 or 5 takeaways'),
+  chapters:z.array(chapter).min(1),
+  guests:z.array(handle).min(1)
+});
 export const episodePageSchema=z.object({
   slug:z.string().trim().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/,'must be lowercase-kebab-case'),
   seo_title:text(90),
   meta_description:text(320),
   summary:text(600),
-  takeaways:z.array(text(400)).min(4,'needs 4 or 5 takeaways').max(5,'needs 4 or 5 takeaways'),
-  chapters:z.array(chapter).min(1),
+  takeaways:z.array(text(400)).min(4,'needs 4 or 5 takeaways').max(5,'needs 4 or 5 takeaways').optional(),
+  chapters:z.array(chapter).min(1).optional(),
+  // Optional: split episodes (one page, one section per YouTube video). Replaces the top-level takeaways and chapters.
+  parts:z.array(partSchema).min(2).max(4).optional(),
   guests:z.array(guest).optional(),
   topics:z.array(text(60)).min(1),
   community_line:text(400),
@@ -47,7 +59,7 @@ export const episodePageSchema=z.object({
     disclosureNote:text(200).optional()
   })).max(12).optional(),
   transcript:z.string().trim().min(1).max(80000).refine(noEmDash,'contains an em-dash or en-dash').optional()
-}).refine(d=>!(d.youtube_id&&d.youtubeId&&d.youtube_id!==d.youtubeId),{message:'youtube_id and youtubeId disagree; keep one',path:['youtubeId']});
+}).refine(d=>d.parts||(d.takeaways&&d.chapters),{message:'needs takeaways and chapters, or parts',path:['parts']}).refine(d=>!(d.youtube_id&&d.youtubeId&&d.youtube_id!==d.youtubeId),{message:'youtube_id and youtubeId disagree; keep one',path:['youtubeId']});
 
 // Guard: names that must never appear on the site are checked by hash, so the
 // names themselves are not stored in this public repo.
@@ -69,6 +81,7 @@ const bare=(h:string)=>h.replace(/^@/,'');
 
 export interface TimestampedTakeaway { timestamp:string; seconds:number; headline:string; summary:string; speakerHandle:string; }
 export interface LinkMentioned { label:string; url:string; category:string; disclosureNote?:string; }
+export interface EpisodePart { label:string; title:string; summary:string; youtubeId?:string; durationIso?:string; takeaways:string[]; chapters:{seconds:number;label:string;title:string}[]; guests:{handle:string;name:string;role?:string;url:string}[]; }
 export interface EpisodePage {
   number:string; episode:Episode; path:string; title:string; description:string; summary:string;
   takeaways:string[]; chapters:{seconds:number;label:string;title:string}[];
@@ -77,6 +90,7 @@ export interface EpisodePage {
   timestampedTakeaways?:TimestampedTakeaway[];
   linksMentioned?:LinkMentioned[];
   transcript?:string;
+  parts?:EpisodePart[];
 }
 function build():EpisodePage[]{
   const pages=Object.entries(raw).map(([file,data])=>{
@@ -102,12 +116,19 @@ function build():EpisodePage[]{
       return {handle:k.handle,name:k.name,role:k.role.replace(/[¹²]/g,''),url:`https://x.com/${k.handle}`};
     });
     const slug=d.slug.startsWith(`ep-${number}-`)?d.slug.slice(6):d.slug;
-    const page:EpisodePage={number:number!,episode,path:`/episodes/ep-${number}-${slug}/`,title:d.seo_title,description:d.meta_description,summary:d.summary,takeaways:d.takeaways,
-      chapters:d.chapters.map(c=>{const s=toSeconds((c.time??c.start??c.timestamp)!);return {seconds:s,label:clock(s),title:c.title};}).sort((a,b)=>a.seconds-b.seconds),
+    const page:EpisodePage={number:number!,episode,path:`/episodes/ep-${number}-${slug}/`,title:d.seo_title,description:d.meta_description,summary:d.summary,takeaways:d.takeaways??[],
+      chapters:(d.chapters??[]).map(c=>{const s=toSeconds((c.time??c.start??c.timestamp)!);return {seconds:s,label:clock(s),title:c.title};}).sort((a,b)=>a.seconds-b.seconds),
       guests:people,topics:d.topics,communityLine:d.community_line,communityUrl:d.community_url,communityCta:d.community_cta,youtubeId:d.youtubeId??d.youtube_id??undefined,
       timestampedTakeaways:d.timestamped_takeaways?.map(t=>({timestamp:t.timestamp,seconds:t.seconds,headline:t.headline,summary:t.summary,speakerHandle:t.speakerHandle.replace(/^@/,'')})),
       linksMentioned:d.links_mentioned,transcript:d.transcript};
-    page.durationIso=page.youtubeId?durationIso(number!):undefined;
+    const chaps=(cs:NonNullable<typeof d.chapters>)=>cs.map(c=>{const t=toSeconds((c.time??c.start??c.timestamp)!);return {seconds:t,label:clock(t),title:c.title};}).sort((a,b)=>a.seconds-b.seconds);
+    if(d.parts){
+      page.parts=d.parts.map(pt=>{
+        const ppl=pt.guests.map(g=>{const k=guests.find(x=>x.handle.toLowerCase()===bare(g).toLowerCase())??fail(`part guest ${g} has no entry in the guests list in src/data.ts`) as never;return {handle:k.handle,name:k.name,role:k.role.replace(/[¹²]/g,''),url:`https://x.com/${k.handle}`};});
+        return {label:pt.label,title:pt.title,summary:pt.summary,youtubeId:pt.youtube_id??undefined,durationIso:pt.youtube_id?pt.duration:undefined,takeaways:pt.takeaways,chapters:chaps(pt.chapters),guests:ppl};
+      });
+      page.youtubeId=undefined; page.durationIso=undefined;
+    } else page.durationIso=page.youtubeId?durationIso(number!):undefined;
     const hit=blockedWord(JSON.stringify(d)); if(hit!==undefined) fail('contains a name that must not appear on the site. Replace it with the X handle (that1618guy) in the draft, or add it to the redaction list, and sync again.');
     return page;
   });

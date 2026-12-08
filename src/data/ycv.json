@@ -38,6 +38,24 @@
       "handle": "galileowilson",
       "photo": "galileowilson.jpg",
       "episode": "/episodes/ep-17-double-down-or-sit-out/"
+    },
+    {
+      "date": "2026-12-08",
+      "label": "Tue 8 Dec",
+      "name": "CK",
+      "role": "Co-founder of R3ACH.",
+      "handle": "CaptainCKeth",
+      "photo": "captaincketh.jpg",
+      "episode": "/episodes/ep-18-who-do-you-trust-now/"
+    },
+    {
+      "date": "2026-12-10",
+      "label": "Thu 10 Dec",
+      "name": "Meta Alchemist",
+      "role": "Building vibe/vibe.",
+      "handle": "meta_alchemist",
+      "photo": "meta_alchemist.jpg",
+      "upcoming": true
     }
   ]
 }

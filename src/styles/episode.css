@@ -100,3 +100,6 @@
   .episode-cell:has(.episode-replay) { border-bottom: 1px solid var(--line); padding-bottom: 20px; }
   .episode-replay { margin: 0 0 0 130px; }
 }
+
+.episode-part { padding-top: 72px; scroll-margin-top: 20px; }
+.episode-part > .about-section-heading h2 { max-width: 28ch; }

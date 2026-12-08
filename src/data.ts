@@ -12,6 +12,15 @@ export interface Episode {
 // Each entry is grounded in an announcement or replay on @chillwithr2.
 export const episodes: Episode[] = [
   {
+    number: '18',
+    title: 'Who do you trust now?',
+    guests: '@CaptainCKeth · @that1618guy',
+    date: '08 DEC 2026',
+    dateTime: '2026-12-08',
+    url: 'https://x.com/i/broadcasts/2XyejmzvNanqez',
+    accent: 'green'
+  },
+  {
     number: '17',
     title: 'Double down or sit out?',
     guests: '@galileowilson · @justinbebis',
@@ -196,7 +205,8 @@ export const guests = [
   { name: 'Matthew Fisher', handle: 'mfisher10x', role: 'CEO, Katana' },
   { name: 'Ola', handle: 'thegreatola', role: 'AI engineer, building Vano · ex-growth, Irys' },
   { name: 'Abhi', handle: '0xAbhiP', role: 'Founder, AP Collective · Full-stack growth for crypto & AI' },
-  { name: 'Galileo Wilson', handle: 'galileowilson', role: 'Founder, Wilson Growth · Whop, Avalanche, Raydium & more' }
+  { name: 'Galileo Wilson', handle: 'galileowilson', role: 'Founder, Wilson Growth · Whop, Avalanche, Raydium & more' },
+  { name: 'CK', handle: 'CaptainCKeth', role: 'Co-founder, R3ACH · Influencer marketing' }
 ];
 // Four public communities only. Do not add MHH Colony.
 export const communities = [

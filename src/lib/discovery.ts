@@ -162,7 +162,33 @@ ${episodes.map(e=>{const p=episodePages.find(x=>x.number===e.number);const r=rep
 - [Broadcast feed](${SITE_URL}/feed.xml)
 - [CR2 on X](https://x.com/chillwithr2)
 `;
-export const episodeMarkdown=(p:EpisodePage)=>`# Episode ${p.number}: ${p.episode.title}
+export const episodeMarkdown=(p:EpisodePage)=>p.parts?`# Episode ${p.number}: ${p.episode.title}
+
+> ${p.summary}
+
+Canonical page: ${SITE_URL}${p.path}
+Live on X: ${p.episode.dateTime}. The episode is published in ${p.parts.length} parts.
+
+${p.parts.map(pt=>`## ${pt.label}: ${pt.title}
+
+${pt.summary}${pt.youtubeId?` [Watch on YouTube](https://www.youtube.com/watch?v=${pt.youtubeId}).`:''}
+
+### Key takeaways
+
+${pt.takeaways.map(t=>`- ${t}`).join('\n')}
+
+### Chapters
+
+${pt.chapters.map(c=>`- ${c.label} ${c.title}`).join('\n')}
+
+### Guests
+
+${pt.guests.map(g=>`- [${g.name}](${g.url}), @${g.handle}${g.role?`: ${g.role}`:''}`).join('\n')}
+`).join('\n')}
+Topics: ${p.topics.join(', ')}.
+
+${p.communityLine}${p.communityUrl?` [${p.communityCta??'Join the community'}](${p.communityUrl})`:''}
+`:`# Episode ${p.number}: ${p.episode.title}
 
 > ${p.summary}
 
