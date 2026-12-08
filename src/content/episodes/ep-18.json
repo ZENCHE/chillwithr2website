@@ -1,19 +1,19 @@
 {
   "episode": "18",
   "slug": "ep-18-who-do-you-trust-now",
-  "seo_title": "Who Do You Trust Now? with CaptainCKeth and that1618guy",
-  "meta_description": "Episode 18 in two parts: CaptainCKeth of R3ACH on influencer marketing and his path in crypto for Young Crypto Voices, then that1618guy of Stateofblocks on macro, charts and crypto this week.",
-  "summary": "Episode 18 is published in two parts. Part 1 is Young Crypto Voices with CaptainCKeth, co-founder of R3ACH, and Part 2 is the macro, charts and crypto segment with that1618guy of Stateofblocks.",
+  "seo_title": "Who Do You Trust Now? with CK and that1618guy",
+  "meta_description": "Episode 18 in two parts: CK of R3ACH on influencer marketing and his path in crypto for Young Crypto Voices, then that1618guy of Stateofblocks on macro, charts and crypto this week.",
+  "summary": "Episode 18 is published in two parts. Part 1 is Young Crypto Voices with CK, co-founder of R3ACH, and Part 2 is the macro, charts and crypto segment with that1618guy of Stateofblocks.",
   "parts": [
     {
       "label": "Part 1",
       "title": "Who do you trust now? with CaptainCKeth / Young Crypto Voices",
-      "summary": "Young Crypto Voices continues. The hosts react to a wild weekend in crypto and talk about where to start trading, then CaptainCKeth, co-founder of R3ACH, shares his path from a Liberty University entrepreneurship class and early NFTs to a custom shoe business and the Wayfinder marketing agency, and explains how influencer marketing works.",
+      "summary": "Young Crypto Voices continues. The hosts react to a wild weekend in crypto and talk about where to start trading, then CK, co-founder of R3ACH, shares his path from studying entrepreneurship and early NFTs to a custom shoe business and the Wayfinder marketing agency, and explains how influencer marketing works.",
       "youtube_id": "AAAAAAAAAAA",
       "duration": "PT1H4M58S",
       "takeaways": [
         "R2 opened the show with a win from the week and said he plans to start trading more actively to build volume. His advice to anyone starting out: if you manage not to lose money you will make money, so think about how not to lose before you chase the next big move.",
-        "CaptainCKeth got into crypto through a friend on his college hall who made a million dollars trading. He lost money trading NFTs, decided the business side suited him better, ran a custom shoe business tied to NFTs, and later merged his independent ventures with his co-founders into the Wayfinder marketing agency.",
+        "CK got into crypto through a friend on his college hall who made a million dollars trading. He lost money trading NFTs, decided the business side suited him better, ran a custom shoe business tied to NFTs, and later merged his independent ventures with his co-founders into the Wayfinder marketing agency.",
         "He breaks influencer marketing into three variables: reach, authority (how much of that audience cares about what the creator says) and product-market fit. His advice to creators is to focus on growing themselves, because the opportunities come to the creators who do.",
         "He says his agency's revenue tracked the Bitcoin chart almost exactly, and that his team has since diversified into AI. They avoid token promotion because of the legal gray area, and he explains why a quiet market can be a good time to buy attention.",
         "On trust in crypto marketing, he says brands should set clear boundaries and enforce them in every deal, and argues that an in-house clipping network makes more sense than relying on one agency. The hosts close the segment by saying they will cut it into shorts."
@@ -21,83 +21,135 @@
       "chapters": [
         {
           "time": "00:00:00",
-          "title": "Welcome back and R2's win of the week"
+          "title": "Welcome: a new week of Young Crypto Voices and The State of Blocks"
         },
         {
-          "time": "00:05:30",
-          "title": "Where to start trading, and how not to lose money"
+          "time": "00:01:09",
+          "title": "Opening a Pump.fun account on stream, and why volume matters now"
         },
         {
-          "time": "00:12:20",
-          "title": "Reacting to a wild weekend in crypto"
+          "time": "00:03:55",
+          "title": "A week in a trading competition: staying capital efficient"
         },
         {
-          "time": "00:16:35",
-          "title": "New stream ideas and a Champions League watch-along"
+          "time": "00:05:53",
+          "title": "Mobile-only campaigns, and why desktop users still matter"
         },
         {
-          "time": "00:18:46",
-          "title": "CaptainCKeth joins Young Crypto Voices"
+          "time": "00:11:13",
+          "title": "First rule: don't lose money while chasing opportunities"
         },
         {
-          "time": "00:21:03",
-          "title": "From Liberty University to NFTs"
+          "time": "00:12:01",
+          "title": "A wild weekend: sentiment, Elon and quantum fear"
         },
         {
-          "time": "00:23:30",
-          "title": "The custom shoe business and a hard lesson"
+          "time": "00:16:49",
+          "title": "Five-hour Champions League watch-alongs"
         },
         {
-          "time": "00:24:25",
-          "title": "Wayfinder: merging ventures into one agency"
+          "time": "00:18:37",
+          "title": "CK joins the show"
         },
         {
-          "time": "00:33:56",
-          "title": "Influencer marketing: reach, authority and product-market fit"
+          "time": "00:21:08",
+          "title": "Studying entrepreneurship, and a friend's NFT success"
         },
         {
-          "time": "00:35:54",
+          "time": "00:22:28",
+          "title": "First NFT wins, then losing it trade by trade"
+        },
+        {
+          "time": "00:23:13",
+          "title": "Taking a campus shoe business into crypto"
+        },
+        {
+          "time": "00:24:08",
+          "title": "The crypto hustle track, and building Wayfinder"
+        },
+        {
+          "time": "00:25:13",
+          "title": "The problem that led to R3ACH: no structure in influencer marketing"
+        },
+        {
+          "time": "00:26:40",
+          "title": "Starting out in 2021"
+        },
+        {
+          "time": "00:27:32",
+          "title": "No all-in moment: making the next right decision"
+        },
+        {
+          "time": "00:29:18",
+          "title": "Discipline, and wanting to see creators win"
+        },
+        {
+          "time": "00:30:40",
+          "title": "If not crypto: financial planning then, building apps with AI now"
+        },
+        {
+          "time": "00:33:15",
+          "title": "What R3ACH looks for in a creator: reach, authority and product market fit"
+        },
+        {
+          "time": "00:35:27",
+          "title": "Grow yourself and the opportunities come"
+        },
+        {
+          "time": "00:36:00",
           "title": "R3ACH in under a minute"
         },
         {
-          "time": "00:36:26",
-          "title": "Running a crypto agency when the market moves with Bitcoin"
+          "time": "00:36:48",
+          "title": "Revenue that tracked the Bitcoin chart, and adding an AI side"
         },
         {
-          "time": "00:39:23",
-          "title": "Return on investment, quiet markets and who profits from fees"
+          "time": "00:38:23",
+          "title": "Why marketing budgets follow the market"
         },
         {
-          "time": "00:42:26",
-          "title": "Is AI taking attention from crypto?"
+          "time": "00:40:08",
+          "title": "Picks and shovels, and why quiet markets are the cheapest time for attention"
         },
         {
-          "time": "00:46:25",
-          "title": "Advice for creators: build your own audience"
+          "time": "00:42:29",
+          "title": "Is AI eating crypto? How AI changes creator incentives"
         },
         {
-          "time": "00:49:02",
-          "title": "What actually converts: product-market fit"
+          "time": "00:44:28",
+          "title": "What the best AI creators do: rare content"
         },
         {
-          "time": "00:54:52",
-          "title": "Partnership labels on X and trust in crypto marketing"
+          "time": "00:45:58",
+          "title": "Why copycat AI content is a losing game, and using your own network"
         },
         {
-          "time": "00:57:44",
-          "title": "Brand boundaries, and clients who walk away"
+          "time": "00:47:23",
+          "title": "Why KOL campaigns fail to convert"
         },
         {
-          "time": "01:01:30",
-          "title": "Claude or ChatGPT?"
+          "time": "00:49:55",
+          "title": "Everything apps: network effects versus focus"
         },
         {
-          "time": "01:02:32",
-          "title": "Creator agencies or an in-house clipping network?"
+          "time": "00:52:58",
+          "title": "Go for everything and become nothing?"
         },
         {
-          "time": "01:03:27",
-          "title": "Wrapping up the segment"
+          "time": "00:54:48",
+          "title": "X's label for sponsored posts, and why disclosure builds trust"
+        },
+        {
+          "time": "00:56:58",
+          "title": "Where the disclosure line sits, and brands that push back"
+        },
+        {
+          "time": "01:01:13",
+          "title": "Quickfire: AI tools, and why outsourcing marketing works"
+        },
+        {
+          "time": "01:03:09",
+          "title": "Wrapping up with CK"
         }
       ],
       "guests": [
@@ -120,47 +172,71 @@
       "chapters": [
         {
           "time": "00:00:00",
-          "title": "that1618guy joins: is it a happy Tuesday?"
+          "title": "that1618guy joins: how was the weekend?"
         },
         {
-          "time": "00:00:23",
-          "title": "Weekend recap: Bitcoin bounces off the lows"
+          "time": "00:01:36",
+          "title": "Quantum fears as a wake-up call for Bitcoin"
         },
         {
-          "time": "00:02:45",
-          "title": "Is the bottom in?"
+          "time": "00:02:48",
+          "title": "Is the bottom in? The nine red weekly candles analog"
         },
         {
-          "time": "00:03:04",
-          "title": "Bitcoin and the 2022 analog"
+          "time": "00:04:18",
+          "title": "Why the quantum fears look overblown, and a corrective week"
         },
         {
-          "time": "00:07:15",
-          "title": "Are the trenches dead? What would make them cold"
+          "time": "00:05:56",
+          "title": "Cooperation versus defection, and altcoins losing their trend"
         },
         {
-          "time": "00:09:05",
-          "title": "Screeners and the timeline ticker"
+          "time": "00:06:56",
+          "title": "No froth left in the trenches: when do they go cold?"
         },
         {
-          "time": "00:11:11",
-          "title": "EMA crossovers and the altcoin trend"
+          "time": "00:09:04",
+          "title": "A timeline view: how everything flipped since September"
         },
         {
-          "time": "00:15:38",
-          "title": "Money moving from Bitcoin into Zcash"
+          "time": "00:10:30",
+          "title": "Altcoins on the weekly EMA screener"
         },
         {
-          "time": "00:23:50",
-          "title": "Quantum fears: can Bitcoin upgrade in time?"
+          "time": "00:13:40",
+          "title": "How long will the quantum premium last? Zcash and Algorand flows"
         },
         {
-          "time": "00:27:05",
-          "title": "Satoshi's coins: lock, burn or fork?"
+          "time": "00:16:36",
+          "title": "Front-running rotations with EMA crosses"
         },
         {
-          "time": "00:30:40",
-          "title": "Wrapping up and thank you"
+          "time": "00:18:14",
+          "title": "The market stress index and rare washouts"
+        },
+        {
+          "time": "00:19:36",
+          "title": "What happened after past washouts"
+        },
+        {
+          "time": "00:22:08",
+          "title": "A tech CEO's bearish Bitcoin posts: a bear dancing on the grave"
+        },
+        {
+          "time": "00:23:26",
+          "title": "Can Bitcoin become quantum resistant in time?"
+        },
+        {
+          "time": "00:25:18",
+          "title": "Fork it fast, or keep Satoshi's vision"
+        },
+        {
+          "time": "00:25:48",
+          "title": "Is there crypto without Bitcoin?"
+        },
+        {
+          "time": "00:27:04",
+          "title": "What to do with Satoshi's coins: lock and burn, or leave a prize"
         }
       ],
       "guests": [
