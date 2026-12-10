@@ -76,7 +76,8 @@ export const youtubeEmbed=(id:string)=>`https://www.youtube-nocookie.com/embed/$
 export const youtubeThumb=(id:string)=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const durationIso=(number:string)=>{const iso=(durations as Record<string,string>)[number];return typeof iso==='string'&&/^PT(?:\d+H)?(?:\d+M)?(?:\d+S)?$/.test(iso)?iso:undefined;};
 export const durationSeconds=(iso:string)=>{const m=iso.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);return m?(Number(m[1]||0)*3600+Number(m[2]||0)*60+Number(m[3]||0)):undefined;};
-export function replayLink(e:Episode){const id=episodePage(e.number)?.youtubeId;return id?{url:youtubeWatch(id),label:'Watch on YouTube',youtube:true as const}:{url:e.url,label:'Watch the replay on X',youtube:false as const};}
+// Split episodes keep their YouTube IDs on the parts; the replay link then uses Part 1.
+export function replayLink(e:Episode){const p=episodePage(e.number);const id=p?.youtubeId??p?.parts?.find(pt=>pt.youtubeId)?.youtubeId;return id?{url:youtubeWatch(id),label:'Watch on YouTube',youtube:true as const}:{url:e.url,label:'Watch the replay on X',youtube:false as const};}
 
 const bare=(h:string)=>h.replace(/^@/,'');
 
