@@ -12,6 +12,15 @@ export interface Episode {
 // Each entry is grounded in an announcement or replay on @chillwithr2.
 export const episodes: Episode[] = [
   {
+    number: '19',
+    title: 'Who gets the cheapest tokens?',
+    guests: '@justinbebis · @StevenVinyl',
+    date: '10 DEC 2026',
+    dateTime: '2026-12-10',
+    url: 'https://x.com/i/broadcasts/2VNJlbNMBgdPVp',
+    accent: 'pink'
+  },
+  {
     number: '18',
     title: 'Who do you trust now?',
     guests: '@CaptainCKeth · @that1618guy',
@@ -206,7 +215,8 @@ export const guests = [
   { name: 'Ola', handle: 'thegreatola', role: 'AI engineer, building Vano · ex-growth, Irys' },
   { name: 'Abhi', handle: '0xAbhiP', role: 'Founder, AP Collective · Full-stack growth for crypto & AI' },
   { name: 'Galileo Wilson', handle: 'galileowilson', role: 'Founder, Wilson Growth · Whop, Avalanche, Raydium & more' },
-  { name: 'CK', handle: 'CaptainCKeth', role: 'Co-founder, R3ACH · Influencer marketing' }
+  { name: 'CK', handle: 'CaptainCKeth', role: 'Co-founder, R3ACH · Influencer marketing' },
+  { name: 'Steven Vinyl', handle: 'StevenVinyl', role: 'Head of Ecosystem, Mosh' }
 ];
 // Four public communities only. Do not add MHH Colony.
 export const communities = [

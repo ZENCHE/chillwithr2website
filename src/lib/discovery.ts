@@ -181,10 +181,10 @@ ${pt.takeaways.map(t=>`- ${t}`).join('\n')}
 
 ${pt.chapters.map(c=>`- ${c.label} ${c.title}`).join('\n')}
 
-### Guests
+${pt.guests.length?`### Guests
 
 ${pt.guests.map(g=>`- [${g.name}](${g.url}), @${g.handle}${g.role?`: ${g.role}`:''}`).join('\n')}
-`).join('\n')}
+`:'### Hosts\n\nChill Pill and R2D2\n'}`).join('\n')}
 Topics: ${p.topics.join(', ')}.
 
 ${p.communityLine}${p.communityUrl?` [${p.communityCta??'Join the community'}](${p.communityUrl})`:''}

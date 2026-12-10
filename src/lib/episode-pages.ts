@@ -24,7 +24,8 @@ const partSchema=z.object({
   duration:z.string().regex(/^PT(?:\d+H)?(?:\d+M)?(?:\d+S)?$/,'must be an ISO 8601 duration like PT1H4M58S').optional(),
   takeaways:z.array(text(400)).min(4,'needs 4 or 5 takeaways').max(5,'needs 4 or 5 takeaways'),
   chapters:z.array(chapter).min(1),
-  guests:z.array(handle).min(1)
+  // A hosts-only part (no guest segment) can leave this empty.
+  guests:z.array(handle)
 });
 export const episodePageSchema=z.object({
   slug:z.string().trim().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/,'must be lowercase-kebab-case'),
