@@ -97,8 +97,7 @@ const endpoint = guestQuestionEndpoint;
     }
     if (!next) return;
     var when = next.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', timeZone: 'UTC' });
-    var bucharest = next.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Bucharest' });
-    var line = 'Live ' + when + ', 15:00 UTC / ' + bucharest + ' Bucharest. Best questions get asked on air.';
+    var line = 'Live ' + when + ', 15:00 UTC. Best questions get asked on air.';
     document.querySelectorAll('[data-ask-when]').forEach(function (node) {
       node.textContent = line;
     });
