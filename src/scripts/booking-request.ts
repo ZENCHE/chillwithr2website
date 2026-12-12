@@ -1,4 +1,4 @@
-export interface GuestRequest { name:string; xHandle:string; email:string; project:string; message:string; honey:string; showDay?:string; }
+export interface GuestRequest { name:string; xHandle:string; email:string; project:string; message:string; honey:string; showDay?:string; turnstileToken?:string; }
 export interface SponsorInquiry extends GuestRequest { website:string; }
 export type DeliveryResult = { ok:true } | { ok:false; message:string };
 
@@ -107,6 +107,8 @@ async function sendContactRequest(endpoint:string, data:GuestRequest | SponsorIn
   };
   if (showDay) payload.showDay = showDay;
   if (website) payload.website = website;
+  const token = (data.turnstileToken ?? '').trim();
+  if (token) payload['cf-turnstile-response'] = token;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
   try {

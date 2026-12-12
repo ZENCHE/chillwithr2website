@@ -29,7 +29,12 @@ export const SHOW_GREENFEED_CARD = false;
 // Where the show is actually live (X). Replays stay on the episode page, YouTube and Spotify.
 export const LIVE_STREAM_URL = X_URL;
 
-// Unsampled click logger. Empty string disables the beacon (Cloudflare Web Analytics still runs).
+// Cloudflare Turnstile public site key for the contact forms (GitHub repository variable).
+// Empty string renders no widget. The contact worker rejects submissions without a token.
+export const turnstileSiteKey = String((import.meta.env ?? {}).PUBLIC_TURNSTILE_SITE_KEY ?? '');
+
+// First party analytics beacon (D1 cr2_web_events), opt in: when PUBLIC_ANALYTICS_ENDPOINT is unset
+// the build emits no beacon script at all (Cloudflare Web Analytics still runs).
 const publicEnv = import.meta.env ?? {};
 export const analyticsEndpoint = String(publicEnv.PUBLIC_ANALYTICS_ENDPOINT ?? '');
 // Episode "ask the next guest" posts. Empty string keeps the form from claiming a question was saved.

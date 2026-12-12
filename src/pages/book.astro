@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Seo from '../components/Seo.astro';
 import Arrow from '../components/Arrow.astro';
 import GuestCollage from '../components/GuestCollage.astro';
+import Turnstile from '../components/Turnstile.astro';
 import { bookSchema } from '../lib/seo';
 import { bookTitle, bookDescription } from '../lib/pages';
 import { bookingEndpoint } from '../site-config';
@@ -74,6 +75,7 @@ const days = ['Tuesday, 15:20 UTC', 'Thursday, 15:20 UTC', 'Either'] as const;
                   <label class="booking-message" for="book-message">What do you want to talk about?<textarea id="book-message" name="message" rows="4" maxlength="3000" required placeholder="Topic, launch, or the story you want to tell"></textarea></label>
                 </div>
                 <div class="booking-honey" aria-hidden="true"><label>Leave this blank<input name="_honey" type="text" tabindex="-1" autocomplete="off" /></label></div>
+                <Turnstile ready={ready} />
                 <button class="booking-submit" type="submit"><span data-submit-text>{ready ? 'Submit guest request' : 'Bookings opening soon'}</span><Arrow /></button>
                 <p class="book-note">We review every request and reply with a booking link if it's a fit.</p>
               </fieldset>

@@ -187,3 +187,26 @@ test('sponsorship stays closed without an endpoint and keeps email strict', asyn
   assert.equal(sent.email, 'ada@brand.example');
   assert.equal(sent.website, 'https://brand.example');
 });
+
+test('a Turnstile token is sent as cf-turnstile-response, and omitted when empty', async () => {
+  let sent;
+  const capture = async (url, options) => { sent = JSON.parse(options.body); return ok({ ok:true }); };
+  assert.equal((await sendGuestRequest(endpoint, { ...request, turnstileToken:' tok-1 ' }, capture)).ok, true);
+  assert.equal(sent['cf-turnstile-response'], 'tok-1');
+  assert.equal((await sendGuestRequest(endpoint, { ...request, turnstileToken:'' }, capture)).ok, true);
+  assert.equal('cf-turnstile-response' in sent, false);
+});
+
+test('the Turnstile widget renders only from PUBLIC_TURNSTILE_SITE_KEY on open forms', () => {
+  const widget = readFileSync(new URL('../src/components/Turnstile.astro', import.meta.url), 'utf8');
+  const config = readFileSync(new URL('../src/site-config.ts', import.meta.url), 'utf8');
+  const book = readFileSync(new URL('../src/pages/book.astro', import.meta.url), 'utf8');
+  const form = readFileSync(new URL('../src/components/ContactForm.astro', import.meta.url), 'utf8');
+  const client = readFileSync(new URL('../src/scripts/booking.ts', import.meta.url), 'utf8');
+  assert.match(config, /PUBLIC_TURNSTILE_SITE_KEY/);
+  assert.match(widget, /\{ready && turnstileSiteKey && <div class="cf-turnstile/);
+  assert.match(book, /<Turnstile ready=\{ready\} \/>/);
+  assert.match(form, /<Turnstile ready=\{ready\} \/>/);
+  assert.match(client, /challenges\.cloudflare\.com\/turnstile\/v0\/api\.js/);
+  assert.match(client, /cf-turnstile-response/);
+});
