@@ -8,17 +8,19 @@ export const absolute=(path:string)=>new URL(path,SITE_URL).href;
 const xUrl=(handle:string)=>`https://x.com/${handle.replace(/^@/,'')}`;
 const slug=(handle:string)=>handle.replace(/^@/,'').toLowerCase();
 export const personId=(handle:string)=>absolute(`/#person-${slug(handle)}`);
+// A host without a public handle on the site is keyed by name instead.
+const hostKey=(h:{name:string;handle:string})=>h.handle||h.name;
 export const episodeId=(number:string)=>{const p=episodePage(number);return p?absolute(p.path+'#episode'):absolute(`/#episode-${number}`);};
 const ORG_ID=absolute('/#organization');
 const WEBSITE_ID=absolute('/#website');
 const SERIES_ID=absolute('/#show');
 
-const organization={'@type':'Organization','@id':ORG_ID,name:'CR2',alternateName:['Chill with R2','ChillwithR2'],url:absolute('/'),description:ORG_DESCRIPTION,logo:{'@type':'ImageObject',url:absolute('/apple-touch-icon.png'),width:180,height:180},image:SOCIAL_IMAGE,foundingDate:show.firstEpisode,founder:hosts.map(h=>({'@id':personId(h.handle)})),sameAs:['https://x.com/chillwithr2',...(YOUTUBE_LIVE?[YOUTUBE_URL]:[]),'https://open.spotify.com/show/5JWjx7TDqlVgUEwuuccipa','https://t.me/GreenFeedTG']};
+const organization={'@type':'Organization','@id':ORG_ID,name:'CR2',alternateName:['Chill with R2','ChillwithR2'],url:absolute('/'),description:ORG_DESCRIPTION,logo:{'@type':'ImageObject',url:absolute('/apple-touch-icon.png'),width:180,height:180},image:SOCIAL_IMAGE,foundingDate:show.firstEpisode,founder:hosts.map(h=>({'@id':personId(hostKey(h))})),sameAs:['https://x.com/chillwithr2',...(YOUTUBE_LIVE?[YOUTUBE_URL]:[]),'https://open.spotify.com/show/5JWjx7TDqlVgUEwuuccipa','https://t.me/GreenFeedTG']};
 const website={'@type':'WebSite','@id':WEBSITE_ID,url:absolute('/'),name:'CR2',alternateName:'Chill with R2',description:ORG_DESCRIPTION,inLanguage:'en',publisher:{'@id':ORG_ID}};
 
-const hostPeople=hosts.map(h=>({'@type':'Person','@id':personId(h.handle),name:h.name,alternateName:h.handle,url:xUrl(h.handle),sameAs:[xUrl(h.handle)],image:absolute(h.avatar),description:h.bio,jobTitle:'Co-host, Chill with R2',worksFor:{'@id':ORG_ID}}));
+const hostPeople=hosts.map(h=>({'@type':'Person','@id':personId(hostKey(h)),name:h.name,...(h.handle?{alternateName:h.handle}:{}),...(h.url?{url:h.url,sameAs:[h.url]}:{}),image:absolute(h.avatar),description:h.bio,jobTitle:'Co-host, Chill with R2',worksFor:{'@id':ORG_ID}}));
 const regularPeople=permanentGuests.map(g=>({'@type':'Person','@id':personId(g.handle),name:g.name,alternateName:'@'+g.handle,url:xUrl(g.handle),sameAs:[xUrl(g.handle)],description:`${g.role}. Permanent guest on Chill with R2: ${g.slot}. ${g.topics}.`}));
-const knownIds=new Set([...hosts.map(h=>slug(h.handle)),...permanentGuests.map(g=>slug(g.handle))]);
+const knownIds=new Set([...hosts.filter(h=>h.handle).map(h=>slug(h.handle)),...permanentGuests.map(g=>slug(g.handle))]);
 
 // Guests are parsed from the episode's handle list. Hosts and permanent guests link to
 // their Person node; other guests get a light inline Person with their X profile.
@@ -33,7 +35,7 @@ const episodeNodes=episodes.map(e=>{
   const description=page?page.description:people.length?`Chill with R2 episode ${e.number}, with ${e.guests.replace(/ · /g,', ')}.`:`Chill with R2 episode ${e.number}, with hosts Chill Pill and R2D2.`;
   return {'@type':'PodcastEpisode','@id':episodeId(e.number),name:`Episode ${e.number}: ${e.title}`,episodeNumber:Number(e.number),datePublished:e.dateTime,url:page?absolute(page.path):e.url,inLanguage:'en',description,partOfSeries:{'@id':SERIES_ID},publisher:{'@id':ORG_ID},...(page?{sameAs:[e.url,...(page.youtubeId?[youtubeWatch(page.youtubeId)]:[])],abstract:page.summary,keywords:page.topics.join(', ')}:{}),...(people.length?{contributor:people}:{})};
 });
-const series={'@type':'PodcastSeries','@id':SERIES_ID,name:show.name,alternateName:'CR2',url:absolute('/'),description:`A live crypto show, ${show.schedule}. Robinhood Chain, tokenized stocks, macro and onchain finance from a TradFi to crypto angle.`,inLanguage:'en',image:SOCIAL_IMAGE,startDate:show.firstEpisode,genre:['Crypto','Finance','Technology'],keywords:show.topics.join(', '),publisher:{'@id':ORG_ID},author:hosts.map(h=>({'@id':personId(h.handle)})),sameAs:['https://x.com/chillwithr2','https://www.youtube.com/@chillwithr2official','https://open.spotify.com/show/5JWjx7TDqlVgUEwuuccipa'],hasPart:episodeNodes};
+const series={'@type':'PodcastSeries','@id':SERIES_ID,name:show.name,alternateName:'CR2',url:absolute('/'),description:`A live crypto show, ${show.schedule}. Robinhood Chain, tokenized stocks, macro and onchain finance from a TradFi to crypto angle.`,inLanguage:'en',image:SOCIAL_IMAGE,startDate:show.firstEpisode,genre:['Crypto','Finance','Technology'],keywords:show.topics.join(', '),publisher:{'@id':ORG_ID},author:hosts.map(h=>({'@id':personId(hostKey(h))})),sameAs:['https://x.com/chillwithr2','https://www.youtube.com/@chillwithr2official','https://open.spotify.com/show/5JWjx7TDqlVgUEwuuccipa'],hasPart:episodeNodes};
 
 type Crumb={name:string;path:string};
 const breadcrumb=(path:string,crumbs:Crumb[])=>({'@type':'BreadcrumbList','@id':absolute(path+'#breadcrumbs'),itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,item:absolute(c.path)}))});

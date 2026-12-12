@@ -21,7 +21,7 @@ interface Props { page: EpisodePage }
 const { page } = Astro.props;
 const e = page.episode;
 const photos = import.meta.glob<ImageMetadata>('../../../assets/guests/*.jpg',{eager:true,import:'default'});
-const hostPhotos: Record<string,string> = { ripchillpill: '/assets/chill-pill-avatar.png', r2d2zen: '/assets/r2d2-avatar.png' };
+const hostPhotos: Record<string,string> = { ripchillpill: '/assets/chill-pill-avatar.png' };
 const people = await Promise.all(page.guests.map(async g => {
   const src = photos[`../../../assets/guests/${g.handle.toLowerCase()}.jpg`];
   return { ...g, photo: src ? (await getImage({ src, width: 256, height: 256, format: 'webp', quality: 90 })).src : hostPhotos[g.handle.toLowerCase()] };

@@ -70,7 +70,7 @@ const schema = homeSchema(title,description);
       </section>
       <section class="hosts wrap" id="hosts" aria-labelledby="hosts-title">
         <div><p class="eyebrow">BEHIND THE MICS</p><h2 id="hosts-title">Your hosts<span>.</span></h2></div>
-        <div class="host-list">{hosts.map((host)=>(<a class="host" href={host.url} target="_blank" rel="noopener noreferrer"><img class="host-avatar" src={host.avatar} width="400" height="400" loading="lazy" decoding="async" alt={host.avatarAlt} /><span><strong>{host.name}</strong><small>{host.handle}</small><span class="host-bio">{host.bio}</span></span><Arrow class="host-arrow" /></a>))}</div>
+        <div class="host-list">{hosts.map((host)=>{ const Tag = host.url ? 'a' : 'div'; return (<Tag class="host" {...(host.url ? { href: host.url, target: '_blank', rel: 'noopener noreferrer' } : {})}><img class="host-avatar" src={host.avatar} width="400" height="400" loading="lazy" decoding="async" alt={host.avatarAlt} /><span><strong>{host.name}</strong>{host.handle && <small>{host.handle}</small>}<span class="host-bio">{host.bio}</span></span>{host.url && <Arrow class="host-arrow" />}</Tag>); })}</div>
       </section>
       <section class="hosts permanent-guests wrap" id="permanent-guests" aria-labelledby="permanent-title">
         <div><p class="eyebrow">EVERY WEEK ON CR2</p><h2 id="permanent-title">Permanent guests<span>.</span></h2></div>

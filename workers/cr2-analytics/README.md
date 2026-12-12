@@ -71,7 +71,7 @@ WHERE index1 IN ('outbound_click', 'live_redirect') AND timestamp > NOW() - INTE
 GROUP BY event_type, go_slug, ref_page
 ORDER BY events DESC;
 
--- 5. Country and device, with Romania called out
+-- 5. Country and device
 SELECT blob7 AS country, blob8 AS device_type, SUM(_sample_interval) AS pageviews
 FROM cr2_web_events
 WHERE index1 = 'pageview' AND timestamp > NOW() - INTERVAL '7' DAY

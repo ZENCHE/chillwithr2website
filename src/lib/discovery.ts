@@ -24,7 +24,7 @@ ${episodes.map(e=>{const p=episodePages.find(x=>x.number===e.number);const r=rep
 
 ## Hosts
 
-${hosts.map(h=>`- [${h.name}](${h.url}), ${h.handle}. ${h.bio}`).join('\n')}
+${hosts.map(h=>`- ${h.url?`[${h.name}](${h.url})`:h.name}${h.handle?`, ${h.handle}`:''}. ${h.bio}`).join('\n')}
 
 ## Permanent guests
 
@@ -59,7 +59,7 @@ Chill with R2 goes live every Tuesday and Thursday with the founders and builder
 
 ## November 2026 snapshot
 
-- 800k+ X views on CR2 posts across @chillwithr2, @R2D2zen and @ripchillpill, September to November 2026 (a 16 November pull counted 512,863 excluding reposts and 646,527 including them; posts published after that pull through 30 November added 116,822 excluding reposts and 165,705 including them, for totals of 629,685 and 812,232). The 800k+ figure is the including-reposts total, rounded down. Views, not unique viewers.
+- 800k+ X views on CR2 posts across @chillwithr2 and both hosts’ X accounts, September to November 2026 (a 16 November pull counted 512,863 excluding reposts and 646,527 including them; posts published after that pull through 30 November added 116,822 excluding reposts and 165,705 including them, for totals of 629,685 and 812,232). The 800k+ figure is the including-reposts total, rounded down. Views, not unique viewers.
 - 24k+ livestream views: X replay totals for Episodes 01 to 15 as of 30 November (24,761), live and replay views combined.
 - ${episodes.length} live episodes since 6 October 2026 and ${guests.length} guests on air.
 - Top 1% of StreamYard streamers: StreamYard’s ranking of users who broadcast in the last 30 days, November 2026.
@@ -75,7 +75,7 @@ ${communities.map(c=>`- ${c.name}: ${c.count} ${c.label}.`).join('\n')}
 
 - On Air (TUE + THU, 15:00 UTC): Live guest slots and recurring segments inside the show, putting your team and story directly in front of the audience.
 - Live product testing (HANDS-ON): We use your product live on stream: real walkthroughs, on-air testing and direct feedback for your team.
-- Branding & distribution (EVERY EPISODE): On-screen brand placement across all livestreams, plus clipped highlights and posts across @chillwithr2, @R2D2zen, @ripchillpill and CR2’s communities.
+- Branding & distribution (EVERY EPISODE): On-screen brand placement across all livestreams, plus clipped highlights and posts across @chillwithr2, both hosts’ X accounts and CR2’s communities.
 
 ## Guests who have appeared on CR2
 

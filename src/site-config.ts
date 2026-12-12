@@ -12,11 +12,11 @@ export const SPOTIFY_URL = 'https://open.spotify.com/show/5JWjx7TDqlVgUEwuuccipa
 export const SOCIAL_IMAGE_ALT = 'Chill with R2 neon sign glowing violet, green and pink against a brick wall.';
 
 // Both open forms post JSON to the CR2 contact worker. Set activated to false to close a form.
-// recipient stays the review inbox on record. It is not part of the public URL.
+// The delivery inbox is configured on the contact worker, never in this public repo.
 export const contactEndpoint = 'https://api.chillwithr2.com/contact';
-export const guestBooking = { recipient: 'michael@ajlaweb3.com', activated: true };
+export const guestBooking = { activated: true };
 export const bookingEndpoint = guestBooking.activated ? contactEndpoint : '';
-export const sponsorshipContact = { recipient: 'michael@ajlaweb3.com', activated: true };
+export const sponsorshipContact = { activated: true };
 export const sponsorEndpoint = sponsorshipContact.activated ? contactEndpoint : '';
 
 // Change only when the corresponding page's content materially changes.

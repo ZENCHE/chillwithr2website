@@ -176,7 +176,7 @@ export const episodes: Episode[] = [
   {
     number: '01',
     title: 'Robinhood: Where We Are',
-    guests: 'Hosts only · @ripchillpill · @R2D2zen',
+    guests: 'Hosts only',
     date: '06 OCT 2026',
     dateTime: '2026-10-06',
     url: 'https://x.com/i/broadcasts/1nxeLMQwBVbJX',
@@ -186,7 +186,7 @@ export const episodes: Episode[] = [
 
 export const hosts = [
   { name: 'Chill Pill', handle: '@ripchillpill', url: 'https://x.com/ripchillpill', avatar: '/assets/chill-pill-avatar.png', avatarAlt: 'Chill Pill’s avatar: a purple-hooded character with glowing cyan eyes', bio: 'Crypto veteran and a degen at heart.' },
-  { name: 'R2D2', handle: '@R2D2zen', url: 'https://x.com/R2D2zen', avatar: '/assets/r2d2-avatar.png', avatarAlt: 'R2D2’s avatar: a geometric green character on a mint background', bio: '10y TradFi, now a crypto bag holder.' }
+  { name: 'R2D2', handle: '', url: '', avatar: '/assets/r2d2-avatar.png', avatarAlt: 'R2D2’s avatar: a geometric green character on a mint background', bio: '10y TradFi, now a crypto bag holder.' }
 ];
 
 export const guests = [
