@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { SITE_DESCRIPTION, SHOW_GREENFEED_CARD } from '../src/site-config.ts';
 import { goTargets } from '../src/lib/go-targets.ts';
 import { isLiveWindow, nextShowUtc } from '../src/lib/live-schedule.ts';
-import { toDataPoint, utmOrNone, isStaticAsset, isBot, eventFromBeacon } from '../workers/cr2-analytics/src/schema.ts';
+import { toRow, utmOrNone, isStaticAsset, isBot, eventFromBeacon } from '../workers/cr2-analytics/src/schema.ts';
 
 const banned = /[—–]|#ad|MHH Colony|TikTok|tiktok/i;
 
@@ -164,8 +164,8 @@ test('live window is Tuesday and Thursday 14:45 to 17:00 UTC only', () => {
   assert.equal(next.toISOString(), '2026-12-03T15:00:00.000Z');
 });
 
-test('analytics points follow the cr2_web_events blob order and drop raw user agents', () => {
-  const point = toDataPoint({
+test('analytics rows follow the cr2_web_events column order and drop raw user agents', () => {
+  const row = toRow({
     event_type: 'outbound_click',
     path: '/go/mosh/',
     go_slug: 'mosh',
@@ -178,10 +178,8 @@ test('analytics points follow the cr2_web_events blob order and drop raw user ag
     country: 'US',
     device_type: 'desktop',
     http_status: 302
-  });
-  assert.deepEqual(point.indexes, ['outbound_click']);
-  assert.deepEqual(point.blobs, ['/go/mosh/', 'x', 'reply', 'ep16', 'cr2_live', 't.co', 'US', 'desktop', 'mosh', 'ep16']);
-  assert.deepEqual(point.doubles, [302, 1]);
+  }, new Date('2026-12-12T12:00:00Z'));
+  assert.deepEqual(row, [1797076800, 'outbound_click', '/go/mosh/', 'mosh', 'ep16', 'x', 'reply', 'ep16', 'cr2_live', 't.co', 'US', 'desktop', 302]);
   assert.equal(utmOrNone(''), 'none');
   assert.equal(isStaticAsset('/assets/studio-sign.svg'), true);
   assert.equal(isStaticAsset('/episodes/'), false);

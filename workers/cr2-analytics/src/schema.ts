@@ -1,5 +1,6 @@
-// Pure event shaping for the cr2_web_events Analytics Engine dataset.
+// Pure event shaping for the D1 table cr2_web_events (migrations/0001_create_cr2_web_events.sql).
 // No IP addresses, cookies, full query strings, or full User-Agent strings.
+// Visitors who send DNT: 1 or Sec-GPC: 1 are not recorded at all.
 
 export const BOT_RE = /bot|crawler|spider|slurp|facebookexternalhit|twitterbot|discordbot|telegrambot|whatsapp|curl|wget|python-requests|headless|lighthouse|pingdom|uptime/i;
 
@@ -93,23 +94,34 @@ export interface Cr2Event {
   http_status: number;
 }
 
-export function toDataPoint(event: Cr2Event) {
-  return {
-    indexes: [event.event_type.slice(0, 96)],
-    blobs: [
-      event.path,
-      event.utm_source || 'none',
-      event.utm_medium || 'none',
-      event.utm_campaign || 'none',
-      event.utm_content || 'none',
-      event.referer_host || 'direct',
-      (event.country || 'XX').slice(0, 8),
-      event.device_type,
-      event.go_slug || '',
-      event.ref_page || ''
-    ],
-    doubles: [event.http_status, 1]
-  };
+export const INSERT_SQL = 'INSERT INTO cr2_web_events (ts, event_type, path, go_slug, ref_page, utm_source, utm_medium, utm_campaign, utm_content, referer_host, country, device_type, http_status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+
+/** Rows older than this are deleted by the daily cron. */
+export const RETENTION_DAYS = 400;
+export const RETENTION_SQL = 'DELETE FROM cr2_web_events WHERE ts < ?';
+
+/** Bind values for INSERT_SQL, in column order. ts is Unix seconds. */
+export function toRow(event: Cr2Event, now: Date): Array<string | number> {
+  return [
+    Math.floor(now.getTime() / 1000),
+    event.event_type,
+    event.path,
+    event.go_slug || '',
+    event.ref_page || '',
+    event.utm_source || 'none',
+    event.utm_medium || 'none',
+    event.utm_campaign || 'none',
+    event.utm_content || 'none',
+    event.referer_host || 'direct',
+    (event.country || 'XX').slice(0, 8),
+    event.device_type,
+    event.http_status
+  ];
+}
+
+/** True when the visitor asked not to be tracked (Do Not Track or Global Privacy Control). */
+export function privacyOptOut(headers: Headers): boolean {
+  return headers.get('dnt') === '1' || headers.get('sec-gpc') === '1';
 }
 
 const EVENT_TYPES = new Set(['pageview', 'outbound_click', 'live_redirect']);
