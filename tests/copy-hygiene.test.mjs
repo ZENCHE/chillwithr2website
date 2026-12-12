@@ -23,7 +23,7 @@ test('no em or en dashes in episode data, overrides or page copy sources', () =>
     ...readdirSync(join(repo, 'src/content/episodes')).filter((f) => f.endsWith('.json')).map((f) => join('src/content/episodes', f)),
     'scripts/episode-overrides.json', 'src/site-config.ts', 'src/lib/pages.ts', 'src/pages/index.astro', 'src/pages/episodes/index.astro',
   ];
-  for (const f of files) assert.doesNotMatch(readFileSync(join(repo, f), 'utf8'), /[–—]/, f);
+  for (const f of files) assert.doesNotMatch(readFileSync(join(repo, f), 'utf8'), new RegExp('[\\u2013\\u2014]'), f);
 });
 
 test('Ep 11 no longer uses the word paid in metadata, summary or chapters', () => {
