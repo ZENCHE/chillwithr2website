@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://chillwithr2.com';
-export const SITE_DESCRIPTION = 'ChillwithR2 (CR2), hosted by R2D2 and ChillPill, is live every Tuesday and Thursday at 15:00 UTC. Crypto, finance and tech, wherever you watch.';
+export const SITE_DESCRIPTION = 'ChillPill and R2D2 talk crypto markets, Robinhood Chain and tokenised stocks with the people building them. Live every Tue and Thu at 15:00 UTC.';
 export const ORG_DESCRIPTION = 'CR2 is independent media for crypto, finance and tech, and the home of Chill with R2, a live crypto show.';
 export const SOCIAL_IMAGE = `${SITE_URL}/assets/cr2-studio-social.png`;
 // YouTube channel for Organization sameAs. One-line switch: set YOUTUBE_LIVE to true once the channel is live.
@@ -20,7 +20,7 @@ export const sponsorshipContact = { activated: true };
 export const sponsorEndpoint = sponsorshipContact.activated ? contactEndpoint : '';
 
 // Change only when the corresponding page's content materially changes.
-export const pageDates = { home: '2026-12-01', partners: '2026-12-12', community: '2026-11-30', episodes: '2026-11-19', ycv: '2026-11-30', live: '2026-12-01', book: '2026-12-01' };
+export const pageDates = { home: '2026-12-12', partners: '2026-12-12', community: '2026-11-30', episodes: '2026-12-12', ycv: '2026-11-30', live: '2026-12-01', book: '2026-12-01' };
 
 // Green Feed's public site was still a construction page on 1 Dec 2026.
 // Keep the /go/greenfeed route, and hide every public card until this is true.

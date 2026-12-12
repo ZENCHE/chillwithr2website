@@ -2,8 +2,8 @@
   "episode": "11",
   "slug": "ep-11-whos-protecting-the-trenches",
   "seo_title": "Deebs of Bubblemaps on Who Is Protecting the Trenches",
-  "meta_description": "Deebs of Bubblemaps on side wallets, paid call-outs and how to check a trader before copying them; Justin on AI agents in trading and trading terminals.",
-  "summary": "Deebs, lead detective at Bubblemaps, explains how onchain investigations into social traders work, why paid call-outs and side wallets make copy trading risky, and how anyone can do basic checks before following a trader. Justin then discusses how AI agents are changing trading, why he thinks most trading terminals struggle to make money, and why he built Mosh.",
+  "meta_description": "Deebs of Bubblemaps on side wallets, compensated token mentions and how to check a trader before copying them; Justin on AI agents in trading and trading terminals.",
+  "summary": "Deebs, lead detective at Bubblemaps, explains how onchain investigations into social traders work, why compensated token mentions and side wallets make copy trading risky, and how anyone can do basic checks before following a trader. Justin then discusses how AI agents are changing trading, why he thinks most trading terminals struggle to make money, and why he built Mosh.",
   "takeaways": [
     "Deebs says side wallets, multiple hops between wallets and funding from different exchanges are how large holders hide positions, and that a KOL openly holding most of a supply in one public wallet is less of a problem than hidden accumulation.",
     "His view is that more is coordinated in crypto than people assume; he sees little chance of change until enforcement catches people at scale and a few cases set an example.",
@@ -26,7 +26,7 @@
     },
     {
       "time": "00:17:59",
-      "title": "Are the trenches back? Paid tweets and coordination"
+      "title": "Are the trenches back? Token promotion and coordination"
     },
     {
       "time": "00:23:30",
@@ -94,5 +94,5 @@
   ],
   "community_line": "If you trade the trenches, do it with people who check before they ape: join Gypsy Traders or the Mosh Pit on Telegram.",
   "youtube_id": "BoYRxQZLz0I",
-  "updated": "2026-11-20"
+  "updated": "2026-12-12"
 }

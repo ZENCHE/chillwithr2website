@@ -24,6 +24,8 @@ const partSchema=z.object({
   duration:z.string().regex(/^PT(?:\d+H)?(?:\d+M)?(?:\d+S)?$/,'must be an ISO 8601 duration like PT1H4M58S').optional(),
   takeaways:z.array(text(400)).min(4,'needs 4 or 5 takeaways').max(5,'needs 4 or 5 takeaways'),
   chapters:z.array(chapter).min(1),
+  // Optional short, sourced answer shown above this part's chapters. time must be one of the part's chapter times.
+  key_answer:z.object({question:text(120),answer:text(400),time}).optional(),
   // A hosts-only part (no guest segment) can leave this empty.
   guests:z.array(handle)
 });
@@ -85,7 +87,8 @@ const bare=(h:string)=>h.replace(/^@/,'');
 
 export interface TimestampedTakeaway { timestamp:string; seconds:number; headline:string; summary:string; speakerHandle:string; }
 export interface LinkMentioned { label:string; url:string; category:string; disclosureNote?:string; }
-export interface EpisodePart { label:string; title:string; summary:string; youtubeId?:string; durationIso?:string; takeaways:string[]; chapters:{seconds:number;label:string;title:string}[]; guests:{handle:string;name:string;role?:string;url:string}[]; }
+export interface KeyAnswer { question:string; answer:string; seconds:number; label:string; }
+export interface EpisodePart { label:string; title:string; summary:string; youtubeId?:string; durationIso?:string; keyAnswer?:KeyAnswer; takeaways:string[]; chapters:{seconds:number;label:string;title:string}[]; guests:{handle:string;name:string;role?:string;url:string}[]; }
 export interface EpisodePage {
   number:string; episode:Episode; path:string; title:string; description:string; summary:string;
   takeaways:string[]; chapters:{seconds:number;label:string;title:string}[];
@@ -132,7 +135,10 @@ function build():EpisodePage[]{
     if(d.parts){
       page.parts=d.parts.map(pt=>{
         const ppl=pt.guests.map(g=>{const k=guests.find(x=>x.handle.toLowerCase()===bare(g).toLowerCase())??fail(`part guest ${g} has no entry in the guests list in src/data.ts`) as never;return {handle:k.handle,name:k.name,role:k.role.replace(/[¹²]/g,''),url:`https://x.com/${k.handle}`};});
-        return {label:pt.label,title:pt.title,summary:pt.summary,youtubeId:pt.youtube_id??undefined,durationIso:pt.youtube_id?pt.duration:undefined,takeaways:pt.takeaways,chapters:chaps(pt.chapters),guests:ppl};
+        const chapters=chaps(pt.chapters);
+        let keyAnswer:KeyAnswer|undefined;
+        if(pt.key_answer){const s=toSeconds(pt.key_answer.time);if(!chapters.some(c=>c.seconds===s)) fail(`${pt.label} key_answer time ${pt.key_answer.time} is not one of its chapter times`);keyAnswer={question:pt.key_answer.question,answer:pt.key_answer.answer,seconds:s,label:clock(s)};}
+        return {label:pt.label,title:pt.title,summary:pt.summary,youtubeId:pt.youtube_id??undefined,durationIso:pt.youtube_id?pt.duration:undefined,keyAnswer,takeaways:pt.takeaways,chapters,guests:ppl};
       });
       page.youtubeId=undefined; page.durationIso=undefined;
     } else page.durationIso=page.youtubeId?durationIso(number!):undefined;

@@ -11,7 +11,7 @@ const latest=(...dates:string[])=>dates.filter(Boolean).sort().at(-1)!;
 // Real content dates only, never the build time: the homepage and archive change when
 // their own copy changes (pageDates) or when any episode page they list changes.
 const newestEpisodeChange=latest(episodes[0].dateTime,...episodePages.map(p=>p.lastmod));
-export const homeTitle='Chill with R2: crypto, finance and tech podcasts';
+export const homeTitle='Chill with R2: Live Crypto Podcast and Robinhood Chain';
 export const homeDescription=SITE_DESCRIPTION;
 export const partnersTitle='Partner with CR2 | Chill with R2 crypto livestream';
 export const partnersDescription='Partner with CR2 and Chill with R2: live shows every Tuesday and Thursday, posts five days a week, live product testing, 800k+ X views on CR2 posts (Sep to Nov 2026) and an audience of founders, investors and builders.';
@@ -19,8 +19,8 @@ export const communityTitle='Join the CR2 community | Chill with R2';
 export const communityDescription='Join the CR2 community: watch Chill with R2 live every Tuesday and Thursday at 15:00 UTC, and stay with the show on YouTube, State of Blocks, GreenFeed, Mosh Pit and Gypsy Traders.';
 export const ycvTitle='Young Crypto Voices | Chill with R2';
 export const ycvDescription='Young Crypto Voices on Chill with R2: conversations with young founders, builders and traders, live Tuesday and Thursday at 15:00 UTC.';
-export const episodesTitle='Every Chill with R2 episode | CR2';
-export const episodesDescription='Every Chill with R2 episode, newest first: titles, dates, guests and a link to the episode page. Full replays are on YouTube when a video is public, otherwise on X. The show is live Tuesday and Thursday at 15:00 UTC.';
+export const episodesTitle='Chill with R2 episodes: replays, chapters and show notes';
+export const episodesDescription='Find the latest replay, or browse Chill with R2 episodes on Robinhood Chain, tokenised stocks and crypto markets. Each episode has chapters and show notes. Live Tuesday and Thursday at 15:00 UTC.';
 export const bookTitle='Book a spot | Chill with R2';
 export const bookDescription='Book a guest spot on Chill with R2. Guest slots are live every Tuesday and Thursday at 15:20 UTC. Tell us what you are building and we reply with a booking link if it is a fit.';
 export const liveTitle='Next live show | Chill with R2';

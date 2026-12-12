@@ -58,10 +58,19 @@
         {
           "find": "Deebs still sees Robinhood as possibly the best chance for crypto to onboard retail, because it already had a native brokerage trading app, and suggests reading ZachXBT and Bubblemaps investigations as a way to learn the craft.",
           "replace": "On the show, Deebs said he still sees Robinhood as possibly the best chance for crypto to onboard retail, because it already had a native brokerage trading app, and suggested reading published investigations by ZachXBT and Bubblemaps as a way to learn the craft."
+        },
+        {
+          "find": "paid call-outs",
+          "replace": "compensated token mentions"
+        },
+        {
+          "find": "Are the trenches back? Paid tweets and coordination",
+          "replace": "Are the trenches back? Token promotion and coordination"
         }
       ],
       "reason": "Make clear this is the guest's view as said on the show.",
-      "youtube_id": "BoYRxQZLz0I"
+      "youtube_id": "BoYRxQZLz0I",
+      "reason_copy": "Dec 2026 audit: avoid the word paid in metadata, summary and chapters."
     },
     "12": {
       "drop_guests": [
@@ -92,7 +101,18 @@
       "youtube_id": "N4M71pbkDy8"
     },
     "17": {
-      "youtube_id": "gZ26skHHh4A"
+      "youtube_id": "gZ26skHHh4A",
+      "set": {
+        "seo_title": "Double Down or Sit Out? Quantum Fear with Galileo Wilson and Justin Bebis",
+        "meta_description": "Quantum fear in Bitcoin's ninth red week. Galileo Wilson of Wilson Growth on going from sneakers to crypto growth, then Justin Bebis on the quantum news and Mosh V1."
+      },
+      "replace": [
+        {
+          "find": "Then Justin Bebis explains what the quantum news really means, who was really selling and what Mosh V1 brings next week.",
+          "replace": "Then Justin Bebis gives his view on what the quantum news means, who was selling and what Mosh V1 brings next week."
+        }
+      ],
+      "reason": "Copy pass from the Dec 2026 audit (ChatGPT review): clearer search copy, attributed claims."
     },
     "18": {
       "parts": {
@@ -103,7 +123,12 @@
           "youtube_id": "8t7ojKRikzw"
         }
       },
-      "reason": "Split episode: part IDs copied from the live content file so a re-sync can never drop them."
+      "reason": "Copy pass from the Dec 2026 audit (ChatGPT review): clearer search copy, attributed claims. Part IDs copied from the live content file so a re-sync can never drop them.",
+      "set": {
+        "seo_title": "Who Do You Trust Now? CK on Cheap Attention, that1618guy on Washouts",
+        "meta_description": "Why CK of R3ACH sees quiet markets as the cheapest time for attention, then that1618guy of Stateofblocks on what happened after past market washouts. Episode 18, in two parts.",
+        "summary": "Episode 18 comes in two parts. Start with Young Crypto Voices: CK, co-founder of R3ACH, on influencer marketing and why he sees quiet markets as the cheapest time for attention. Then that1618guy of Stateofblocks joins the hosts on macro and charts, from whether the bottom is in to what happened after past washouts."
+      }
     },
     "19": {
       "parts": {
@@ -111,10 +136,38 @@
           "youtube_id": "FioQCDSvzGg"
         },
         "2": {
-          "youtube_id": "qIvs1olDPTc"
+          "youtube_id": "qIvs1olDPTc",
+          "key_answer": {
+            "question": "Who gets the earliest tokens in the Mosh V1 walkthrough?",
+            "answer": "Justin Bebis explains how bundle funders get access to early supply and how vesting applies to block zero buyers.",
+            "time": "00:22:13"
+          }
         }
       },
-      "reason": "Split episode: part IDs copied from the live content file so a re-sync can never drop them."
+      "reason": "Copy pass from the Dec 2026 audit (ChatGPT review): clearer search copy, attributed claims. Part IDs copied from the live content file so a re-sync can never drop them.",
+      "set": {
+        "seo_title": "CPI, the Fed and Who Gets the Cheapest Tokens on Mosh V1 | Ep 19",
+        "meta_description": "Chill Pill and R2D2 on CPI, the Fed and stablecoin inflows, then Justin Bebis and Steven Vinyl walk through Mosh V1: who gets the earliest tokens and how vesting works.",
+        "summary": "Start with Chill Pill and R2D2 on CPI, the Fed and stablecoin inflows in Part 1. Then watch Justin Bebis and Steven Vinyl walk through Mosh V1 in Part 2, including who gets the earliest tokens and how vesting works."
+      },
+      "replace": [
+        {
+          "find": ", so snipers no longer get free tokens and the risk reward improves for everyone.",
+          "replace": ". Justin says this stops snipers getting free tokens and improves the risk reward for everyone."
+        },
+        {
+          "find": "Next come public profiles and reputation, rewards for call-outs, the agentic liquid fund that aims for break-even or better outcomes for funders,",
+          "replace": "Justin says next come public profiles and reputation, rewards for call-outs, the agentic liquid fund, which he says aims for break-even or better outcomes for funders,"
+        },
+        {
+          "find": "A break-even worst case, proven with the agentic liquid fund",
+          "replace": "Justin's case for a break-even worst case with the agentic liquid fund"
+        },
+        {
+          "find": "Provably fair launches and multiplayer bundles",
+          "replace": "What Mosh calls provably fair launches, and multiplayer bundles"
+        }
+      ]
     },
     "01": {
       "youtube_id": "smuTYrqw2BU"

@@ -29,7 +29,7 @@ function setup({ drafts = {}, live = {}, overrides = { episodes: {} } } = {}) {
   writeFileSync(ov, JSON.stringify(overrides));
   const run = (...args) => spawnSync(process.execPath, [script, src, '--out', out, ...args], {
     encoding: 'utf8',
-    env: { ...process.env, EPISODES_OVERRIDES: ov, EPISODES_REDACTIONS: join(dir, 'none.json'), SYNC_DATE: '2026-12-12', EPISODE_ONLY: '' },
+    env: { ...process.env, EPISODES_OVERRIDES: ov, EPISODES_REDACTIONS: join(dir, 'none.json'), SYNC_DATE: '2026-12-31', EPISODE_ONLY: '' },
   });
   const read = (n) => JSON.parse(readFileSync(join(out, `ep-${n}.json`), 'utf8'));
   const raw = (n) => readFileSync(join(out, `ep-${n}.json`), 'utf8');
@@ -46,19 +46,19 @@ test('re-sync from drafts without IDs keeps the live Ep 18 and Ep 19 part IDs', 
   assert.deepEqual(t.read('19').parts.map((p) => p.duration), content('19').parts.map((p) => p.duration));
 });
 
-test('an unchanged re-sync is byte-identical and does not stamp updated', () => {
+test('an unchanged re-sync is byte-identical and keeps the existing updated date', () => {
   const t = setup({ drafts: { 19: draftOf(content('19')) }, live: { 19: content('19') } });
   const before = JSON.stringify(content('19'), null, 2) + '\n';
   assert.equal(t.run().status, 0);
   assert.equal(t.raw('19'), before);
-  assert.equal(t.read('19').updated, undefined);
+  assert.equal(t.read('19').updated, content('19').updated);
 });
 
 test('a real content change stamps updated with the sync date', () => {
   const d = draftOf(content('19')); d.summary = d.summary + ' Edited.';
   const t = setup({ drafts: { 19: d }, live: { 19: content('19') } });
   assert.equal(t.run().status, 0);
-  assert.equal(t.read('19').updated, '2026-12-12');
+  assert.equal(t.read('19').updated, '2026-12-31');
   assert.deepEqual(t.read('19').parts.map((p) => p.youtube_id), EP19);
 });
 

@@ -49,12 +49,12 @@ const schema = homeSchema(title,description);
         <Header />
         <div class="hero-content wrap">
           <div class="intro-copy">
-            <p class="eyebrow"><span></span> CR2 / HOME OF CHILL WITH R2</p>
             <h1 id="intro-title">Crypto.<br />Finance.<br /><span>Tech.</span></h1>
-            <h2 class="intro-dek">Top guests, market updates, macro, tokenized assets and Robinhood Chain.</h2>
+            <h2 class="intro-dek">ChillPill asks the questions traders are arguing over. R2D2 digs into what the numbers say. Watch them live or catch the latest episode.</h2>
             <p class="intro-when">Live Tuesday and Thursday, 15:00 UTC</p>
             <div class="hero-actions">
               <a class="watch" href={featuredPage ?? featuredReplay.url} {...(featuredPage ? {} : { target: '_blank', rel: 'noopener noreferrer' })}><Arrow class="watch-icon" /><span>Watch the latest<span class="watch-meta">EPISODE {featured.number}</span></span></a>
+              <a class="text-link" href="/episodes/">All episodes <Arrow /></a>
               <a class="text-link" href="/live/">Next live show <Arrow /></a>
             </div>
           </div>
