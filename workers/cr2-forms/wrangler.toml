@@ -22,7 +22,7 @@ FORMS_FROM = "forms@chillwithr2.com"
 
 [[kv_namespaces]]
 binding = "CR2_FORMS"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "ab75dd041de44376a9ce6092c8a6952f"
 
 # Workers Rate Limiting: 5 requests per 60 seconds per hashed client IP.
 [[ratelimits]]
@@ -50,7 +50,7 @@ FORMS_FROM = "forms@chillwithr2.com"
 
 [[env.dev.kv_namespaces]]
 binding = "CR2_FORMS"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "ab75dd041de44376a9ce6092c8a6952f"
 
 [[env.dev.send_email]]
 name = "SEND_EMAIL"
