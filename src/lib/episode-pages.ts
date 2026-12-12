@@ -44,6 +44,8 @@ export const episodePageSchema=z.object({
   youtube_id:youtubeIdField.nullable().optional(),
   youtubeId:youtubeIdField.nullable().optional(),
   episode:z.union([z.string(),z.number()]).optional(),
+  // Last real content change (UTC date), set by the sync and auto-embed. Feeds the sitemap lastmod.
+  updated:z.string().regex(/^\d{4}-\d{2}-\d{2}$/,'must be a YYYY-MM-DD date').optional(),
   number:z.union([z.string(),z.number()]).optional(),
   // Optional companion blocks. Omit them until the post-show notes are verified. Do not invent them.
   timestamped_takeaways:z.array(z.object({
@@ -89,6 +91,8 @@ export interface EpisodePage {
   takeaways:string[]; chapters:{seconds:number;label:string;title:string}[];
   guests:{handle:string;name:string;role?:string;url:string}[]; topics:string[]; communityLine:string; communityUrl?:string; communityCta?:string;
   youtubeId?:string; durationIso?:string;
+  // Latest of the show date and the last content change, for sitemap lastmod.
+  lastmod:string;
   timestampedTakeaways?:TimestampedTakeaway[];
   linksMentioned?:LinkMentioned[];
   transcript?:string;
@@ -118,7 +122,8 @@ function build():EpisodePage[]{
       return {handle:k.handle,name:k.name,role:k.role.replace(/[¹²]/g,''),url:`https://x.com/${k.handle}`};
     });
     const slug=d.slug.startsWith(`ep-${number}-`)?d.slug.slice(6):d.slug;
-    const page:EpisodePage={number:number!,episode,path:`/episodes/ep-${number}-${slug}/`,title:d.seo_title,description:d.meta_description,summary:d.summary,takeaways:d.takeaways??[],
+    if(d.updated&&d.updated<episode.dateTime) fail(`updated ${d.updated} is before the show date ${episode.dateTime}`);
+    const page:EpisodePage={number:number!,episode,lastmod:d.updated&&d.updated>episode.dateTime?d.updated:episode.dateTime,path:`/episodes/ep-${number}-${slug}/`,title:d.seo_title,description:d.meta_description,summary:d.summary,takeaways:d.takeaways??[],
       chapters:(d.chapters??[]).map(c=>{const s=toSeconds((c.time??c.start??c.timestamp)!);return {seconds:s,label:clock(s),title:c.title};}).sort((a,b)=>a.seconds-b.seconds),
       guests:people,topics:d.topics,communityLine:d.community_line,communityUrl:d.community_url,communityCta:d.community_cta,youtubeId:d.youtubeId??d.youtube_id??undefined,
       timestampedTakeaways:d.timestamped_takeaways?.map(t=>({timestamp:t.timestamp,seconds:t.seconds,headline:t.headline,summary:t.summary,speakerHandle:t.speakerHandle.replace(/^@/,'')})),
