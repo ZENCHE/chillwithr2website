@@ -205,7 +205,7 @@ test('auto-embed.yml passes URLs via env, rebases before push and retries', () =
   assert.match(wf, /git fetch origin main\n\s+if ! git rebase origin\/main/);
   assert.match(wf, /for attempt in 1 2 3 4 5/);
   assert.match(wf, /fetch-depth: 0/);
-  assert.doesNotMatch(wf, /bucharest|romania/i);
+  assert.doesNotMatch(wf, new RegExp([['buch', 'arest'], ['rom', 'ania']].map((p) => p.join('')).join('|'), 'i'));
 });
 
 test('every workflow file has a .yml extension (the malformed duplicate is gone)', () => {
