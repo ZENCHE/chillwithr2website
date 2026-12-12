@@ -1,6 +1,6 @@
 import { episodes, hosts, guests, communities, permanentGuests, listedCommunityChannels } from '../data';
 import { ycv, ycvLongDate } from './ycv';
-import { episodePages, replayLink, type EpisodePage } from './episode-pages';
+import { episodePages, replayLink, youtubeWatch, type EpisodePage } from './episode-pages';
 import { SITE_URL, SITE_DESCRIPTION, YOUTUBE_SUBSCRIBE, bookingEndpoint, sponsorEndpoint, LIVE_STREAM_URL } from '../site-config';
 import { audienceCopy, plainGuestRole } from './monetization';
 export const xml=(value:string)=>value.replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]!));
@@ -150,13 +150,13 @@ Follow [@chillwithr2](https://x.com/chillwithr2) for who is on next. Watch every
 `;
 export const episodesMarkdown=()=>`# Every Chill with R2 episode
 
-> Every Chill with R2 episode, newest first: titles, dates, guests and a link to the episode page. Full replays are on YouTube when a video is public, otherwise on X. The show is live Tuesday and Thursday at 15:00 UTC.
+> Find the latest replay, or browse Chill with R2 episodes on Robinhood Chain, tokenised stocks and crypto markets. Each episode has chapters and show notes. Newest first, live Tuesday and Thursday at 15:00 UTC.
 
 Canonical page: ${SITE_URL}/episodes/
 
 Chill with R2 goes live every Tuesday and Thursday at 15:00 UTC. [Subscribe on YouTube](${YOUTUBE_SUBSCRIBE}).
 
-${episodes.map(e=>{const p=episodePages.find(x=>x.number===e.number);const r=replayLink(e);return p?`- [Episode ${e.number}: ${e.title}](${SITE_URL}${p.path}), ${e.dateTime}. ${e.guests}. [${r.label}](${r.url}).`:`- [Episode ${e.number}: ${e.title}](${e.url}), ${e.dateTime}. ${e.guests}.`;}).join('\n')}
+${episodes.map(e=>{const p=episodePages.find(x=>x.number===e.number);const r=replayLink(e);return p?`- [Episode ${e.number}: ${e.title}](${SITE_URL}${p.path}), ${e.dateTime}. ${e.guests}. Topics: ${p.topics.join(', ')}. [${r.label}](${r.url}).`:`- [Episode ${e.number}: ${e.title}](${e.url}), ${e.dateTime}. ${e.guests}.`;}).join('\n')}
 
 - [CR2 homepage](${SITE_URL}/)
 - [Broadcast feed](${SITE_URL}/feed.xml)
@@ -179,7 +179,9 @@ ${pt.takeaways.map(t=>`- ${t}`).join('\n')}
 
 ### Chapters
 
-${pt.chapters.map(c=>`- ${c.label} ${c.title}`).join('\n')}
+${pt.keyAnswer?`**${pt.keyAnswer.question}** ${pt.keyAnswer.answer} ${pt.youtubeId?`[Watch ${pt.label} from ${pt.keyAnswer.label}](${youtubeWatch(pt.youtubeId)}&t=${pt.keyAnswer.seconds}s)`:`${pt.label}, from ${pt.keyAnswer.label}.`}
+
+`:''}${pt.chapters.map(c=>`- ${c.label} ${c.title}`).join('\n')}
 
 ${pt.guests.length?`### Guests
 

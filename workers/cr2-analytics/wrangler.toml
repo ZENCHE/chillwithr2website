@@ -1,22 +1,32 @@
 name = "cr2-analytics"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
-workers_dev = true
+workers_dev = false
 
-# Deploy on its own route, for example analytics.chillwithr2.com/*
+# Served on its own hostname. The site build sets PUBLIC_ANALYTICS_ENDPOINT=https://analytics.chillwithr2.com
+routes = [
+  { pattern = "analytics.chillwithr2.com", custom_domain = true }
+]
+
 # Set ORIGIN only when this Worker also proxies the static site.
 # Do not set ORIGIN to https://chillwithr2.com if that hostname already points here.
-
 [vars]
+ENVIRONMENT = "production"
 ORIGIN = ""
-ALLOWED_ORIGINS = "https://chillwithr2.com,http://localhost:4321,http://127.0.0.1:4321"
+ALLOWED_ORIGINS = "https://chillwithr2.com,https://www.chillwithr2.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cr2-web-events"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Daily retention job (delete rows older than 400 days).
+[triggers]
+crons = ["17 3 * * *"]
 
 [observability]
 enabled = true
 
 [observability.traces]
 enabled = true
-
-[[analytics_engine_datasets]]
-binding = "CR2_WEB_EVENTS"
-dataset = "cr2_web_events"

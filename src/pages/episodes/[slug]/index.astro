@@ -146,7 +146,7 @@ const slug = page.path.split('/').filter(Boolean).at(-1) ?? '';
                 <section class="episode-part" id={`part-${i + 1}`} data-part={i + 1} aria-labelledby={`part-title-${i}`}>
                   <div class="about-section-heading"><p class="eyebrow">{pt.label.toUpperCase()}</p><h2 id={`part-title-${i}`}>{pt.title}</h2><p>{pt.summary}</p></div>
               {pt.youtubeId && (
-                <div class="episode-player" id="replay">
+                <div class="episode-player" id={`replay-${i + 1}`}>
                   <div class="episode-video">
                     <button type="button" class="yt-facade" data-yt={pt.youtubeId} data-title={`${pt.title} | Episode ${page.number} on YouTube`} aria-label={`Play ${pt.title}`}>
                       <img src={`https://i.ytimg.com/vi/${pt.youtubeId}/hqdefault.jpg`} alt="" width="480" height="360" />
@@ -162,6 +162,13 @@ const slug = page.path.split('/').filter(Boolean).at(-1) ?? '';
               </section>
               <section class="episode-block" id={`chapters-${i + 1}`} aria-labelledby={`chapters-title-${i}`}>
                 <div class="about-section-heading"><p class="eyebrow">CHAPTERS</p><h2 id={`chapters-title-${i}`}>Jump in.</h2><p>Times are from the start of this part.</p></div>
+                {pt.keyAnswer && (
+                  <aside class="episode-key-answer" aria-label={`Short answer from ${pt.label}`}>
+                    <h3>{pt.keyAnswer.question}</h3>
+                    <p>{pt.keyAnswer.answer}</p>
+                    {pt.youtubeId ? <a class="text-link" href={`${youtubeWatch(pt.youtubeId)}&t=${pt.keyAnswer.seconds}s`} target="_blank" rel="noopener noreferrer">Watch {pt.label} from {pt.keyAnswer.label} <Arrow /></a> : <p class="episode-key-answer-time">{pt.label}, from {pt.keyAnswer.label}</p>}
+                  </aside>
+                )}
                 <ol class="chapter-list">{pt.chapters.map(c => <li class="program-row"><span class="chapter-time">{c.label}</span><span class="program-name">{c.title}</span></li>)}</ol>
               </section>
               {pt.people.length > 0 && (

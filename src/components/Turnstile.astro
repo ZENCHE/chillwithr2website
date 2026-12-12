@@ -1,0 +1,9 @@
+---
+// Cloudflare Turnstile widget for the contact forms. Renders nothing when
+// PUBLIC_TURNSTILE_SITE_KEY is unset or the form is closed. The script that loads
+// the widget lives in src/scripts/booking.ts and is injected once per page.
+import { turnstileSiteKey } from '../site-config';
+interface Props { ready: boolean; }
+const { ready } = Astro.props;
+---
+{ready && turnstileSiteKey && <div class="cf-turnstile booking-turnstile" data-sitekey={turnstileSiteKey} data-theme="dark" data-size="flexible"></div>}

@@ -1,5 +1,6 @@
 ---
 import Arrow from './Arrow.astro';
+import Turnstile from './Turnstile.astro';
 import { bookingEndpoint, sponsorEndpoint } from '../site-config';
 import '../styles/booking.css';
 interface Props { kind: 'guest' | 'sponsor'; id: string; }
@@ -33,6 +34,7 @@ const submitLabel = sponsor ? 'Send partnership enquiry' : 'Send guest request';
         <label class="booking-message" for={id + '-message'}>Message<textarea id={id + '-message'} name="message" rows="4" maxlength="3000" required placeholder={sponsor ? 'Tell us about your brand and what you have in mind.' : 'What are you working on, and what would you like to discuss?'}></textarea></label>
       </div>
       <div class="booking-honey" aria-hidden="true"><label>Leave this blank<input name="_honey" type="text" tabindex="-1" autocomplete="off" /></label></div>
+      <Turnstile ready={ready} />
       <div class="booking-submit-row"><p>{ready ? (sponsor ? 'Your enquiry goes to CR2 for review. The team will follow up by email.' : 'Your details go to CR2 to review your guest request.') : 'No details are collected while this form is closed.'}</p><button class="booking-submit" type="submit"><span data-submit-text>{ready ? submitLabel : closedLabel}</span><Arrow /></button></div>
     </fieldset>
     <p class="booking-feedback" role="status" aria-live="polite" aria-atomic="true"></p>

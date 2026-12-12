@@ -1,0 +1,56 @@
+name = "cr2-forms"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# The site posts to https://api.chillwithr2.com/contact.
+# If an older forms Worker still owns this route, remove the route from it before deploying this one.
+routes = [
+  { pattern = "api.chillwithr2.com/contact*", zone_name = "chillwithr2.com" },
+  { pattern = "api.chillwithr2.com/health*", zone_name = "chillwithr2.com" }
+]
+
+# Secrets, never committed. Set with `wrangler secret put <NAME>`:
+#   FORMS_TO              delivery inbox (supplied by R2D2 at deploy time)
+#   TURNSTILE_SECRET_KEY  Turnstile secret for the site widget
+# For local dev put them in .dev.vars (git ignored).
+
+[vars]
+ENVIRONMENT = "production"
+ALLOWED_ORIGINS = "https://chillwithr2.com,https://www.chillwithr2.com"
+FORMS_FROM = "forms@chillwithr2.com"
+
+[[kv_namespaces]]
+binding = "CR2_FORMS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Workers Rate Limiting: 5 requests per 60 seconds per hashed client IP.
+[[ratelimits]]
+name = "FORMS_RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+# Cloudflare Email Routing. FORMS_TO must be a verified destination address on the zone.
+[[send_email]]
+name = "SEND_EMAIL"
+
+[observability]
+enabled = true
+
+# Local development only: `wrangler dev --env dev` allows localhost origins.
+[env.dev]
+name = "cr2-forms-dev"
+workers_dev = true
+routes = []
+
+[env.dev.vars]
+ENVIRONMENT = "development"
+ALLOWED_ORIGINS = "https://chillwithr2.com,https://www.chillwithr2.com"
+FORMS_FROM = "forms@chillwithr2.com"
+
+[[env.dev.kv_namespaces]]
+binding = "CR2_FORMS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[[env.dev.send_email]]
+name = "SEND_EMAIL"

@@ -1,9 +1,9 @@
 {
   "episode": "19",
   "slug": "ep-19-who-gets-the-cheapest-tokens",
-  "seo_title": "Who Gets the Cheapest Tokens? with Justin Bebis and Steven Vinyl",
-  "meta_description": "Episode 19 in two parts: Chill Pill and R2D2 on CPI, a hawkish Fed and the attention economy, then Justin Bebis and Steven Vinyl walk through Mosh V1 live, from bundles and block zero to holder rewards.",
-  "summary": "Episode 19 is published in two parts. Part 1 is the hosts' market and news segment with Chill Pill and R2D2, and Part 2 is an In the Hood special: a live walkthrough of Mosh V1 with Justin Bebis and Steven Vinyl.",
+  "seo_title": "CPI, the Fed and Who Gets the Cheapest Tokens on Mosh V1 | Ep 19",
+  "meta_description": "Chill Pill and R2D2 on CPI, the Fed and stablecoin inflows, then Justin Bebis and Steven Vinyl walk through Mosh V1: who gets the earliest tokens and how vesting works.",
+  "summary": "Start with Chill Pill and R2D2 on CPI, the Fed and stablecoin inflows in Part 1. Then watch Justin Bebis and Steven Vinyl walk through Mosh V1 in Part 2, including who gets the earliest tokens and how vesting works.",
   "parts": [
     {
       "label": "Part 1",
@@ -82,9 +82,9 @@
       "takeaways": [
         "Steven Vinyl explains how the Mosh launch video was made: Justin Bebis came up with the idea, wrote the script and recorded the voiceover, and Steven hunted down the clips and did the sound design over about two days of work.",
         "Justin calls V1 landing on the beach. The app is built for deployers and comes with a Builder Hub of templates, a context pack that works like a business plan, and learning material from a year of growing Mosh with no budget.",
-        "The core idea is who gets the cheapest tokens. Funders put up the bundle that buys the earliest supply, which is locked, and block zero buyers get vesting terms, so snipers no longer get free tokens and the risk reward improves for everyone.",
+        "The core idea is who gets the cheapest tokens. Funders put up the bundle that buys the earliest supply, which is locked, and block zero buyers get vesting terms. Justin says this stops snipers getting free tokens and improves the risk reward for everyone.",
         "For traders, Justin says rug risk sits in very small bundles with light vesting, and that he would focus on presales and tokens with holder rewards. He argues a meme coin can be a cleaner bet than a real business because the expectations are clear, and that meme coins are easier for exchanges to list than project tokens.",
-        "Next come public profiles and reputation, rewards for call-outs, the agentic liquid fund that aims for break-even or better outcomes for funders, and the launch curve. In a dull market the plan is many small wins rather than waiting for celebrity launches."
+        "Justin says next come public profiles and reputation, rewards for call-outs, the agentic liquid fund, which he says aims for break-even or better outcomes for funders, and the launch curve. In a dull market the plan is many small wins rather than waiting for celebrity launches."
       ],
       "chapters": [
         {
@@ -121,7 +121,7 @@
         },
         {
           "time": "00:17:51",
-          "title": "Provably fair launches and multiplayer bundles"
+          "title": "What Mosh calls provably fair launches, and multiplayer bundles"
         },
         {
           "time": "00:20:18",
@@ -185,7 +185,7 @@
         },
         {
           "time": "01:01:56",
-          "title": "A break-even worst case, proven with the agentic liquid fund"
+          "title": "Justin's case for a break-even worst case with the agentic liquid fund"
         },
         {
           "time": "01:04:24",
@@ -227,7 +227,12 @@
       "guests": [
         "@justinbebis",
         "@StevenVinyl"
-      ]
+      ],
+      "key_answer": {
+        "question": "Who gets the earliest tokens in the Mosh V1 walkthrough?",
+        "answer": "Justin Bebis explains how bundle funders get access to early supply and how vesting applies to block zero buyers.",
+        "time": "00:22:13"
+      }
     }
   ],
   "guests": [
@@ -243,5 +248,6 @@
   ],
   "community_line": "Between shows, CR2 shares updates, clips and opportunities worth watching on GreenFeed, our Telegram channel.",
   "community_url": "https://t.me/GreenFeedTG",
-  "community_cta": "Join GreenFeed on Telegram"
+  "community_cta": "Join GreenFeed on Telegram",
+  "updated": "2026-12-12"
 }

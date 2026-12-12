@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview --host 0.0.0.0",
     "check": "astro check",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs workers/*/test/*.test.mjs",
     "sync:episodes": "node scripts/sync-episodes.mjs",
     "sync:youtube": "node scripts/auto-embed-youtube.mjs",
     "indexnow": "node scripts/indexnow.mjs"

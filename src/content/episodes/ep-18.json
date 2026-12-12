@@ -1,9 +1,9 @@
 {
   "episode": "18",
   "slug": "ep-18-who-do-you-trust-now",
-  "seo_title": "Who Do You Trust Now? with CK and that1618guy",
-  "meta_description": "Episode 18 in two parts: CK of R3ACH on influencer marketing and his path in crypto for Young Crypto Voices, then that1618guy of Stateofblocks on macro, charts and crypto this week.",
-  "summary": "Episode 18 is published in two parts. Part 1 is Young Crypto Voices with CK, co-founder of R3ACH, and Part 2 is the macro, charts and crypto segment with that1618guy of Stateofblocks.",
+  "seo_title": "Who Do You Trust Now? CK on Cheap Attention, that1618guy on Washouts",
+  "meta_description": "Why CK of R3ACH sees quiet markets as the cheapest time for attention, then that1618guy of Stateofblocks on what happened after past market washouts. Episode 18, in two parts.",
+  "summary": "Episode 18 comes in two parts. Start with Young Crypto Voices: CK, co-founder of R3ACH, on influencer marketing and why he sees quiet markets as the cheapest time for attention. Then that1618guy of Stateofblocks joins the hosts on macro and charts, from whether the bottom is in to what happened after past washouts.",
   "parts": [
     {
       "label": "Part 1",
@@ -257,5 +257,6 @@
   ],
   "community_line": "Between shows, CR2 shares updates, clips and opportunities worth watching on GreenFeed, our Telegram channel.",
   "community_url": "https://t.me/GreenFeedTG",
-  "community_cta": "Join GreenFeed on Telegram"
+  "community_cta": "Join GreenFeed on Telegram",
+  "updated": "2026-12-12"
 }

@@ -28,22 +28,27 @@ const schema = liveSchema(title, description);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#15101d" />
-    <script is:inline define:vars={{ endpoint: analyticsEndpoint, liveUrl: LIVE_STREAM_URL }}>
+    {analyticsEndpoint && <script is:inline define:vars={{ endpoint: analyticsEndpoint }}>
+      // Opt in first party beacon, emitted only when PUBLIC_ANALYTICS_ENDPOINT is set.
+      window.__cr2LiveBeacon = function () {
+        if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
+        try {
+          var body = JSON.stringify({ event_type: 'live_redirect', path: '/live/', go_slug: 'live', ref_page: '', referer_host: 'direct' });
+          var blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
+          if (!(navigator.sendBeacon && navigator.sendBeacon(endpoint, blob))) {
+            fetch(endpoint, { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, keepalive: true, mode: 'cors' }).catch(function () {});
+          }
+        } catch (e) {}
+      };
+    </script>}
+    <script is:inline define:vars={{ liveUrl: LIVE_STREAM_URL }}>
       (function () {
         var now = new Date();
         var day = now.getUTCDay();
         var mins = now.getUTCHours() * 60 + now.getUTCMinutes();
         if (!((day === 2 || day === 4) && mins >= 885 && mins < 1020)) return;
         window.__cr2SkipTrack = true;
-        if (endpoint) {
-          try {
-            var body = JSON.stringify({ event_type: 'live_redirect', path: '/live/', go_slug: 'live', ref_page: '', referer_host: 'direct' });
-            var blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
-            if (!(navigator.sendBeacon && navigator.sendBeacon(endpoint, blob))) {
-              fetch(endpoint, { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, keepalive: true, mode: 'cors' }).catch(function () {});
-            }
-          } catch (e) {}
-        }
+        if (window.__cr2LiveBeacon) window.__cr2LiveBeacon();
         location.replace(liveUrl);
       })();
     </script>
