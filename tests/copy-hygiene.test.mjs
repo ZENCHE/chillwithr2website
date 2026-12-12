@@ -10,7 +10,8 @@ const content = (n) => JSON.parse(readFileSync(join(repo, `src/content/episodes/
 const toSeconds = (t) => String(t).split(':').map(Number).reduce((a, n) => a * 60 + n, 0);
 
 // Built from fragments so this file does not match its own search.
-export const BLOCKED = [['buch', 'arest'], ['rom', 'ania'], ['r2d2', 'zen'], ['ajla', 'web3']].map((p) => p.join(''));
+// The public @R2D2zen X handle is allowed (restored on owner request, 12 Dec 2026); only its email forms are blocked.
+export const BLOCKED = [['buch', 'arest'], ['rom', 'ania'], ['r2d2', 'zen[a-z0-9._%+-]*@'], ['ajla', 'web3']].map((p) => p.join(''));
 
 test('tracked files carry no location or personal identifiers', (t) => {
   const r = spawnSync('git', ['grep', '-nIi', '-E', BLOCKED.join('|'), '--', '.'], { cwd: repo, encoding: 'utf8' });
