@@ -94,6 +94,28 @@
     "17": {
       "youtube_id": "gZ26skHHh4A"
     },
+    "18": {
+      "parts": {
+        "1": {
+          "youtube_id": "ReS7vIQRWmU"
+        },
+        "2": {
+          "youtube_id": "8t7ojKRikzw"
+        }
+      },
+      "reason": "Split episode: part IDs copied from the live content file so a re-sync can never drop them."
+    },
+    "19": {
+      "parts": {
+        "1": {
+          "youtube_id": "FioQCDSvzGg"
+        },
+        "2": {
+          "youtube_id": "qIvs1olDPTc"
+        }
+      },
+      "reason": "Split episode: part IDs copied from the live content file so a re-sync can never drop them."
+    },
     "01": {
       "youtube_id": "smuTYrqw2BU"
     },
