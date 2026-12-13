@@ -685,6 +685,13 @@ h2 > span {
   color: var(--muted);
   letter-spacing: 0;
 }
+.footer-brand > .footer-privacy {
+  font: 10px var(--mono);
+  color: var(--muted);
+  letter-spacing: 0;
+  text-decoration: none;
+}
+.footer-brand > .footer-privacy:hover { text-decoration: underline; }
 .footer p {
   margin: 0 0 0 auto;
   text-align: right;
