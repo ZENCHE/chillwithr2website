@@ -40,9 +40,10 @@ export const pageByPath=(path:string)=>sitePages.find(p=>p.path===path)!;
 
 // Every static .astro route in src/pages, excluding the 404 page and dynamic routes.
 // /about/ and /sponsors/ are noindex redirects to /partners/, so they are excluded too.
+// /privacy/ is noindex (low-visibility uploader policy), so it is excluded too.
 const routeFiles=Object.keys(import.meta.glob('../pages/**/*.astro'));
 export function discoveredRoutes(){
-  return routeFiles.filter(f=>!/\/404\.astro$|\/(about|sponsors)\/index\.astro$|\[/.test(f)).map(f=>{
+  return routeFiles.filter(f=>!/\/404\.astro$|\/privacy\.astro$|\/(about|sponsors)\/index\.astro$|\[/.test(f)).map(f=>{
     const route=f.replace(/^\.\.\/pages/,'').replace(/\.astro$/,'').replace(/\/index$/,'');
     return route===''?'/':route+'/';
   });

@@ -3,7 +3,7 @@ import Header from '../components/Header.astro';
 import Seo from '../components/Seo.astro';
 import Arrow from '../components/Arrow.astro';
 import { goHref } from '../lib/go';
-import { notFoundSchema } from '../lib/seo';
+const schema={'@context':'https://schema.org','@type':'WebPage',name:'Privacy policy | CR2',url:'https://chillwithr2.com/privacy/',inLanguage:'en-GB'};
 import '@fontsource-variable/fredoka';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource/ibm-plex-mono/400.css';
@@ -17,7 +17,7 @@ import '../styles/about-us.css';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#15101d" />
-    <Seo title="Privacy policy | CR2" description="How CR2 Uploader uses YouTube API Services to upload videos to the CR2 YouTube channel." path="/privacy/" schema={notFoundSchema()} />
+    <Seo title="Privacy policy | CR2" description="How CR2 Uploader uses YouTube API Services to upload videos to the CR2 YouTube channel." path="/privacy/" schema={schema} noindex />
   </head>
   <body class="about-page">
     <a class="skip-link" href="#main">Skip to content</a>
