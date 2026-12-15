@@ -251,5 +251,25 @@
     "avatar": "https://pbs.twimg.com/profile_images/1578113030558302209/q7Wtf-EU_400x400.jpg",
     "file": "stevenvinyl.jpg",
     "retrieved": "2026-12-10"
+  },
+  {
+    "handle": "sevenonchain",
+    "name": "Seven",
+    "description": "Co-founder and CEO @CoConnect_",
+    "profile": "https://x.com/sevenonchain",
+    "avatar": null,
+    "file": "sevenonchain.jpg",
+    "retrieved": "2026-12-15",
+    "note": "Headshot supplied in the CR2 Manager Ep 20 episode pack (400x400 progressive JPEG, used as is); original avatar URL not recorded in the pack."
+  },
+  {
+    "handle": "Chewie_xo",
+    "name": "Chewie",
+    "description": "Founder, ChewieTech; AI consultant and strategist",
+    "profile": "https://x.com/Chewie_xo",
+    "avatar": null,
+    "file": "chewie_xo.jpg",
+    "retrieved": "2026-12-15",
+    "note": "Headshot supplied in the CR2 Manager Ep 20 episode pack (400x400 progressive JPEG, used as is); original avatar URL not recorded in the pack."
   }
 ]
