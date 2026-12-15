@@ -12,6 +12,15 @@ export interface Episode {
 // Each entry is grounded in an announcement or replay on @chillwithr2.
 export const episodes: Episode[] = [
   {
+    number: '20',
+    title: 'Building is easy. Business is the hard part.',
+    guests: '@sevenonchain · @Chewie_xo',
+    date: '15 DEC 2026',
+    dateTime: '2026-12-15',
+    url: 'https://x.com/i/broadcasts/2kEgbNZvZgJjMy',
+    accent: 'violet'
+  },
+  {
     number: '19',
     title: 'Who gets the cheapest tokens?',
     guests: '@justinbebis · @StevenVinyl',
@@ -216,7 +225,9 @@ export const guests = [
   { name: 'Abhi', handle: '0xAbhiP', role: 'Founder, AP Collective · Full-stack growth for crypto & AI' },
   { name: 'Galileo Wilson', handle: 'galileowilson', role: 'Founder, Wilson Growth · Whop, Avalanche, Raydium & more' },
   { name: 'CK', handle: 'CaptainCKeth', role: 'Co-founder, R3ACH · Influencer marketing' },
-  { name: 'Steven Vinyl', handle: 'StevenVinyl', role: 'Head of Ecosystem, Mosh' }
+  { name: 'Steven Vinyl', handle: 'StevenVinyl', role: 'Head of Ecosystem, Mosh' },
+  { name: 'Seven', handle: 'sevenonchain', role: 'Co-founder and CEO, CoConnect' },
+  { name: 'Chewie', handle: 'Chewie_xo', role: 'Founder, ChewieTech · AI consultant and strategist' }
 ];
 // Four public communities only. Do not add MHH Colony.
 export const communities = [

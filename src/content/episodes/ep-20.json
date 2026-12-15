@@ -1,0 +1,178 @@
+{
+  "episode": "20",
+  "slug": "ep-20-building-is-easy-business-is-the-hard-part",
+  "seo_title": "Building is easy. Business is the hard part. | CR2 Episode 20 with Seven and Chewie",
+  "meta_description": "Seven of CoConnect and Chewie of ChewieTech join Chill Pill and R2D2 on CR2 Episode 20 to talk AI, startups, marketing that converts and why business is harder than building.",
+  "summary": "Chill Pill and R2D2 open with a vibe check: a quieter market week, steadier stablecoin flows, slim hopes of a Santa rally and talk of another rate hike in January. Then Seven, co-founder and CEO of CoConnect, and Chewie, founder of ChewieTech, join to explain why building is easy and business is the hard part. They cover making money with AI, a doomsday versus abundance debate, the startup valuation trap, how to spend a small marketing budget, why virality needs conversion and retention, running a team of AI agents, the quantum threat to Bitcoin and teaching the value of money.",
+  "takeaways": [
+    "The hosts saw a calmer market week, with stablecoin flows no longer swinging hard, and do not expect a crypto Santa rally this year.",
+    "Living onchain can distort how you value money, so clear limits matter.",
+    "An idea alone is not a business; without users, distribution or a moat, a high valuation is hard to justify.",
+    "Virality is wasted without conversion and retention, so plan the retention mechanics first.",
+    "The guests see the quantum threat to Bitcoin as a long-term risk, not an immediate one."
+  ],
+  "chapters": [
+    {
+      "time": "0:00",
+      "title": "Welcome to Episode 20"
+    },
+    {
+      "time": "0:51",
+      "title": "A quieter week and steadier stablecoin flows"
+    },
+    {
+      "time": "2:32",
+      "title": "Will crypto get a Santa rally this year?"
+    },
+    {
+      "time": "3:08",
+      "title": "The G20 summit and hopes for calmer times"
+    },
+    {
+      "time": "4:30",
+      "title": "Inflation data and talk of another rate hike in January"
+    },
+    {
+      "time": "5:32",
+      "title": "Looking back on 2026"
+    },
+    {
+      "time": "8:20",
+      "title": "What is a small bill worth to you once you live onchain?"
+    },
+    {
+      "time": "12:55",
+      "title": "Keeping perp trades inside set brackets"
+    },
+    {
+      "time": "14:16",
+      "title": "Should crypto creators start making AI content?"
+    },
+    {
+      "time": "16:17",
+      "title": "Seven and Chewie join the show"
+    },
+    {
+      "time": "19:12",
+      "title": "A year of many metas, and what comes in 2027"
+    },
+    {
+      "time": "22:46",
+      "title": "Who are Seven and Chewie? Chewie's story"
+    },
+    {
+      "time": "25:53",
+      "title": "Seven: from agency founder to CoConnect"
+    },
+    {
+      "time": "28:13",
+      "title": "Building is easy, business is hard: making money with AI"
+    },
+    {
+      "time": "31:55",
+      "title": "AI at home: personal agents with their own personas"
+    },
+    {
+      "time": "33:31",
+      "title": "The AI doomsday debate"
+    },
+    {
+      "time": "36:17",
+      "title": "Doomsday or abundance? A quick vote"
+    },
+    {
+      "time": "41:01",
+      "title": "Lessons from the early internet and digital banking"
+    },
+    {
+      "time": "47:21",
+      "title": "AI and Web3 marketing: what changes now"
+    },
+    {
+      "time": "47:57",
+      "title": "Startup founders and the valuation trap"
+    },
+    {
+      "time": "52:39",
+      "title": "Funded products with security holes"
+    },
+    {
+      "time": "55:03",
+      "title": "How Seven would spend a small campaign budget"
+    },
+    {
+      "time": "56:31",
+      "title": "Do one-off KOL campaigns and viral posts work?"
+    },
+    {
+      "time": "58:14",
+      "title": "Awareness, conversion and retention"
+    },
+    {
+      "time": "59:03",
+      "title": "Virality without conversion goes nowhere"
+    },
+    {
+      "time": "1:03:04",
+      "title": "One upgrade for your workflow: your own API keys"
+    },
+    {
+      "time": "1:06:13",
+      "title": "Running a team of AI agents as the orchestrator"
+    },
+    {
+      "time": "1:07:32",
+      "title": "Which AI model is best right now?"
+    },
+    {
+      "time": "1:12:58",
+      "title": "How much do you spend on AI each month?"
+    },
+    {
+      "time": "1:16:24",
+      "title": "The quantum threat to Bitcoin: noise or real risk?"
+    },
+    {
+      "time": "1:21:15",
+      "title": "Final question: would you pick up a $50 bill?"
+    },
+    {
+      "time": "1:23:37",
+      "title": "Financial education and taking profits"
+    },
+    {
+      "time": "1:25:18",
+      "title": "A parent's view on the value of money"
+    },
+    {
+      "time": "1:27:48",
+      "title": "Wrapping up with Seven and Chewie"
+    }
+  ],
+  "guests": [
+    {
+      "name": "Seven",
+      "handle": "@sevenonchain",
+      "role": "Co-founder and CEO, CoConnect"
+    },
+    {
+      "name": "Chewie",
+      "handle": "@Chewie_xo",
+      "role": "Founder, ChewieTech · AI consultant and strategist"
+    }
+  ],
+  "topics": [
+    "AI",
+    "Startups",
+    "Web3 marketing",
+    "AI agents",
+    "Quantum and Bitcoin",
+    "Markets",
+    "Creator economy",
+    "Financial education"
+  ],
+  "community_line": "Between shows, CR2 shares updates, clips and opportunities worth watching on GreenFeed, our Telegram channel.",
+  "community_url": "https://t.me/GreenFeedTG",
+  "community_cta": "Join GreenFeed on Telegram",
+  "youtube_id": "swS_BDkGSfA"
+}
