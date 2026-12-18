@@ -56,6 +56,15 @@
       "handle": "meta_alchemist",
       "photo": "meta_alchemist.jpg",
       "upcoming": true
+    },
+    {
+      "date": "2026-12-17",
+      "label": "Thu 17 Dec",
+      "name": "Ruto",
+      "role": "Crypto marketer and growth lead.",
+      "handle": "GianTheRios",
+      "photo": "giantherios.jpg",
+      "episode": "/episodes/ep-21-is-your-feed-your-resume/"
     }
   ]
 }
