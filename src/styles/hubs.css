@@ -1,0 +1,43 @@
+/* Guest profiles, topic hubs and guides. Reuses the episode page layout (episode.css, about.css). */
+.hub-intro { padding-block: 40px 8px; }
+.hub-intro .about-dek { max-width: 46rem; }
+.hub-intro .about-copy h1 { font-size: clamp(40px, 8vw, 80px); }
+.hub-prose { max-width: 46rem; }
+.hub-prose p { font-size: 18px; line-height: 1.7; color: #d6cdde; margin: 0 0 18px; }
+.hub-role { color: var(--green); font: 13px/1.6 var(--mono); margin: 0 0 18px; }
+.hub-profile { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 22px; align-items: center; margin: 8px 0 24px; }
+.hub-profile img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+.hub-actions { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
+.hub-episodes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.hub-episodes > li { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.hub-episodes h3 a { color: var(--cream); text-decoration: underline; text-decoration-color: #ffffff40; text-underline-offset: 4px; }
+.hub-episodes h3 a:hover { color: var(--green); }
+.hub-episodes .hub-meta { display: block; margin: 0 0 8px; color: var(--muted); font: 11px var(--mono); letter-spacing: .08em; }
+.hub-episodes p { color: #c1b8ca; line-height: 1.6; margin: 10px 0 0; max-width: 46rem; }
+.hub-episodes .episode-topics { margin-top: 12px; }
+.hub-links { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
+.hub-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; color: #e3d8e7; font: 12px var(--mono); }
+.hub-links a:hover { border-color: var(--green); color: var(--green); }
+.hub-links small { color: var(--muted); }
+.hub-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.hub-card { display: flex; flex-direction: column; gap: 6px; height: 100%; min-height: 44px; padding: 18px; border: 1px solid var(--line); border-radius: 8px; color: var(--cream); }
+.hub-card:hover { border-color: var(--green); }
+.hub-card strong { font-size: 19px; font-weight: 500; }
+.hub-card span { color: #c1b8ca; font-size: 14px; line-height: 1.5; }
+.hub-card small { color: var(--muted); font: 11px var(--mono); }
+.hub-card img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.hub-cta-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.article-byline { color: var(--muted); font: 12px/1.6 var(--mono); margin: 0 0 18px; }
+.article-draft { margin: 0 0 18px; padding: 12px 16px; border: 1px solid #ff6fb580; border-radius: 6px; color: #ffc4e1; font: 12px var(--mono); }
+.article-body { max-width: 46rem; }
+.article-body h2 { margin: 48px 0 16px; }
+.article-body p { font-size: 18px; line-height: 1.7; color: #d6cdde; margin: 0 0 16px; }
+.article-body .chapter-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--green); font: 12px var(--mono); text-decoration: underline; text-underline-offset: 3px; }
+.article-points { margin: 0; padding-left: 22px; max-width: 46rem; }
+.article-points li { font-size: 18px; line-height: 1.6; margin: 0 0 10px; color: #d6cdde; }
+@media (max-width: 600px) {
+  .hub-profile { grid-template-columns: 72px minmax(0, 1fr); }
+  .hub-profile img { width: 72px; height: 72px; }
+}
+.episodes-explore { padding-block: 8px 24px; }
+.episodes-explore .program-title { margin: 0 0 16px; }

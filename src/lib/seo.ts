@@ -1,6 +1,9 @@
 import { episodes, hosts, guests, permanentGuests, show } from '../data';
 import { SITE_URL, ORG_DESCRIPTION, SOCIAL_IMAGE, YOUTUBE_URL, YOUTUBE_LIVE } from '../site-config';
 import { episodePage, youtubeWatch, type EpisodePage } from './episode-pages';
+import type { GuestProfile } from './guest-pages';
+import type { TopicHub } from './topics';
+import type { Article } from './articles';
 
 // All structured data is generated from src/data.ts, so a new episode, host or
 // regular appears in JSON-LD on the next build without touching this file.
@@ -85,4 +88,52 @@ export function episodesSchema(title:string,description:string){
   const crumbs=[{name:'CR2',path:'/'},{name:'Episodes',path:'/episodes/'}];
   const list={'@type':'ItemList','@id':absolute('/episodes/#list'),name:'Chill with R2 episodes',numberOfItems:episodes.length,itemListOrder:'https://schema.org/ItemListOrderDescending',itemListElement:episodes.map((e,i)=>{const p=episodePage(e.number);return {'@type':'ListItem',position:i+1,name:`Episode ${e.number}: ${e.title}`,url:p?absolute(p.path):e.url};})};
   return graph([webPage('CollectionPage','/episodes/',title,description,{mainEntity:{'@id':absolute('/episodes/#list')}}),breadcrumb('/episodes/',crumbs),list]);
+}
+
+// Guest profiles, topic hubs and articles. Person ids match the episode contributor ids
+// above, so a guest page, its episodes and the homepage all describe one Person node.
+const episodeNodeFor=(number:string)=>episodeNodes.find(n=>n['@id']===episodeId(number));
+const listOf=(path:string,name:string,items:Array<{name:string;path:string}>)=>({'@type':'ItemList','@id':absolute(path+'#list'),name,numberOfItems:items.length,itemListElement:items.map((it,i)=>({'@type':'ListItem',position:i+1,name:it.name,url:absolute(it.path)}))});
+export function guestSchema(profile:GuestProfile,image?:string){
+  const crumbs=[{name:'CR2',path:'/'},{name:'Guests',path:'/guests/'},{name:profile.name,path:profile.path}];
+  const regular=regularPeople.find(p=>p['@id']===personId(profile.handle));
+  const person={'@type':'Person','@id':personId(profile.handle),name:profile.name,alternateName:'@'+profile.handle,url:profile.xUrl,sameAs:[profile.xUrl],
+    description:regular?regular.description:`${profile.role}. Guest on Chill with R2.`,...(image?{image:absolute(image)}:{}),
+    mainEntityOfPage:{'@id':absolute(profile.path+'#webpage')},subjectOf:profile.appearances.map(a=>({'@id':episodeId(a.episode.number)}))};
+  const eps=profile.appearances.map(a=>episodeNodeFor(a.episode.number)).filter((n):n is NonNullable<typeof n>=>!!n);
+  return graph([person,...eps,webPage('ProfilePage',profile.path,profile.title,profile.description,{mainEntity:{'@id':person['@id']},dateModified:profile.lastmod}),breadcrumb(profile.path,crumbs)],showNodes().filter(n=>n['@id']!==person['@id']));
+}
+export function guestsIndexSchema(title:string,description:string,profiles:GuestProfile[]){
+  const crumbs=[{name:'CR2',path:'/'},{name:'Guests',path:'/guests/'}];
+  return graph([webPage('CollectionPage','/guests/',title,description,{mainEntity:{'@id':absolute('/guests/#list')}}),breadcrumb('/guests/',crumbs),listOf('/guests/','Chill with R2 guests',profiles.map(p=>({name:p.name,path:p.path})))]);
+}
+export function topicSchema(hub:TopicHub){
+  const crumbs=[{name:'CR2',path:'/'},{name:'Topics',path:'/topics/'},{name:hub.name,path:hub.path}];
+  const list=listOf(hub.path,`${hub.name} episodes`,hub.episodes.map(p=>({name:`Episode ${p.number}: ${p.episode.title}`,path:p.path})));
+  return graph([webPage('CollectionPage',hub.path,hub.title,hub.description,{mainEntity:{'@id':list['@id']},about:{'@type':'Thing',name:hub.name},dateModified:hub.lastmod,
+    mentions:hub.guests.map(g=>({'@id':personId(g.handle)}))}),breadcrumb(hub.path,crumbs),list,
+    ...hub.guests.filter(g=>!knownIds.has(slug(g.handle))).map(g=>({'@type':'Person','@id':personId(g.handle),name:g.name,url:xUrl(g.handle),sameAs:[xUrl(g.handle)]}))],
+    regularPeople);
+}
+export function topicsIndexSchema(title:string,description:string,hubs:TopicHub[]){
+  const crumbs=[{name:'CR2',path:'/'},{name:'Topics',path:'/topics/'}];
+  return graph([webPage('CollectionPage','/topics/',title,description,{mainEntity:{'@id':absolute('/topics/#list')}}),breadcrumb('/topics/',crumbs),listOf('/topics/','Chill with R2 topics',hubs.map(h=>({name:h.name,path:h.path})))]);
+}
+export function articleSchema(article:Article){
+  const crumbs=[{name:'CR2',path:'/'},{name:'Guides',path:'/articles/'},{name:article.title,path:article.path}];
+  const ep=episodeNodeFor(article.episode.number);
+  const node={'@type':'Article','@id':absolute(article.path+'#article'),headline:article.title,description:article.description,inLanguage:'en',
+    url:absolute(article.path),mainEntityOfPage:{'@id':absolute(article.path+'#webpage')},
+    image:article.youtubeId?[`https://i.ytimg.com/vi/${article.youtubeId}/maxresdefault.jpg`,SOCIAL_IMAGE]:[SOCIAL_IMAGE],
+    ...(article.published?{datePublished:article.published}:{}),dateModified:article.lastmod,
+    author:hosts.map(h=>({'@id':personId(hostKey(h))})),publisher:{'@id':ORG_ID},
+    isBasedOn:{'@id':episodeId(article.episode.number)},about:article.topics.map(t=>({'@type':'Thing',name:t.name,url:absolute(t.path)})),
+    ...(article.guests.length?{mentions:article.guests.map(g=>({'@id':personId(g.handle)}))}:{}),
+    articleSection:article.sections.map(s=>s.heading),wordCount:[article.dek,...article.keyPoints,...article.sections.flatMap(s=>[s.heading,...s.body])].join(' ').split(/\s+/).length};
+  const guestNodes=article.guests.filter(g=>!knownIds.has(slug(g.handle))).map(g=>({'@type':'Person','@id':personId(g.handle),name:g.name,url:g.xUrl,sameAs:[g.xUrl]}));
+  return graph([node,...(ep?[ep]:[]),...guestNodes,webPage('WebPage',article.path,article.seoTitle,article.description,{mainEntity:{'@id':node['@id']}}),breadcrumb(article.path,crumbs)],showNodes());
+}
+export function articlesIndexSchema(title:string,description:string,list:Article[]){
+  const crumbs=[{name:'CR2',path:'/'},{name:'Guides',path:'/articles/'}];
+  return graph([webPage('CollectionPage','/articles/',title,description,{mainEntity:{'@id':absolute('/articles/#list')}}),breadcrumb('/articles/',crumbs),listOf('/articles/','Chill with R2 guides',list.map(a=>({name:a.title,path:a.path})))]);
 }

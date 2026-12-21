@@ -1,0 +1,63 @@
+---
+import HubLayout from '../../../layouts/HubLayout.astro';
+import Arrow from '../../../components/Arrow.astro';
+import RecentEpisodes from '../../../components/RecentEpisodes.astro';
+import HubCta from '../../../components/HubCta.astro';
+import { guestProfiles, type GuestProfile } from '../../../lib/guest-pages';
+import { articlesForGuest } from '../../../lib/articles';
+import { guestSchema } from '../../../lib/seo';
+import { portraitFor } from '../../../lib/guest-portraits';
+
+export function getStaticPaths(){return guestProfiles.map(profile=>({params:{slug:profile.slug},props:{profile}}));}
+interface Props { profile: GuestProfile }
+const { profile: g } = Astro.props;
+const photo = await portraitFor(g.handle, 256);
+const schema = guestSchema(g, photo);
+const guides = articlesForGuest(g.handle);
+---
+<HubLayout title={g.title} description={g.description} path={g.path} {schema} markdown={g.path + 'index.md'} bodyClass="guest-profile-page">
+  <section class="about-intro hub-intro" aria-labelledby="guest-title">
+    <div class="about-copy">
+      <nav class="episode-crumbs" aria-label="Breadcrumb"><a href="/">CR2</a><span aria-hidden="true">/</span><a href="/guests/">Guests</a><span aria-hidden="true">/</span><span aria-current="page">{g.name}</span></nav>
+      <p class="eyebrow">{g.permanent ? 'PERMANENT GUEST' : 'GUEST'} <span class="about-divider">/</span> {g.appearances.length === 1 ? '1 EPISODE' : `${g.appearances.length} EPISODES`}</p>
+      <div class="hub-profile">
+        {photo ? <img src={photo} width="112" height="112" alt={g.name + '’s X profile avatar'} /> : <span></span>}
+        <h1 id="guest-title">{g.name}</h1>
+      </div>
+      <p class="hub-role">{g.role}</p>
+      <p class="about-dek">{g.intro}</p>
+      <div class="hub-actions">
+        {g.appearances[0].page && <a class="about-primary" href={g.appearances[0].page.path}>Watch Episode {g.appearances[0].episode.number} <Arrow /></a>}
+        <a class="text-link" href={g.xUrl} target="_blank" rel="noopener noreferrer">@{g.handle} on X <Arrow /></a>
+      </div>
+    </div>
+  </section>
+  <section class="episode-block" aria-labelledby="guest-episodes-title">
+    <div class="about-section-heading"><p class="eyebrow">ON CHILL WITH R2</p><h2 id="guest-episodes-title">{g.appearances.length === 1 ? 'The episode.' : 'Every episode.'}</h2><p>Newest first. What {g.name} talked about, from the episode show notes.</p></div>
+    <ol class="hub-episodes">{g.appearances.map((a) => (
+      <li>
+        <span class="hub-meta">EP {a.episode.number} · <time datetime={a.episode.dateTime}>{a.episode.date}</time>{a.parts.length > 0 && ` · ${a.parts.join(', ')}`}</span>
+        <h3>{a.page ? <a href={a.page.path}>{a.episode.title}</a> : <a href={a.episode.url} target="_blank" rel="noopener noreferrer">{a.episode.title}</a>}</h3>
+        <p>{a.notes.length ? a.notes.join(' ') : (a.page?.description ?? a.episode.guests)}</p>
+        {a.page && <ul class="episode-topics" aria-label="Topics">{a.page.topics.map((t) => <li>{t}</li>)}</ul>}
+      </li>
+    ))}</ol>
+  </section>
+  {g.topics.length > 0 && (
+    <section class="episode-block" aria-labelledby="guest-topics-title">
+      <div class="about-section-heading"><p class="eyebrow">TOPICS</p><h2 id="guest-topics-title">Topics {g.name} has covered.</h2><p>Each topic hub collects every episode on that theme.</p></div>
+      <ul class="hub-links">{g.topics.map((t) => <li><a href={t.path}>{t.name} <small>{t.episodes.length}</small></a></li>)}<li><a href="/topics/">All topics</a></li></ul>
+    </section>
+  )}
+  {guides.length > 0 && (
+    <section class="episode-block" aria-labelledby="guest-guides-title">
+      <div class="about-section-heading"><p class="eyebrow">GUIDES</p><h2 id="guest-guides-title">Guides from these episodes.</h2></div>
+      <ul class="hub-links">{guides.map((a) => <li><a href={a.path}>{a.title}</a></li>)}</ul>
+    </section>
+  )}
+  <RecentEpisodes />
+  <section class="episode-block" aria-label="More guests">
+    <ul class="hub-links"><li><a href="/guests/">All guests</a></li><li><a href="/episodes/">Every episode</a></li><li><a href="/topics/">Topics</a></li></ul>
+  </section>
+  <HubCta />
+</HubLayout>

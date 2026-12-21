@@ -1,0 +1,32 @@
+---
+import HubLayout from '../../layouts/HubLayout.astro';
+import Arrow from '../../components/Arrow.astro';
+import RecentEpisodes from '../../components/RecentEpisodes.astro';
+import HubCta from '../../components/HubCta.astro';
+import { topicHubs } from '../../lib/topics';
+import { topicsIndexSchema } from '../../lib/seo';
+import { topicsTitle, topicsDescription } from '../../lib/pages';
+
+const title = topicsTitle;
+const description = topicsDescription;
+const schema = topicsIndexSchema(title, description, topicHubs);
+---
+<HubLayout {title} {description} path="/topics/" {schema} markdown="/topics/index.md" bodyClass="topics-page">
+  <section class="about-intro hub-intro" aria-labelledby="topics-title">
+    <div class="about-copy">
+      <nav class="episode-crumbs" aria-label="Breadcrumb"><a href="/">CR2</a><span aria-hidden="true">/</span><span aria-current="page">Topics</span></nav>
+      <p class="eyebrow">THE PROGRAM <span class="about-divider">/</span> {topicHubs.length} TOPICS</p>
+      <h1 id="topics-title">Topics<span>.</span></h1>
+      <p class="about-dek">The themes that keep coming back on Chill with R2. Each topic collects every episode and guest on that theme, with chapters and show notes on every episode page.</p>
+      <div class="hub-actions"><a class="about-primary" href="/episodes/">Every episode <Arrow /></a><a class="text-link" href="/guests/">Every guest <Arrow /></a></div>
+    </div>
+  </section>
+  <section class="episode-block" aria-labelledby="topic-list-title">
+    <div class="about-section-heading"><p class="eyebrow">BROWSE BY THEME</p><h2 id="topic-list-title">Pick a topic.</h2><p>Every topic has at least three full episodes behind it.</p></div>
+    <ul class="hub-grid">{topicHubs.map((t) => (
+      <li><a class="hub-card" href={t.path}><strong>{t.name}</strong><span>{t.description}</span><small>{t.episodes.length} episodes · latest Ep {t.episodes[0].number}</small></a></li>
+    ))}</ul>
+  </section>
+  <RecentEpisodes />
+  <HubCta />
+</HubLayout>

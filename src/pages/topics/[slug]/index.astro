@@ -1,0 +1,55 @@
+---
+import HubLayout from '../../../layouts/HubLayout.astro';
+import Arrow from '../../../components/Arrow.astro';
+import RecentEpisodes from '../../../components/RecentEpisodes.astro';
+import HubCta from '../../../components/HubCta.astro';
+import { topicHubs, type TopicHub } from '../../../lib/topics';
+import { articlesForTopic } from '../../../lib/articles';
+import { topicSchema } from '../../../lib/seo';
+
+export function getStaticPaths(){return topicHubs.map(hub=>({params:{slug:hub.slug},props:{hub}}));}
+interface Props { hub: TopicHub }
+const { hub: t } = Astro.props;
+const schema = topicSchema(t);
+const guides = articlesForTopic(t.slug);
+const others = topicHubs.filter((x) => x.slug !== t.slug);
+---
+<HubLayout title={t.title} description={t.description} path={t.path} {schema} markdown={t.path + 'index.md'} bodyClass="topic-page">
+  <section class="about-intro hub-intro" aria-labelledby="topic-title">
+    <div class="about-copy">
+      <nav class="episode-crumbs" aria-label="Breadcrumb"><a href="/">CR2</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a><span aria-hidden="true">/</span><span aria-current="page">{t.name}</span></nav>
+      <p class="eyebrow">TOPIC <span class="about-divider">/</span> {t.episodes.length} EPISODES</p>
+      <h1 id="topic-title">{t.name}<span>.</span></h1>
+      <div class="hub-prose">{t.intro.map((p) => <p>{p}</p>)}</div>
+      <div class="hub-actions"><a class="about-primary" href={t.episodes[0].path}>Latest: Episode {t.episodes[0].number} <Arrow /></a><a class="text-link" href="#topic-episodes-title">Every {t.name} episode <Arrow direction="south" /></a></div>
+    </div>
+  </section>
+  <section class="episode-block" aria-labelledby="topic-episodes-title">
+    <div class="about-section-heading"><p class="eyebrow">EPISODES</p><h2 id="topic-episodes-title">{t.episodes.length} episodes on {t.name}.</h2><p>Newest first, each with chapters and show notes.</p></div>
+    <ol class="hub-episodes">{t.episodes.map((p) => (
+      <li>
+        <span class="hub-meta">EP {p.number} · <time datetime={p.episode.dateTime}>{p.episode.date}</time> · {p.episode.guests}</span>
+        <h3><a href={p.path}>{p.episode.title}</a></h3>
+        <p>{p.description}</p>
+      </li>
+    ))}</ol>
+  </section>
+  <section class="episode-block" aria-labelledby="topic-guests-title">
+    <div class="about-section-heading"><p class="eyebrow">ON THIS TOPIC</p><h2 id="topic-guests-title">Featured guests.</h2><p>Every guest from these episodes.</p></div>
+    <ul class="hub-grid">{t.guests.map((g) => (
+      <li><a class="hub-card" href={'/guests/' + g.slug + '/'}><strong>{g.name}</strong>{g.role && <span>{g.role}</span>}<small>@{g.handle}</small></a></li>
+    ))}</ul>
+  </section>
+  {guides.length > 0 && (
+    <section class="episode-block" aria-labelledby="topic-guides-title">
+      <div class="about-section-heading"><p class="eyebrow">GUIDES</p><h2 id="topic-guides-title">Guides on {t.name}.</h2></div>
+      <ul class="hub-links">{guides.map((a) => <li><a href={a.path}>{a.title}</a></li>)}</ul>
+    </section>
+  )}
+  <HubCta />
+  <section class="episode-block" aria-labelledby="topic-more-title">
+    <div class="about-section-heading"><p class="eyebrow">KEEP EXPLORING</p><h2 id="topic-more-title">More topics.</h2></div>
+    <ul class="hub-links">{others.map((x) => <li><a href={x.path}>{x.name} <small>{x.episodes.length}</small></a></li>)}<li><a href="/guests/">All guests</a></li></ul>
+  </section>
+  <RecentEpisodes />
+</HubLayout>

@@ -1,0 +1,44 @@
+---
+import Header from '../components/Header.astro';
+import Seo from '../components/Seo.astro';
+import Arrow from '../components/Arrow.astro';
+import FooterNav from '../components/FooterNav.astro';
+import { goHref } from '../lib/go';
+import '@fontsource-variable/fredoka';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import '../styles/about.css';
+import '../styles/episode.css';
+import '../styles/hubs.css';
+// Shared shell for the guest, topic and guide pages: same head, header and footer as the episode pages.
+interface Props { title: string; description: string; path: string; schema: unknown; markdown?: string; noindex?: boolean; bodyClass?: string }
+const { title, description, path, schema, markdown, noindex = false, bodyClass = '' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#15101d" />
+    <Seo {title} {description} {path} {schema} {markdown} {noindex} />
+    <slot name="head" />
+  </head>
+  <body class={'about-page episode-page hub-page ' + bodyClass}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="top"></div>
+    <div class="about-opening">
+      <Header active="none" />
+      <main id="main">
+        <div class="episode-frame wrap">
+          <div class="episode-main">
+            <slot />
+          </div>
+        </div>
+      </main>
+    </div>
+    <FooterNav />
+    <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><p>CR2 is powered by Mosh. <a href={goHref('mosh', 'footer')}>Visit Mosh <Arrow /></a></p><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
+    <slot name="scripts" />
+  </body>
+</html>
