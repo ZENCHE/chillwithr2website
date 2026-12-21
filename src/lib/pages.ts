@@ -4,7 +4,8 @@ import { homeMarkdown, partnersMarkdown, communityMarkdown, episodeMarkdown, epi
 import { episodePages } from './episode-pages';
 import { guestProfiles, guestsLastmod } from './guest-pages';
 import { topicHubs, topicsLastmod } from './topics';
-import { publishedArticles, articlesIndexable, articlesLastmod } from './articles';
+import { isCalendarDate } from './hub-utils';
+import { publishedArticles, articlesIndexable, articlesLastmod, guestPageLastmod, topicPageLastmod } from './articles';
 
 // One registry for every indexable page. The sitemap, llms.txt and llms-full.txt are
 // generated from it at build time. Any .astro route that is missing here is still
@@ -39,7 +40,8 @@ export const sitePages:SitePage[]=[
 ];
 // Episode pages (one per synced src/content/episodes/ep-XX.json), newest first.
 sitePages.push(...episodePages.map(p=>({path:p.path,name:`Episode ${p.number}: ${p.episode.title}`,summary:p.description,title:p.title,description:p.description,markdown:p.path+'index.md',lastmod:p.lastmod,text:()=>episodeMarkdown(p)})));
-// Guest profiles and topic hubs: lastmod is the newest change of the episodes they list.
+// Guest profiles and topic hubs: lastmod is the latest of the hub copy's publication or edit date
+// (pageDates and each hub's updated date), the episodes they list and the guides linked from them.
 export const guestsTitle='Chill with R2 guests: founders, builders and traders on CR2';
 export const guestsDescription=`Every guest on Chill with R2: ${guestProfiles.length} founders, builders, marketers and traders, each with their role and every CR2 episode they have been on.`;
 export const topicsTitle='Chill with R2 topics: Robinhood Chain, AI, markets and more';
@@ -48,15 +50,18 @@ export const articlesTitle='Chill with R2 guides: lessons from the show';
 export const articlesDescription='Guides written from Chill with R2 episodes and guest insights, each linked to its source episode, with chapters to watch the full conversation.';
 sitePages.push(
   {path:'/guests/',name:'Guests',summary:'Every Chill with R2 guest, with their role and every episode they are on.',title:guestsTitle,description:guestsDescription,markdown:'/guests/index.md',lastmod:guestsLastmod,text:guestsMarkdown},
-  ...guestProfiles.map(g=>({path:g.path,name:`Guest: ${g.name} (@${g.handle})`,summary:g.description,title:g.title,description:g.description,markdown:g.path+'index.md',lastmod:g.lastmod,text:()=>guestMarkdown(g)})),
+  ...guestProfiles.map(g=>({path:g.path,name:`Guest: ${g.name} (@${g.handle})`,summary:g.description,title:g.title,description:g.description,markdown:g.path+'index.md',lastmod:guestPageLastmod(g),text:()=>guestMarkdown(g)})),
   {path:'/topics/',name:'Topics',summary:'The recurring themes on Chill with R2, each with every matching episode and guest.',title:topicsTitle,description:topicsDescription,markdown:'/topics/index.md',lastmod:topicsLastmod,text:topicsMarkdown},
-  ...topicHubs.map(t=>({path:t.path,name:`Topic: ${t.name}`,summary:t.description,title:t.title,description:t.description,markdown:t.path+'index.md',lastmod:t.lastmod,text:()=>topicMarkdown(t)}))
+  ...topicHubs.map(t=>({path:t.path,name:`Topic: ${t.name}`,summary:t.description,title:t.title,description:t.description,markdown:t.path+'index.md',lastmod:topicPageLastmod(t),text:()=>topicMarkdown(t)}))
 );
 // Guides: only published articles, and /articles/ only once one is published. Drafts never appear here.
 if(articlesIndexable) sitePages.push(
   {path:'/articles/',name:'Guides',summary:'Guides written from Chill with R2 episodes and guest insights.',title:articlesTitle,description:articlesDescription,markdown:'/articles/index.md',lastmod:articlesLastmod!,text:articlesMarkdown},
   ...publishedArticles.map(a=>({path:a.path,name:`Guide: ${a.title}`,summary:a.description,title:a.seoTitle,description:a.description,markdown:a.path+'index.md',lastmod:a.lastmod,text:()=>articleMarkdown(a)}))
 );
+// Every lastmod ends up in the sitemap and in JSON-LD dateModified, so each must be a real
+// calendar date: a typo such as 2026-12-32 fails the build instead of shipping.
+for(const p of sitePages) if(p.lastmod&&!isCalendarDate(p.lastmod)) throw new Error(`[pages] ${p.path}: lastmod "${p.lastmod}" is not a real YYYY-MM-DD date`);
 export const pageByPath=(path:string)=>sitePages.find(p=>p.path===path)!;
 
 // Every static .astro route in src/pages, excluding the 404 page and dynamic routes.

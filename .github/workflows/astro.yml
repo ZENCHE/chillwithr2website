@@ -80,6 +80,34 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ env.BUILD_PATH }}/dist
+      # IndexNow: list the pages this deploy adds or changes (new or updated guest and topic hubs,
+      # newly published guides, episodes) by comparing the new sitemap with the live one, fetched
+      # here before the deploy replaces it. Drafts are never in the sitemap, so never sent.
+      # Production only: skipped on forks, other branches and when the build lacks the key file.
+      - name: List URLs for IndexNow
+        id: indexnow-list
+        if: github.repository == 'ZENCHE/chillwithr2website' && github.ref == 'refs/heads/main'
+        working-directory: ${{ env.BUILD_PATH }}
+        run: |
+          set -euo pipefail
+          if ! node --input-type=module -e "import { keyFileOk } from './scripts/indexnow.mjs'; process.exit(keyFileOk('dist') ? 0 : 1)"; then
+            echo "IndexNow key file missing from the build; skipping submission."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          curl -fsS --max-time 20 "https://chillwithr2.com/sitemap-pages.xml?v=$(date +%s)" -o live-sitemap-pages.xml || : > live-sitemap-pages.xml
+          node scripts/indexnow.mjs --dist dist --changed-from live-sitemap-pages.xml --out indexnow-urls.txt
+          cat indexnow-urls.txt
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Upload IndexNow URL list
+        if: steps.indexnow-list.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-urls
+          path: ${{ env.BUILD_PATH }}/indexnow-urls.txt
+          retention-days: 7
+    outputs:
+      indexnow: ${{ steps.indexnow-list.outputs.ready }}
 
   deploy:
     environment:
@@ -92,3 +120,36 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # Runs only after a successful production deploy, so search engines are pointed at live pages.
+  indexnow:
+    name: Ping IndexNow
+    needs: [build, deploy]
+    if: needs.build.outputs.indexnow == 'true' && github.repository == 'ZENCHE/chillwithr2website' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Download IndexNow URL list
+        uses: actions/download-artifact@v4
+        with:
+          name: indexnow-urls
+      - name: Submit to IndexNow
+        # A failed ping must never mark a good deploy as failed; it shows as a warning instead.
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          key=$(node --input-type=module -e "import { KEY } from './scripts/indexnow.mjs'; console.log(KEY)")
+          # The key file has to be live before IndexNow can verify it; give Pages a moment to serve it.
+          for i in 1 2 3 4 5 6; do
+            if [ "$(curl -fsS --max-time 10 "https://chillwithr2.com/${key}.txt" || true)" = "$key" ]; then break; fi
+            if [ "$i" = 6 ]; then echo "::warning::IndexNow key file is not live; skipping submission."; exit 0; fi
+            sleep 20
+          done
+          node scripts/indexnow.mjs - < indexnow-urls.txt

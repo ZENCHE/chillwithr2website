@@ -166,3 +166,13 @@ export function relatedEpisodes(number:string){
   return episodes.filter(e=>e.number!==number).map(e=>({e,shared:handles(e).filter(h=>mine.has(h)).length,dist:Math.abs(Number(e.number)-Number(number))}))
     .sort((a,b)=>b.shared-a.shared||a.dist-b.dist).slice(0,3).map(x=>x.e);
 }
+
+/**
+ * Link to a chapter: the YouTube video at that time when there is one (the part's own video
+ * for split episodes), otherwise the chapter list on the episode page.
+ */
+export function chapterHref(page:EpisodePage,seconds:number,partIndex=-1){
+  const part=partIndex>=0?page.parts?.[partIndex]:undefined;
+  if(part) return part.youtubeId?`${youtubeWatch(part.youtubeId)}&t=${seconds}s`:`${page.path}#chapters-${partIndex+1}`;
+  return page.youtubeId?`${youtubeWatch(page.youtubeId)}&t=${seconds}s`:`${page.path}#chapters`;
+}

@@ -4,15 +4,16 @@ import Arrow from '../../../components/Arrow.astro';
 import RecentEpisodes from '../../../components/RecentEpisodes.astro';
 import HubCta from '../../../components/HubCta.astro';
 import { guestProfiles, type GuestProfile } from '../../../lib/guest-pages';
-import { articlesForGuest } from '../../../lib/articles';
+import { articlesForGuest, guestPageLastmod } from '../../../lib/articles';
 import { guestSchema } from '../../../lib/seo';
 import { portraitFor } from '../../../lib/guest-portraits';
+import { ukSpelling } from '../../../lib/hub-utils';
 
 export function getStaticPaths(){return guestProfiles.map(profile=>({params:{slug:profile.slug},props:{profile}}));}
 interface Props { profile: GuestProfile }
 const { profile: g } = Astro.props;
 const photo = await portraitFor(g.handle, 256);
-const schema = guestSchema(g, photo);
+const schema = guestSchema(g, photo, guestPageLastmod(g));
 const guides = articlesForGuest(g.handle);
 ---
 <HubLayout title={g.title} description={g.description} path={g.path} {schema} markdown={g.path + 'index.md'} bodyClass="guest-profile-page">
@@ -38,15 +39,29 @@ const guides = articlesForGuest(g.handle);
       <li>
         <span class="hub-meta">EP {a.episode.number} · <time datetime={a.episode.dateTime}>{a.episode.date}</time>{a.parts.length > 0 && ` · ${a.parts.join(', ')}`}</span>
         <h3>{a.page ? <a href={a.page.path}>{a.episode.title}</a> : <a href={a.episode.url} target="_blank" rel="noopener noreferrer">{a.episode.title}</a>}</h3>
-        <p>{a.notes.length ? a.notes.join(' ') : (a.page?.description ?? a.episode.guests)}</p>
-        {a.page && <ul class="episode-topics" aria-label="Topics">{a.page.topics.map((t) => <li>{t}</li>)}</ul>}
+        <p>{a.notes.length ? a.notes.join(' ') : (a.page ? ukSpelling(a.page.description) : a.episode.guests)}</p>
+        {a.takeaways.length > 0 && <ul class="hub-takeaways" aria-label={`Takeaways from ${g.name}`}>{a.takeaways.map((t) => <li>{t}</li>)}</ul>}
+        {a.chapters.length > 0 && (
+          <details class="hub-chapters">
+            <summary>{g.name}’s segment: {a.chapters.length} {a.chapters.length === 1 ? 'chapter' : 'chapters'}</summary>
+            <ol>{a.chapters.map((c) => <li><a href={c.href} {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><span class="chapter-time">{c.label}</span> {c.title}</a></li>)}</ol>
+          </details>
+        )}
       </li>
     ))}</ol>
   </section>
-  {g.topics.length > 0 && (
+  {(g.topics.length > 0 || g.episodeTopics.length > 0) && (
     <section class="episode-block" aria-labelledby="guest-topics-title">
-      <div class="about-section-heading"><p class="eyebrow">TOPICS</p><h2 id="guest-topics-title">Topics {g.name} has covered.</h2><p>Each topic hub collects every episode on that theme.</p></div>
-      <ul class="hub-links">{g.topics.map((t) => <li><a href={t.path}>{t.name} <small>{t.episodes.length}</small></a></li>)}<li><a href="/topics/">All topics</a></li></ul>
+      {g.topics.length > 0 ? (
+        <div class="about-section-heading"><p class="eyebrow">TOPICS</p><h2 id="guest-topics-title">Topics {g.name} discussed.</h2><p>From {g.name}’s own segment of each episode. Each topic hub collects every episode on that theme.</p></div>
+      ) : (
+        <div class="about-section-heading"><p class="eyebrow">TOPICS</p><h2 id="guest-topics-title">Topics from episodes featuring {g.name}.</h2><p>Covered on the same episodes, by {g.name} or other speakers.</p></div>
+      )}
+      {g.topics.length > 0 && <ul class="hub-links" data-topics="guest">{g.topics.map((t) => <li><a href={t.path}>{t.name} <small>{t.episodes.length}</small></a></li>)}</ul>}
+      {g.topics.length > 0 && g.episodeTopics.length > 0 && <h3 class="hub-subhead" id="guest-episode-topics-title">More topics from episodes featuring {g.name}</h3>}
+      {g.topics.length > 0 && g.episodeTopics.length > 0 && <p class="hub-note">Themes from the same episodes that the show notes do not credit to {g.name}.</p>}
+      {g.episodeTopics.length > 0 && <ul class="hub-links" data-topics="episodes">{g.episodeTopics.map((t) => <li><a href={t.path}>{t.name} <small>{t.episodes.length}</small></a></li>)}</ul>}
+      <ul class="hub-links"><li><a href="/topics/">All topics</a></li></ul>
     </section>
   )}
   {guides.length > 0 && (

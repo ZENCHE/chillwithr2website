@@ -5,17 +5,18 @@ import { SITE_URL, SITE_DESCRIPTION, YOUTUBE_SUBSCRIBE, bookingEndpoint, sponsor
 import { audienceCopy, plainGuestRole } from './monetization';
 import { guestProfiles, guestByHandle, type GuestProfile } from './guest-pages';
 import { topicHubs, topicsForEpisode, type TopicHub } from './topics';
+import { ukSpelling } from './hub-utils';
 import { publishedArticles, articlesForEpisode, articlesForGuest, articlesForTopic, type Article } from './articles';
 export const xml=(value:string)=>value.replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]!));
 export const xmlResponse=(content:string)=>new Response('<?xml version="1.0" encoding="UTF-8"?>\n'+content,{headers:{'Content-Type':'application/xml; charset=utf-8'}});
 export const textResponse=(content:string,type='text/plain')=>new Response(content,{headers:{'Content-Type':`${type}; charset=utf-8`}});
-export const homeMarkdown=()=>`# Chill with R2: crypto livestream on Robinhood Chain and tokenized stocks
+export const homeMarkdown=()=>`# Chill with R2: crypto livestream on Robinhood Chain and tokenised stocks
 
 > ${SITE_DESCRIPTION}
 
 Canonical page: ${SITE_URL}/
 
-CR2 is independent media. Its flagship show, Chill with R2, goes live every Tuesday and Thursday at 15:00 UTC with conversations on Robinhood Chain, tokenized stocks and macro, from a TradFi to crypto angle. CR2 is not affiliated with Robinhood Markets, Inc.
+CR2 is independent media. Its flagship show, Chill with R2, goes live every Tuesday and Thursday at 15:00 UTC with conversations on Robinhood Chain, tokenised stocks and macro, from a TradFi to crypto angle. CR2 is not affiliated with Robinhood Markets, Inc.
 
 ## Latest broadcasts
 
@@ -280,10 +281,10 @@ ${g.intro}
 
 ${g.appearances.map(a=>a.page?`### ${epLine(a.page)}${a.parts.length?` (${a.parts.join(', ')})`:''}
 
-${a.notes.length?a.notes.join(' '):a.page.description}
-`:`### [Episode ${a.episode.number}: ${a.episode.title}](${a.episode.url}), ${a.episode.dateTime}
+${a.notes.length?a.notes.join(' '):ukSpelling(a.page.description)}
+${a.takeaways.length?`\nTakeaways from ${g.name}:\n\n${a.takeaways.map(t=>`- ${t}`).join('\n')}\n`:''}${a.chapters.length?`\n${g.name}'s segment:\n\n${a.chapters.map(c=>`- [${c.label}](${c.href}) ${c.title}`).join('\n')}\n`:''}`:`### [Episode ${a.episode.number}: ${a.episode.title}](${a.episode.url}), ${a.episode.dateTime}
 `).join('\n')}
-${g.topics.length?`## Topics\n\n${g.topics.map(t=>`- [${t.name}](${md(t.path)})`).join('\n')}\n`:''}${articlesForGuest(g.handle).length?`\n## Guides\n\n${articlesForGuest(g.handle).map(a=>`- [${a.title}](${md(a.path)})`).join('\n')}\n`:''}
+${g.topics.length?`## Topics ${g.name} discussed\n\nFrom ${g.name}'s own segment of each episode.\n\n${g.topics.map(t=>`- [${t.name}](${md(t.path)})`).join('\n')}\n`:''}${g.episodeTopics.length?`${g.topics.length?'\n':''}## ${g.topics.length?'More topics':'Topics'} from episodes featuring ${g.name}\n\n${g.topics.length?`Themes from the same episodes that the show notes do not credit to ${g.name}.`:`Covered on the same episodes, by ${g.name} or other speakers.`}\n\n${g.episodeTopics.map(t=>`- [${t.name}](${md(t.path)})`).join('\n')}\n`:''}${articlesForGuest(g.handle).length?`\n## Guides\n\n${articlesForGuest(g.handle).map(a=>`- [${a.title}](${md(a.path)})`).join('\n')}\n`:''}
 ${ctaLines}
 `;
 export const topicsMarkdown=()=>`# Chill with R2 topics
@@ -306,7 +307,7 @@ ${t.intro.join('\n\n')}
 
 ## Episodes
 
-${t.episodes.map(p=>`- ${epLine(p)}. ${p.description}`).join('\n')}
+${t.episodes.map(p=>`- ${epLine(p)}. ${ukSpelling(p.description)}`).join('\n')}
 
 ## Guests
 

@@ -1,0 +1,37 @@
+{
+  "slug": "fixture-draft-ep21",
+  "status": "draft",
+  "title": "Fixture draft: founder led marketing still works",
+  "seo_title": "Fixture draft: founder led marketing on CR2 Episode 21",
+  "meta_description": "Test fixture only. Ruto on Chill with R2 Episode 21 on founder led marketing and steady month over month growth. Never built while it is a draft.",
+  "dek": "Test fixture used by tests/hubs-build.test.mjs to check that drafts stay out of every build output. It is only read when CR2_ARTICLE_FIXTURES names its set and never ships.",
+  "episode": "21",
+  "published": null,
+  "updated": "2026-12-21",
+  "key_points": [
+    "Founder led marketing and team members acting as voices for the brand keep working.",
+    "Steady month over month growth matters more than a one off spike."
+  ],
+  "sections": [
+    {
+      "heading": "Founder led marketing",
+      "chapter": "41:28",
+      "body": [
+        "Founder led marketing keeps working."
+      ]
+    },
+    {
+      "heading": "Steady growth",
+      "chapter": "45:30",
+      "body": [
+        "Month over month growth beats a one off spike."
+      ]
+    }
+  ],
+  "topics": [
+    "crypto-marketing"
+  ],
+  "guests": [
+    "GianTheRios"
+  ]
+}

@@ -75,7 +75,7 @@ test('small helpers', () => {
 test('draft articles exist, stay drafts and carry no transcript or dashes', () => {
   const dir = join(repo, 'src/content/articles');
   const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
-  assert.ok(files.length >= 2, 'expected at least two draft articles');
+  assert.ok(files.length >= 2, 'expected at least two articles (draft or published)');
   const eps = new Map();
   for (const f of files) {
     const raw = readFileSync(join(dir, f), 'utf8');
@@ -102,6 +102,8 @@ test('new hub sources carry no em or en dashes', () => {
   const files = ['src/lib/hub-utils.ts', 'src/lib/topics.ts', 'src/lib/guest-pages.ts', 'src/lib/articles.ts', 'src/layouts/HubLayout.astro',
     'src/components/FooterNav.astro', 'src/components/HubCta.astro', 'src/components/RecentEpisodes.astro', 'src/styles/hubs.css',
     'src/pages/guests/index.astro', 'src/pages/guests/[slug]/index.astro', 'src/pages/topics/index.astro', 'src/pages/topics/[slug]/index.astro',
-    'src/pages/articles/index.astro', 'src/pages/articles/[slug]/index.astro', 'src/content/articles/README.md', 'tests/fixtures/articles/fixture-published-guide.json'];
+    'src/pages/articles/index.astro', 'src/pages/articles/[slug]/index.astro', 'src/content/articles/README.md',
+    'src/lib/article-schema.ts', 'src/lib/guest-segments.ts', 'src/lib/discovery.ts', 'scripts/indexnow.mjs', '.github/workflows/astro.yml',
+    ...readdirSync(join(repo, 'tests/fixtures/articles')).flatMap((d) => readdirSync(join(repo, 'tests/fixtures/articles', d)).map((f) => `tests/fixtures/articles/${d}/${f}`))];
   for (const f of files) assert.doesNotMatch(readFileSync(join(repo, f), 'utf8'), DASH, f);
 });

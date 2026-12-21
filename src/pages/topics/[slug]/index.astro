@@ -4,13 +4,14 @@ import Arrow from '../../../components/Arrow.astro';
 import RecentEpisodes from '../../../components/RecentEpisodes.astro';
 import HubCta from '../../../components/HubCta.astro';
 import { topicHubs, type TopicHub } from '../../../lib/topics';
-import { articlesForTopic } from '../../../lib/articles';
+import { articlesForTopic, topicPageLastmod } from '../../../lib/articles';
+import { ukSpelling } from '../../../lib/hub-utils';
 import { topicSchema } from '../../../lib/seo';
 
 export function getStaticPaths(){return topicHubs.map(hub=>({params:{slug:hub.slug},props:{hub}}));}
 interface Props { hub: TopicHub }
 const { hub: t } = Astro.props;
-const schema = topicSchema(t);
+const schema = topicSchema(t, topicPageLastmod(t));
 const guides = articlesForTopic(t.slug);
 const others = topicHubs.filter((x) => x.slug !== t.slug);
 ---
@@ -30,7 +31,7 @@ const others = topicHubs.filter((x) => x.slug !== t.slug);
       <li>
         <span class="hub-meta">EP {p.number} · <time datetime={p.episode.dateTime}>{p.episode.date}</time> · {p.episode.guests}</span>
         <h3><a href={p.path}>{p.episode.title}</a></h3>
-        <p>{p.description}</p>
+        <p>{ukSpelling(p.description)}</p>
       </li>
     ))}</ol>
   </section>

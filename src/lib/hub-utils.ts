@@ -75,3 +75,41 @@ export const toSeconds=(t:string)=>t.split(':').map(Number).reduce((a,n)=>a*60+n
 export const capitalise=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1);
 /** Lower case the first letter only, for a phrase used mid sentence. */
 export const decapitalise=(s:string)=>s.charAt(0).toLowerCase()+s.slice(1);
+
+/** True only for a real YYYY-MM-DD calendar date (so 2026-12-32 and 2026-02-30 fail). */
+export function isCalendarDate(s:string){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const d=new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===s;
+}
+
+/** Latest of several YYYY-MM-DD dates, ignoring empty values. */
+export const latestDate=(...dates:(string|undefined|null)[])=>dates.filter((d):d is string=>!!d).sort().at(-1)!;
+
+/**
+ * UK spelling for text that hub pages inherit from episode show notes. Only words with a
+ * settled UK form are changed, and the case of the first letter is kept.
+ */
+const ukWords:[RegExp,string][]=[[/\btokeniz(e|ed|es|ing|ation|ations)\b/gi,'tokenis$1']];
+export function ukSpelling(s:string){
+  let out=s;
+  for(const [re,to] of ukWords) out=out.replace(re,(m,...g)=>{const r=to.replace(/\$(\d)/g,(_,i)=>g[Number(i)-1]);return m[0]===m[0].toUpperCase()?r.charAt(0).toUpperCase()+r.slice(1):r;});
+  return out;
+}
+
+/**
+ * For a split episode, the index of the part that holds most of the cited chapter times
+ * (ties go to the part of the first cited chapter). -1 when no part holds any of them.
+ */
+export function partForChapters(parts:{chapters:{seconds:number}[]}[],seconds:number[]){
+  const counts=parts.map(p=>seconds.filter(s=>p.chapters.some(c=>c.seconds===s)).length);
+  const best=Math.max(0,...counts);
+  if(!best) return -1;
+  const firstHit=seconds.map(s=>parts.findIndex(p=>p.chapters.some(c=>c.seconds===s))).find(i=>i>=0&&counts[i]===best);
+  return firstHit??counts.indexOf(best);
+}
+
+/** Chapters from start (inclusive) to end (exclusive, or the last chapter when omitted). */
+export function chaptersBetween<T extends {seconds:number}>(chapters:T[],start:number,end?:number){
+  return chapters.filter(c=>c.seconds>=start&&(end===undefined||c.seconds<end));
+}

@@ -1,8 +1,9 @@
-import { z } from 'astro/zod';
-import { episodePage, youtubeWatch, clock, type EpisodePage } from './episode-pages';
+import { episodePage, chapterHref, clock, type EpisodePage } from './episode-pages';
 import { topicBySlug, type TopicHub } from './topics';
 import { guestByHandle, type GuestProfile } from './guest-pages';
-import { hasDash, isPublished, normaliseHandle, toSeconds } from './hub-utils';
+import { isPublished, latestDate, normaliseHandle, partForChapters, toSeconds } from './hub-utils';
+import { articleFileSchema } from './article-schema';
+export { articleFileSchema };
 
 // Show grounded articles and guides: src/content/articles/<slug>.json.
 // Each article is written from one episode's verified show notes (summary, takeaways and
@@ -15,36 +16,16 @@ import { hasDash, isPublished, normaliseHandle, toSeconds } from './hub-utils';
 //   status "published"  needs a published date; built, listed, indexed and added to the sitemap.
 // /articles/ itself stays noindex and out of the sitemap until at least one article is published.
 const raw=import.meta.glob<unknown>('../content/articles/*.json',{eager:true,import:'default'});
-// Test fixtures are only read when CR2_ARTICLE_FIXTURES=1 (tests/hubs-build.test.mjs). Never set it in CI or deploys.
-const fixtures=import.meta.glob<unknown>('../../tests/fixtures/articles/*.json',{eager:true,import:'default'});
+// Test fixtures (tests/fixtures/articles/<set>/*.json) are only read when CR2_ARTICLE_FIXTURES names a
+// set, for tests/hubs-build.test.mjs. The set then replaces src/content/articles entirely, so each
+// fixture build is isolated from whatever is in production. Never set it in CI or deploys.
+const fixtures=import.meta.glob<unknown>('../../tests/fixtures/articles/*/*.json',{eager:true,import:'default'});
 const env=(globalThis as {process?:{env?:Record<string,string|undefined>}}).process?.env??{};
 export const PREVIEW_DRAFTS=env.CR2_PREVIEW_DRAFTS==='1';
-const USE_FIXTURES=env.CR2_ARTICLE_FIXTURES==='1';
-
-const text=(max:number)=>z.string().trim().min(1).max(max).refine(s=>!hasDash(s),'contains an em dash or en dash');
-const date=z.string().regex(/^\d{4}-\d{2}-\d{2}$/,'must be a YYYY-MM-DD date');
-const time=z.string().regex(/^(\d{1,2}:)?\d{1,2}:\d{2}$/,'must be a chapter time like 25:38 or 1:06:13');
-export const articleFileSchema=z.object({
-  slug:z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/,'must be lowercase-kebab-case'),
-  status:z.enum(['published','draft']),
-  title:text(110),
-  seo_title:text(90),
-  meta_description:text(170),
-  dek:text(400),
-  episode:z.string().regex(/^\d{2}$/,'must be a two digit episode number like "21"'),
-  published:date.nullable().optional(),
-  updated:date,
-  key_points:z.array(text(300)).min(2).max(6),
-  sections:z.array(z.object({
-    heading:text(100),
-    // Optional chapter start time from the source episode. It must be a real chapter.
-    chapter:time.optional(),
-    // Short paragraphs only. Long blocks of speech belong in the replay, not here.
-    body:z.array(text(900)).min(1).max(4)
-  }).strict()).min(2).max(10),
-  topics:z.array(z.string()).min(1),
-  guests:z.array(z.string().regex(/^@?[A-Za-z0-9_]{1,15}$/,'must be an X handle')).default([])
-}).strict().refine(a=>a.status!=='published'||!!a.published,{message:'a published article needs a published date',path:['published']});
+const FIXTURE_SET=(env.CR2_ARTICLE_FIXTURES??'').trim();
+if(FIXTURE_SET&&!/^[a-z0-9-]+$/.test(FIXTURE_SET)) throw new Error(`[articles] CR2_ARTICLE_FIXTURES must name a fixture set folder, got "${FIXTURE_SET}"`);
+const fixtureSet=FIXTURE_SET?Object.fromEntries(Object.entries(fixtures).filter(([f])=>f.split('/').at(-2)===FIXTURE_SET)):{};
+if(FIXTURE_SET&&!Object.keys(fixtureSet).length) throw new Error(`[articles] no fixtures in tests/fixtures/articles/${FIXTURE_SET}/`);
 
 export interface ArticleSection { heading:string; body:string[]; chapter?:{seconds:number;label:string;href:string}; }
 export interface Article {
@@ -65,17 +46,19 @@ function parse(file:string,data:unknown):Article{
   if(d.published&&d.updated<d.published) fail(`updated ${d.updated} is before published ${d.published}`);
   if(d.updated<page.episode.dateTime) fail(`updated ${d.updated} is before the show date ${page.episode.dateTime}`);
   const chapters=[...page.chapters,...(page.parts??[]).flatMap(pt=>pt.chapters)];
-  const youtubeId=page.youtubeId??page.parts?.find(pt=>pt.youtubeId)?.youtubeId;
+  const cited=d.sections.flatMap(s=>s.chapter?[toSeconds(s.chapter)]:[]);
+  // Split episodes: embed the part that holds the cited chapters (most of them; ties go to the
+  // first cited), not blindly Part 1. Falls back to the first part with a video.
+  const citedPart=page.parts?partForChapters(page.parts,cited):-1;
+  const youtubeId=page.youtubeId??(citedPart>=0?page.parts![citedPart].youtubeId:undefined)??page.parts?.find(pt=>pt.youtubeId)?.youtubeId;
   const sections=d.sections.map(s=>{
     if(!s.chapter) return {heading:s.heading,body:s.body};
     const seconds=toSeconds(s.chapter);
     if(!chapters.some(c=>c.seconds===seconds)) fail(`section "${s.heading}" points at ${s.chapter}, which is not a chapter of Episode ${d.episode}`);
     const label=clock(seconds);
-    // Split episodes: link the part that holds the chapter, on YouTube when it has a video.
-    const partIndex=page.parts?.findIndex(pt=>pt.chapters.some(c=>c.seconds===seconds))??-1;
-    const part=partIndex>=0?page.parts![partIndex]:undefined;
-    const href=part?(part.youtubeId?`${youtubeWatch(part.youtubeId)}&t=${seconds}s`:`${page.path}#chapters-${partIndex+1}`):(youtubeId?`${youtubeWatch(youtubeId)}&t=${seconds}s`:`${page.path}#chapters`);
-    return {heading:s.heading,body:s.body,chapter:{seconds,label,href}};
+    // Split episodes: link the part that holds the chapter (the cited part first, when times repeat across parts).
+    const partIndex=page.parts?(citedPart>=0&&page.parts[citedPart].chapters.some(c=>c.seconds===seconds)?citedPart:page.parts.findIndex(pt=>pt.chapters.some(c=>c.seconds===seconds))):-1;
+    return {heading:s.heading,body:s.body,chapter:{seconds,label,href:chapterHref(page,seconds,partIndex)}};
   });
   const topics=d.topics.map(t=>topicBySlug(t)??fail(`topic "${t}" is not a topic hub in src/lib/topics.ts`));
   const onEpisode=new Set(page.guests.map(g=>normaliseHandle(g.handle)));
@@ -89,7 +72,7 @@ function parse(file:string,data:unknown):Article{
 }
 
 function build(){
-  const list=Object.entries({...raw,...(USE_FIXTURES?fixtures:{})}).map(([f,d])=>parse(f,d));
+  const list=Object.entries(FIXTURE_SET?fixtureSet:raw).map(([f,d])=>parse(f,d));
   const seen=new Set<string>();
   for(const a of list){if(seen.has(a.slug)) throw new Error(`[articles] duplicate slug ${a.slug}`);seen.add(a.slug);}
   return list.sort((a,b)=>(b.published??b.updated).localeCompare(a.published??a.updated)||a.slug.localeCompare(b.slug));
@@ -106,3 +89,8 @@ export const articlesForEpisode=(number:string)=>publishedArticles.filter(a=>a.e
 export const articlesForGuest=(handle:string)=>publishedArticles.filter(a=>a.guests.some(g=>normaliseHandle(g.handle)===normaliseHandle(handle)));
 export const articlesForTopic=(slug:string)=>publishedArticles.filter(a=>a.topics.some(t=>t.slug===slug));
 export const isPublishedArticle=(a:Article)=>isPublished(a);
+
+// Guest and topic pages list the guides published from them, so a guide's publication is a
+// real content change for those pages: their lastmod is the latest of their own date and that.
+export const guestPageLastmod=(g:GuestProfile)=>latestDate(g.lastmod,...articlesForGuest(g.handle).map(a=>a.published));
+export const topicPageLastmod=(t:TopicHub)=>latestDate(t.lastmod,...articlesForTopic(t.slug).map(a=>a.published));

@@ -4,7 +4,7 @@
   "title": "Who gets the cheapest tokens? Mosh V1 explained on CR2",
   "seo_title": "Who gets the cheapest tokens? Mosh V1 on CR2 Episode 19",
   "meta_description": "Test fixture only. Justin Bebis and Steven Vinyl walk through Mosh V1 on Chill with R2 Episode 19: block zero, vesting and who gets the earliest tokens.",
-  "dek": "Test fixture used by tests/hubs-build.test.mjs to check the published article template. It is only built when CR2_ARTICLE_FIXTURES=1 and never ships.",
+  "dek": "Test fixture used by tests/hubs-build.test.mjs to check the published article template. It is only read when CR2_ARTICLE_FIXTURES names its set and never ships.",
   "episode": "19",
   "published": "2026-12-18",
   "updated": "2026-12-19",

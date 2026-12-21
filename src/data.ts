@@ -350,7 +350,7 @@ export const show = {
   schedule: 'Tuesday and Thursday, 15:00 UTC',
   length: 'about 90 minutes',
   segments: ['State of Blocks', 'In the Hood'],
-  topics: ['Robinhood Chain', 'tokenized stocks', 'onchain finance', 'macro', 'TradFi to crypto']
+  topics: ['Robinhood Chain', 'tokenised stocks', 'onchain finance', 'macro', 'TradFi to crypto']
 };
 
 // Running order for the /community "The week" board. All times UTC.

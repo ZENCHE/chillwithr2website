@@ -23,7 +23,7 @@ const description = episodesDescription;
 const schema = episodesSchema(title, description);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,7 +39,7 @@ const schema = episodesSchema(title, description);
         <section class="about-intro wrap" aria-labelledby="episodes-title">
           <div class="about-copy">
             <nav class="episode-crumbs" aria-label="Breadcrumb"><a href="/">CR2</a><span aria-hidden="true">/</span><span aria-current="page">Episodes</span></nav>
-            <p class="eyebrow">THE PROGRAM <span class="about-divider">/</span> EVERY EPISODE</p>
+            <p class="eyebrow">THE PROGRAMME <span class="about-divider">/</span> EVERY EPISODE</p>
             <h1 id="episodes-title">Every episode<span>.</span></h1>
             <p class="about-dek">Find the latest replay, or browse episodes on Robinhood Chain, tokenised stocks and crypto markets. Each episode has chapters and show notes. Newest first, live Tuesday and Thursday at 15:00 UTC.</p>
             {episodeHref(episodes[0]) && <a class="about-primary" href={episodeHref(episodes[0])}>Latest: Episode {episodes[0].number}, {episodes[0].title} <Arrow /></a>}

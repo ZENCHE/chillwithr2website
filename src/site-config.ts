@@ -20,7 +20,9 @@ export const sponsorshipContact = { activated: true };
 export const sponsorEndpoint = sponsorshipContact.activated ? contactEndpoint : '';
 
 // Change only when the corresponding page's content materially changes.
-export const pageDates = { home: '2026-12-12', partners: '2026-12-12', community: '2026-11-30', episodes: '2026-12-12', ycv: '2026-11-30', live: '2026-12-01', book: '2026-12-01' };
+// guests and topics: publication date of the guest profile and topic hub templates and copy.
+// Each guest and topic page uses the latest of this, its episodes and the guides linked from it.
+export const pageDates = { home: '2026-12-12', partners: '2026-12-12', community: '2026-11-30', episodes: '2026-12-12', ycv: '2026-11-30', live: '2026-12-01', book: '2026-12-01', guests: '2026-12-21', topics: '2026-12-21' };
 
 // Green Feed's public site was still a construction page on 1 Dec 2026.
 // Keep the /go/greenfeed route, and hide every public card until this is true.

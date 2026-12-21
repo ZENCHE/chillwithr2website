@@ -32,7 +32,7 @@ const description = homeDescription;
 const schema = homeSchema(title,description);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -81,7 +81,7 @@ const schema = homeSchema(title,description);
       </section>
       <section class="archive" id="episodes" aria-labelledby="episodes-title">
         <div class="wrap">
-          <div class="section-heading"><div><p class="eyebrow">THE PROGRAM</p><h2 id="episodes-title">Latest broadcasts<span>.</span></h2></div><a class="text-link" href="/episodes/">All episodes <Arrow /></a></div>
+          <div class="section-heading"><div><p class="eyebrow">THE PROGRAMME</p><h2 id="episodes-title">Latest broadcasts<span>.</span></h2></div><a class="text-link" href="/episodes/">All episodes <Arrow /></a></div>
           <div class="episodes">
             {episodes.slice(0, 3).map((episode,index) => { const href = episodeHref(episode); const replay = replayLink(episode); return (
               <div class="episode-cell"><a class={'episode ' + episode.accent} href={href ?? episode.url} {...(href ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
