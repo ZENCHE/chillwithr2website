@@ -1,0 +1,60 @@
+{
+  "slug": "mosh-cheapest-tokens-risk",
+  "status": "published",
+  "title": "Who gets the cheapest tokens on Mosh, and who still carries the risk?",
+  "seo_title": "Who gets the cheapest tokens on Mosh? | Chill with R2",
+  "meta_description": "Mosh locks the first bundle and puts vesting on block zero. Justin Bebis explains where an early trader can still be rugged and what to check first.",
+  "dek": "Mosh rearranges the queue for a new token so that snipers no longer get the first and cheapest share. We asked the team where an early buyer can still get hurt.",
+  "episode": "19",
+  "part": 2,
+  "published": "2026-12-23",
+  "updated": "2026-12-23",
+  "intro": [
+    "Partway through a live tour of Mosh, one of our hosts asked the question most early buyers only ask afterwards. If I get into a new token as early as possible, can I still be rugged? Justin Bebis, who co-founded the platform, didn’t say no. He told us where to look.",
+    "His answer only makes sense once you know what Mosh changes."
+  ],
+  "key_points": [
+    "On Mosh, a group funds a bundle that buys the first tokens, and that batch is locked.",
+    "Block zero buyers come next and receive their tokens over time, which blunts sniping.",
+    "Justin says rug risk sits in very small bundles with little presale vesting, and that locking too much leaves too little to trade.",
+    "The terms and the launcher’s history are visible, but no structure guarantees demand or a profit."
+  ],
+  "sections": [
+    {
+      "heading": "A queue with the front locked",
+      "body": [
+        "Mosh is a launchpad: a site where anyone can create a new crypto token and open it for trading. Justin, who is also chief executive of UV, and Steven Vinyl, Mosh’s head of ecosystem, shared their screens and walked us through V1, the version that had just gone live.",
+        "The problem they set out to fix is the first few seconds of a launch. On most launchpads, whoever is fastest buys the earliest and cheapest tokens. There are tools built for nothing else, and the people using them are called snipers. They can sell straight into everyone who arrives a moment later.",
+        "Mosh puts a group at the front of the queue instead. Before trading opens, anyone can chip into what Mosh calls a bundle, a pooled pot of money that buys the first batch of tokens. Justin described it as many people rallying round a launch together and splitting the creator fees without arguing about it. The team calls that first batch block negative one. It is locked, so the funders cannot sell it at once, and in return they earn fees from the token’s trading. The team called it the least risky block of tokens, which is why it is locked.",
+        "Next comes block zero, everyone who buys after that first purchase. On Mosh, these buyers get vesting terms, meaning their tokens are released to them over time rather than all at once. Snipers can still trade, the team said, but you are not “handing out free candy to whoever manages to snipe” any more. So far, so tidy. The earliest money can’t leave quickly and the next wave can’t either. It would be easy to conclude that a buyer arriving behind both groups is protected. Justin was careful not to say that."
+      ]
+    },
+    {
+      "heading": "Where the risk moves to",
+      "body": [
+        "A rug, in crypto slang, is when the people holding a large share of a token sell it all and leave everyone else holding something nearly worthless. Asked directly about it, Justin said the risk on Mosh sits with risky bundles. If you see a very small bundle with a presale that has very little vesting, he said, “you need to be pretty confident in the meme to go in it” because you need to see the turnover. That is the catch in the tidy picture. A lock only protects you in proportion to what it covers. If the bundle bought a sliver of the supply and the block zero buyers can sell almost immediately, the queue looks orderly while most of the tokens are free to move.",
+        "Then he complicated it the other way. Justin said having about 30 per cent of a token bundled is really solid. The previous version of Mosh used 70 per cent, which he called almost overkill: there wasn’t enough left to trade and valuations ran higher. More locked supply is not simply safer. Lock too much and there is little for anyone else to buy or sell.",
+        "What a trader gains, in Justin’s account, is something to read. He described looking at a Mosh token and seeing how much the team can sell, how much goes to block zero and what the fees are. In his own trading he said he would fixate on presales and on tokens with holder rewards, where a share of the trading fees is paid to people who hold the token, even while their tokens are still vesting. Mosh lets launchers split those rewards as they like, for instance half to funders and half to the community.",
+        "Steven added a second thing to read: the person behind the launch. Once you claim a handle on Mosh, he said, you have a public profile, and anyone can see what you have launched before and how it went. Each bundle shows who launched it, so a reputation can grow or shrink in public."
+      ]
+    },
+    {
+      "heading": "What the structure does not promise",
+      "body": [
+        "Justin was blunt about the limits. “There's no guarantee that you'll make money”, he said, but a serious trader gets a clear risk and reward, which means making a judgement instead of guessing. He also argued that for most traders a meme coin has clearer risk and reward than a token tied to a real business, because very few people know how to judge a business, and the expectations people bring to one are often misguided.",
+        "Here is our reading. Mosh changes who can sell early and when, and it puts the terms on the screen. It does not tell you whether anyone will want to buy. Justin’s own warning about turnover says as much. A perfectly fair queue for a token nobody wants is still a queue for a token nobody wants.",
+        "So the lesson is plain. On Mosh, getting in early matters less than reading the terms you are getting into. How big is the bundle? How long do the presale tokens vest? Who launched it, and how did their last one go?",
+        "Back to the host’s question. The cheapest tokens go to the bundle funders, and they are locked. Block zero comes next, on a release schedule. A trader can still be rugged on Mosh, but the danger now has an address: a small bundle with a short or light lock on the presale. That is where we would look first, and where we would want the strongest reason to believe in the meme."
+      ]
+    }
+  ],
+  "credit": "From Chill with R2 Episode 19, Part 2, In the Hood, with Justin Bebis, co-founder of Mosh and CEO of UV, and Steven Vinyl, head of ecosystem at Mosh.",
+  "topics": [
+    "mosh",
+    "token-launches"
+  ],
+  "guests": [
+    "justinbebis",
+    "StevenVinyl"
+  ]
+}

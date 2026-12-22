@@ -31,7 +31,7 @@ export interface ArticleSection { heading:string; body:string[]; chapter?:{secon
 export interface Article {
   slug:string; status:'published'|'draft'; path:string; title:string; seoTitle:string; description:string; dek:string;
   episode:EpisodePage; youtubeId?:string; published?:string; updated:string; lastmod:string;
-  keyPoints:string[]; sections:ArticleSection[]; topics:TopicHub[]; guests:GuestProfile[];
+  intro:string[]; keyPoints:string[]; sections:ArticleSection[]; credit?:string; topics:TopicHub[]; guests:GuestProfile[];
 }
 
 function parse(file:string,data:unknown):Article{
@@ -49,7 +49,8 @@ function parse(file:string,data:unknown):Article{
   const cited=d.sections.flatMap(s=>s.chapter?[toSeconds(s.chapter)]:[]);
   // Split episodes: embed the part that holds the cited chapters (most of them; ties go to the
   // first cited), not blindly Part 1. Falls back to the first part with a video.
-  const citedPart=page.parts?partForChapters(page.parts,cited):-1;
+  if(d.part!==undefined&&(!page.parts||d.part>page.parts.length)) fail(`part ${d.part} does not exist on Episode ${d.episode}`);
+  const citedPart=d.part!==undefined&&page.parts?d.part-1:page.parts?partForChapters(page.parts,cited):-1;
   const youtubeId=page.youtubeId??(citedPart>=0?page.parts![citedPart].youtubeId:undefined)??page.parts?.find(pt=>pt.youtubeId)?.youtubeId;
   const sections=d.sections.map(s=>{
     if(!s.chapter) return {heading:s.heading,body:s.body};
@@ -68,7 +69,7 @@ function parse(file:string,data:unknown):Article{
   });
   const published=d.published??undefined;
   return {slug:d.slug,status:d.status,path:`/articles/${d.slug}/`,title:d.title,seoTitle:d.seo_title,description:d.meta_description,dek:d.dek,
-    episode:page,youtubeId,published,updated:d.updated,lastmod:[published??'',d.updated].sort().at(-1)!,keyPoints:d.key_points,sections,topics,guests};
+    episode:page,youtubeId,published,updated:d.updated,lastmod:[published??'',d.updated].sort().at(-1)!,intro:d.intro??[],keyPoints:d.key_points,sections,credit:d.credit,topics,guests};
 }
 
 function build(){

@@ -335,7 +335,7 @@ Source: ${epLine(a.episode)}.${a.youtubeId?` [Watch on YouTube](${youtubeWatch(a
 ## Key points
 
 ${a.keyPoints.map(k=>`- ${k}`).join('\n')}
-
+${a.intro.length?`\n${a.intro.join('\n\n')}\n`:''}
 ${a.sections.map(s=>`## ${s.heading}
 
 ${s.body.join('\n\n')}${s.chapter?`\n\n[Watch from ${s.chapter.label}](${s.chapter.href.startsWith('/')?md(s.chapter.href):s.chapter.href})`:''}
@@ -344,5 +344,5 @@ ${s.body.join('\n\n')}${s.chapter?`\n\n[Watch from ${s.chapter.label}](${s.chapt
 
 ${a.topics.map(t=>`- Topic: [${t.name}](${md(t.path)})`).join('\n')}
 ${a.guests.map(g=>`- Guest: [${g.name}](${md(g.path)})`).join('\n')}
-${ctaLines}
+${a.credit?`\n*${a.credit}*\n`:''}${ctaLines}
 `;

@@ -47,6 +47,7 @@ const videoTitle = `Episode ${ep.number}: ${ep.episode.title} on YouTube`;
       <ul class="article-points">{a.keyPoints.map((k) => <li>{k}</li>)}</ul>
     </section>
     <div class="article-body">
+      {a.intro.length > 0 && <div class="article-intro">{a.intro.map((p) => <p>{p}</p>)}</div>}
       {a.sections.map((s) => (
         <section>
           <h2>{s.heading}</h2>
@@ -54,6 +55,7 @@ const videoTitle = `Episode ${ep.number}: ${ep.episode.title} on YouTube`;
           {s.chapter && <a class="chapter-link" href={s.chapter.href} {...(s.chapter.href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>Watch from {s.chapter.label} <Arrow /></a>}
         </section>
       ))}
+      {a.credit && <p class="article-credit">{a.credit}</p>}
     </div>
     <section class="episode-block" aria-labelledby="related-hubs-title">
       <div class="about-section-heading"><p class="eyebrow">RELATED</p><h2 id="related-hubs-title">Topics and guests.</h2><p>Source: <a class="text-link" href={ep.path}>Episode {ep.number}: {ep.episode.title}</a></p></div>
