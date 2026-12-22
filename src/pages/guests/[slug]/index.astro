@@ -79,7 +79,7 @@ const guides = articlesForGuest(g.handle);
   )}
   {guides.length > 0 && (
     <section class="episode-block" aria-labelledby="guest-guides-title">
-      <div class="about-section-heading"><p class="eyebrow">GUIDES</p><h2 id="guest-guides-title">Guides from these episodes.</h2></div>
+      <div class="about-section-heading"><p class="eyebrow">ARTICLES</p><h2 id="guest-guides-title">Articles from these episodes.</h2></div>
       <ul class="hub-links">{guides.map((a) => <li><a href={a.path}>{a.title}</a></li>)}</ul>
     </section>
   )}

@@ -210,7 +210,7 @@ const guides = articlesForEpisode(page.number);
                 <ul class="hub-links">
                   {profileLinks.map(g => <li><a href={g.href}>{g.name} <small>guest</small></a></li>)}
                   {hubs.map(t => <li><a href={t.path}>{t.name} <small>{t.episodes.length} episodes</small></a></li>)}
-                  {guides.map(a => <li><a href={a.path}>{a.title} <small>guide</small></a></li>)}
+                  {guides.map(a => <li><a href={a.path}>{a.title} <small>article</small></a></li>)}
                   <li><a href="/episodes/">Every episode</a></li>
                   <li><a href="/topics/">All topics</a></li>
                   <li><a href="/guests/">All guests</a></li>

@@ -121,7 +121,7 @@ export function topicsIndexSchema(title:string,description:string,hubs:TopicHub[
   return graph([webPage('CollectionPage','/topics/',title,description,{mainEntity:{'@id':absolute('/topics/#list')}}),breadcrumb('/topics/',crumbs),listOf('/topics/','Chill with R2 topics',hubs.map(h=>({name:h.name,path:h.path})))]);
 }
 export function articleSchema(article:Article){
-  const crumbs=[{name:'CR2',path:'/'},{name:'Guides',path:'/articles/'},{name:article.title,path:article.path}];
+  const crumbs=[{name:'CR2',path:'/'},{name:'Articles',path:'/articles/'},{name:article.title,path:article.path}];
   const ep=episodeNodeFor(article.episode.number);
   const node={'@type':'Article','@id':absolute(article.path+'#article'),headline:article.title,description:article.description,inLanguage:'en-GB',
     url:absolute(article.path),mainEntityOfPage:{'@id':absolute(article.path+'#webpage')},
@@ -135,6 +135,6 @@ export function articleSchema(article:Article){
   return graph([node,...(ep?[ep]:[]),...guestNodes,webPage('WebPage',article.path,article.seoTitle,article.description,{mainEntity:{'@id':node['@id']}}),breadcrumb(article.path,crumbs)],showNodes());
 }
 export function articlesIndexSchema(title:string,description:string,list:Article[]){
-  const crumbs=[{name:'CR2',path:'/'},{name:'Guides',path:'/articles/'}];
-  return graph([webPage('CollectionPage','/articles/',title,description,{mainEntity:{'@id':absolute('/articles/#list')}}),breadcrumb('/articles/',crumbs),listOf('/articles/','Chill with R2 guides',list.map(a=>({name:a.title,path:a.path})))]);
+  const crumbs=[{name:'CR2',path:'/'},{name:'Articles',path:'/articles/'}];
+  return graph([webPage('CollectionPage','/articles/',title,description,{mainEntity:{'@id':absolute('/articles/#list')}}),breadcrumb('/articles/',crumbs),listOf('/articles/','Chill with R2 articles',list.map(a=>({name:a.title,path:a.path})))]);
 }

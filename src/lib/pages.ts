@@ -46,8 +46,8 @@ export const guestsTitle='Chill with R2 guests: founders, builders and traders o
 export const guestsDescription=`Every guest on Chill with R2: ${guestProfiles.length} founders, builders, marketers and traders, each with their role and every CR2 episode they have been on.`;
 export const topicsTitle='Chill with R2 topics: Robinhood Chain, AI, markets and more';
 export const topicsDescription=`Browse Chill with R2 by topic: ${topicHubs.length} recurring themes, from Robinhood Chain and tokenised stocks to AI agents, macro and crypto marketing.`;
-export const articlesTitle='Chill with R2 guides: lessons from the show';
-export const articlesDescription='Guides written from Chill with R2 episodes and guest insights, each linked to its source episode, with chapters to watch the full conversation.';
+export const articlesTitle='Chill with R2 articles: lessons from the show';
+export const articlesDescription='Articles written from Chill with R2 episodes and guest insights, each linked to its source episode, with chapters to watch the full conversation.';
 sitePages.push(
   {path:'/guests/',name:'Guests',summary:'Every Chill with R2 guest, with their role and every episode they are on.',title:guestsTitle,description:guestsDescription,markdown:'/guests/index.md',lastmod:guestsLastmod,text:guestsMarkdown},
   ...guestProfiles.map(g=>({path:g.path,name:`Guest: ${g.name} (@${g.handle})`,summary:g.description,title:g.title,description:g.description,markdown:g.path+'index.md',lastmod:guestPageLastmod(g),text:()=>guestMarkdown(g)})),
@@ -56,8 +56,8 @@ sitePages.push(
 );
 // Guides: only published articles, and /articles/ only once one is published. Drafts never appear here.
 if(articlesIndexable) sitePages.push(
-  {path:'/articles/',name:'Guides',summary:'Guides written from Chill with R2 episodes and guest insights.',title:articlesTitle,description:articlesDescription,markdown:'/articles/index.md',lastmod:articlesLastmod!,text:articlesMarkdown},
-  ...publishedArticles.map(a=>({path:a.path,name:`Guide: ${a.title}`,summary:a.description,title:a.seoTitle,description:a.description,markdown:a.path+'index.md',lastmod:a.lastmod,text:()=>articleMarkdown(a)}))
+  {path:'/articles/',name:'Articles',summary:'Articles written from Chill with R2 episodes and guest insights.',title:articlesTitle,description:articlesDescription,markdown:'/articles/index.md',lastmod:articlesLastmod!,text:articlesMarkdown},
+  ...publishedArticles.map(a=>({path:a.path,name:`Article: ${a.title}`,summary:a.description,title:a.seoTitle,description:a.description,markdown:a.path+'index.md',lastmod:a.lastmod,text:()=>articleMarkdown(a)}))
 );
 // Every lastmod ends up in the sitemap and in JSON-LD dateModified, so each must be a real
 // calendar date: a typo such as 2026-12-32 fails the build instead of shipping.
