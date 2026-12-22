@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { episodePage, chapterHref, clock, type EpisodePage } from './episode-pages';
 import { topicBySlug, type TopicHub } from './topics';
 import { guestByHandle, type GuestProfile } from './guest-pages';
@@ -28,10 +30,11 @@ const fixtureSet=FIXTURE_SET?Object.fromEntries(Object.entries(fixtures).filter(
 if(FIXTURE_SET&&!Object.keys(fixtureSet).length) throw new Error(`[articles] no fixtures in tests/fixtures/articles/${FIXTURE_SET}/`);
 
 export interface ArticleSection { heading:string; body:string[]; chapter?:{seconds:number;label:string;href:string}; }
+export interface ArticleHeroImage { src:string; alt:string; width?:number; height?:number }
 export interface Article {
   slug:string; status:'published'|'draft'; path:string; title:string; seoTitle:string; description:string; dek:string;
   episode:EpisodePage; youtubeId?:string; published?:string; updated:string; lastmod:string;
-  intro:string[]; keyPoints:string[]; sections:ArticleSection[]; credit?:string; topics:TopicHub[]; guests:GuestProfile[];
+  intro:string[]; keyPoints:string[]; sections:ArticleSection[]; credit?:string; topics:TopicHub[]; guests:GuestProfile[]; heroImage?:ArticleHeroImage;
 }
 
 function parse(file:string,data:unknown):Article{
@@ -67,9 +70,16 @@ function parse(file:string,data:unknown):Article{
     if(!onEpisode.has(normaliseHandle(h))) fail(`guest ${h} is not on Episode ${d.episode}`);
     return guestByHandle(h)??fail(`guest ${h} has no guest profile`);
   });
+  // Hero image: the file must exist in public/, otherwise the build fails rather than shipping a broken image.
+  let heroImage:ArticleHeroImage|undefined;
+  if(d.hero_image){
+    const file=join(process.cwd(),'public',d.hero_image.src);
+    if(!existsSync(file)) fail("hero_image "+d.hero_image.src+" is missing: expected the file at public"+d.hero_image.src);
+    heroImage={src:d.hero_image.src,alt:d.hero_image.alt,...(d.hero_image.width?{width:d.hero_image.width}:{}),...(d.hero_image.height?{height:d.hero_image.height}:{})};
+  }
   const published=d.published??undefined;
   return {slug:d.slug,status:d.status,path:`/articles/${d.slug}/`,title:d.title,seoTitle:d.seo_title,description:d.meta_description,dek:d.dek,
-    episode:page,youtubeId,published,updated:d.updated,lastmod:[published??'',d.updated].sort().at(-1)!,intro:d.intro??[],keyPoints:d.key_points,sections,credit:d.credit,topics,guests};
+    episode:page,youtubeId,published,updated:d.updated,lastmod:[published??'',d.updated].sort().at(-1)!,intro:d.intro??[],keyPoints:d.key_points,sections,credit:d.credit,topics,guests,...(heroImage?{heroImage}:{})};
 }
 
 function build(){

@@ -8,6 +8,11 @@ Rules:
 - Never paste transcripts. There is no transcript field and paragraphs are capped at 900 characters.
 - UK English, no em or en dashes.
 
+Hero image (optional):
+
+- `hero_image`: { `src`: `/articles/images/<slug>.webp`, `alt`: `...`, `width`: 1600, `height`: 900 }`. `src` must be a file directly under `public/articles/images/` (webp, png, jpg or avif, lowercase file name), `alt` is required, `width` and `height` are optional. The build fails if the file is missing.
+- When set, the image is shown on the article page under the dek, used as the article's thumbnail on `/articles/`, used as `og:image`, `twitter:image` and the JSON-LD image, and listed for the article in `sitemap-images.xml`. Articles without `hero_image` render exactly as before.
+
 Publishing:
 
 - `"status": "draft"` (with `"published": null`): not built, not listed, not in the sitemap, llms.txt or IndexNow. To review drafts locally, run `CR2_PREVIEW_DRAFTS=1 npm run build && npm run preview`; drafts then build with `noindex` and a draft banner. Never set this variable in CI or deploys.

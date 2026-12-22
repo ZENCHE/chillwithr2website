@@ -18,7 +18,8 @@ const ep = a.episode;
 const yt = a.youtubeId;
 const videoTitle = `Episode ${ep.number}: ${ep.episode.title} on YouTube`;
 ---
-<HubLayout title={a.seoTitle} description={a.description} path={a.path} {schema} markdown={a.path + 'index.md'} noindex={!live} bodyClass="article-page">
+{a.heroImage && <style slot="head" is:inline>.article-hero{display:block;width:100%;max-width:46rem;height:auto;aspect-ratio:16/9;object-fit:cover;margin:26px 0 4px;border:1px solid var(--line);border-radius:10px;background:#1d1628}</style>}
+<HubLayout title={a.seoTitle} description={a.description} path={a.path} {schema} markdown={a.path + 'index.md'} noindex={!live} bodyClass="article-page" image={a.heroImage}>
   <article class="article-main">
     <section class="about-intro hub-intro" aria-labelledby="article-title">
       <div class="about-copy">
@@ -28,6 +29,7 @@ const videoTitle = `Episode ${ep.number}: ${ep.episode.title} on YouTube`;
         <h1 id="article-title">{a.title}</h1>
         <p class="article-byline">By <a href="/#hosts">Chill Pill and R2D2</a>, CR2{a.published && <> · Published <time datetime={a.published}>{a.published}</time></>} · Updated <time datetime={a.updated}>{a.updated}</time></p>
         <p class="about-dek">{a.dek}</p>
+        {a.heroImage && <img class="article-hero" src={a.heroImage.src} alt={a.heroImage.alt} width={a.heroImage.width} height={a.heroImage.height} decoding="async" fetchpriority="high" />}
         <div class="hub-actions"><a class="about-primary" href={ep.path}>Episode {ep.number} show notes and chapters <Arrow /></a></div>
       </div>
     </section>

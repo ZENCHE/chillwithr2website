@@ -125,7 +125,7 @@ export function articleSchema(article:Article){
   const ep=episodeNodeFor(article.episode.number);
   const node={'@type':'Article','@id':absolute(article.path+'#article'),headline:article.title,description:article.description,inLanguage:'en-GB',
     url:absolute(article.path),mainEntityOfPage:{'@id':absolute(article.path+'#webpage')},
-    image:article.youtubeId?[`https://i.ytimg.com/vi/${article.youtubeId}/maxresdefault.jpg`,SOCIAL_IMAGE]:[SOCIAL_IMAGE],
+    image:article.heroImage?[absolute(article.heroImage.src)]:article.youtubeId?[`https://i.ytimg.com/vi/${article.youtubeId}/maxresdefault.jpg`,SOCIAL_IMAGE]:[SOCIAL_IMAGE],
     ...(article.published?{datePublished:article.published}:{}),dateModified:article.lastmod,
     author:hosts.map(h=>({'@id':personId(hostKey(h))})),publisher:{'@id':ORG_ID},
     isBasedOn:{'@id':episodeId(article.episode.number)},about:article.topics.map(t=>({'@type':'Thing',name:t.name,url:absolute(t.path)})),

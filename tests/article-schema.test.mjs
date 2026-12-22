@@ -47,3 +47,19 @@ test('hub helpers: latest date, cited part, segment chapters and UK spelling', (
   assert.equal(ukSpelling('Tokenized stocks and tokenization'), 'Tokenised stocks and tokenisation');
   assert.equal(ukSpelling('tokenizes, tokenizing'), 'tokenises, tokenising');
 });
+
+test('hero_image is optional and accepts a path under /articles/images/ with alt and optional size', () => {
+  assert.equal(articleFileSchema.safeParse(base).success, true);
+  assert.equal(articleFileSchema.safeParse({ ...base, hero_image: { src: '/articles/images/fixture.webp', alt: 'A test image' } }).success, true);
+  assert.equal(articleFileSchema.safeParse({ ...base, hero_image: { src: '/articles/images/fixture.png', alt: 'A test image', width: 1600, height: 900 } }).success, true);
+});
+
+test('hero_image rejects paths outside /articles/images/, missing alt, bad sizes and unknown keys', () => {
+  for (const src of ['/assets/fixture.webp', 'articles/images/fixture.webp', '/articles/images/../fixture.webp', '/articles/images/Fixture.webp', '/articles/images/fixture.svg', '/articles/images/sub/fixture.webp', 'https://example.com/fixture.webp']) {
+    assert.equal(articleFileSchema.safeParse({ ...base, hero_image: { src, alt: 'A test image' } }).success, false, src);
+  }
+  assert.equal(articleFileSchema.safeParse({ ...base, hero_image: { src: '/articles/images/fixture.webp' } }).success, false, 'alt required');
+  assert.equal(articleFileSchema.safeParse({ ...base, hero_image: { src: '/articles/images/fixture.webp', alt: '' } }).success, false, 'alt not empty');
+  assert.equal(articleFileSchema.safeParse({ ...base, hero_image: { src: '/articles/images/fixture.webp', alt: 'A test image', width: 0 } }).success, false, 'width positive');
+  assert.equal(articleFileSchema.safeParse({ ...base, hero_image: { src: '/articles/images/fixture.webp', alt: 'A test image', caption: 'x' } }).success, false, 'unknown key');
+});
