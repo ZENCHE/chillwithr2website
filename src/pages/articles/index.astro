@@ -14,6 +14,7 @@ const title = articlesTitle;
 const description = articlesDescription;
 const schema = articlesIndexSchema(title, description, publishedArticles);
 ---
+{publishedArticles.some((a) => a.heroImage) && <style slot="head" is:inline>.hub-episodes>li.article-list-item{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:22px;align-items:start}.article-list-item>.hub-meta,.article-list-item>h3,.article-list-item>p{grid-column:2}.article-list-thumb{grid-column:1;grid-row:1/span 3;display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line)}.article-list-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}@media (max-width:640px){.hub-episodes>li.article-list-item{grid-template-columns:minmax(0,1fr)}.article-list-item>.hub-meta,.article-list-item>h3,.article-list-item>p{grid-column:1}.article-list-thumb{grid-column:1;grid-row:auto;margin:0 0 14px}}</style>}
 <HubLayout {title} {description} path="/articles/" {schema} markdown={articlesIndexable ? '/articles/index.md' : undefined} noindex={!articlesIndexable} bodyClass="articles-page">
   <section class="about-intro hub-intro" aria-labelledby="articles-title">
     <div class="about-copy">
@@ -28,7 +29,8 @@ const schema = articlesIndexSchema(title, description, publishedArticles);
     <section class="episode-block" aria-labelledby="article-list-title">
       <div class="about-section-heading"><p class="eyebrow">LATEST</p><h2 id="article-list-title">Latest articles.</h2></div>
       <ol class="hub-episodes">{publishedArticles.map((a) => (
-        <li>
+        <li class={a.heroImage ? 'article-list-item' : undefined}>
+          {a.heroImage && <a class="article-list-thumb" href={a.path} tabindex="-1" aria-hidden="true"><img src={a.heroImage.src} alt="" width={a.heroImage.width} height={a.heroImage.height} loading="lazy" decoding="async" /></a>}
           <span class="hub-meta"><time datetime={a.published}>{a.published}</time> · FROM EP {a.episode.number}</span>
           <h3><a href={a.path}>{a.title}</a></h3>
           <p>{a.description}</p>

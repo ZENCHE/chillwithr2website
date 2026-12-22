@@ -61,6 +61,12 @@
     }
   ],
   "credit": "From Chill with R2 Episode 18, Part 2: The State of Blocks, with that1618guy, founder of State of Blocks.",
+  "hero_image": {
+    "src": "/articles/images/market-washouts-bottom.jpg",
+    "alt": "that1618guy's market stress index chart showing what the S&P 500 and Bitcoin did in the 12 months after five past washouts, with a small frame of that1618guy and the headline \"Higher a year later. Lower first.\"",
+    "width": 1600,
+    "height": 900
+  },
   "topics": [
     "macro-and-markets"
   ],

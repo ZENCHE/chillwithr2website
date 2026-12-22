@@ -54,6 +54,12 @@
     }
   ],
   "credit": "From Chill with R2 Episode 20, the Building is easy, business is the hard part conversation, with Seven, co-founder and CEO of CoConnect, and Chewie, founder of ChewieTech and AI consultant and strategist.",
+  "hero_image": {
+    "src": "/articles/images/ai-tool-who-comes-back.jpg",
+    "alt": "Chewie and Seven on video call during the CR2 live show, above the headline \"You can build it for peanuts. Who comes back?\"",
+    "width": 1600,
+    "height": 900
+  },
   "topics": [
     "ai-and-agents",
     "crypto-marketing"

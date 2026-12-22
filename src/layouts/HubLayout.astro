@@ -4,6 +4,7 @@ import Seo from '../components/Seo.astro';
 import Arrow from '../components/Arrow.astro';
 import FooterNav from '../components/FooterNav.astro';
 import { goHref } from '../lib/go';
+import type { PageImage } from '../components/Seo.astro';
 import '@fontsource-variable/fredoka';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource/ibm-plex-mono/400.css';
@@ -12,8 +13,8 @@ import '../styles/about.css';
 import '../styles/episode.css';
 import '../styles/hubs.css';
 // Shared shell for the guest, topic and guide pages: same head, header and footer as the episode pages.
-interface Props { title: string; description: string; path: string; schema: unknown; markdown?: string; noindex?: boolean; bodyClass?: string }
-const { title, description, path, schema, markdown, noindex = false, bodyClass = '' } = Astro.props;
+interface Props { title: string; description: string; path: string; schema: unknown; markdown?: string; noindex?: boolean; bodyClass?: string; image?: PageImage }
+const { title, description, path, schema, markdown, noindex = false, bodyClass = '', image } = Astro.props;
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -21,7 +22,7 @@ const { title, description, path, schema, markdown, noindex = false, bodyClass =
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#15101d" />
-    <Seo {title} {description} {path} {schema} {markdown} {noindex} />
+    <Seo {title} {description} {path} {schema} {markdown} {noindex} {image} />
     <slot name="head" />
   </head>
   <body class={'about-page episode-page hub-page ' + bodyClass}>

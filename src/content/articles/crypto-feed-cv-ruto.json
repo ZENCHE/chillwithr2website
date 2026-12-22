@@ -61,6 +61,12 @@
     }
   ],
   "credit": "From Chill with R2 Episode 21, Young Crypto Voices, with Ruto, crypto marketer and growth lead, previously at Polygon.",
+  "hero_image": {
+    "src": "/articles/images/crypto-feed-cv-ruto.jpg",
+    "alt": "Ruto smiling to camera on the CR2 live show, beside the headline \"Is your feed your CV?\"",
+    "width": 1600,
+    "height": 900
+  },
   "topics": [
     "crypto-marketing",
     "young-crypto-voices"

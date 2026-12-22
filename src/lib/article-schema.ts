@@ -31,6 +31,15 @@ export const articleFileSchema=z.object({
   }).strict()).min(2).max(10),
   // Optional source line shown at the end, e.g. "From Chill with R2 Episode 18, Part 1, ...".
   credit:text(300).optional(),
+  // Optional hero image for the guide: a file under public/articles/images/, shown under the dek,
+  // used as the /articles/ thumbnail, og:image and JSON-LD image. The build fails if the file is missing
+  // (checked in src/lib/articles.ts, which can read the filesystem).
+  hero_image:z.object({
+    src:z.string().regex(/^\/articles\/images\/[a-z0-9][a-z0-9._-]*\.(webp|png|jpe?g|avif)$/,'must be a path under /articles/images/ such as /articles/images/<slug>.webp'),
+    alt:text(250),
+    width:z.number().int().positive().max(10000).optional(),
+    height:z.number().int().positive().max(10000).optional()
+  }).strict().optional(),
   topics:z.array(z.string()).min(1),
   guests:z.array(z.string().regex(/^@?[A-Za-z0-9_]{1,15}$/,'must be an X handle')).default([])
 }).strict().refine(a=>a.status!=='published'||!!a.published,{message:'a published article needs a published date',path:['published']});

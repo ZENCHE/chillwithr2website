@@ -49,6 +49,12 @@
     }
   ],
   "credit": "From Chill with R2 Episode 19, Part 2, In the Hood, with Justin Bebis, co-founder of Mosh and CEO of UV, and Steven Vinyl, head of ecosystem at Mosh.",
+  "hero_image": {
+    "src": "/articles/images/mosh-cheapest-tokens-risk.jpg",
+    "alt": "Mosh's onboarding screen titled \"Provably fair launches\", explaining that early supply is locked and every token and fee is accounted for, beside the headline \"Who still carries the risk?\"",
+    "width": 1600,
+    "height": 900
+  },
   "topics": [
     "mosh",
     "token-launches"
