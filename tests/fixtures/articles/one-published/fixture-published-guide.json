@@ -1,0 +1,29 @@
+{
+  "slug": "fixture-published-guide",
+  "status": "published",
+  "title": "Who gets the cheapest tokens? Mosh V1 explained on CR2",
+  "seo_title": "Who gets the cheapest tokens? Mosh V1 on CR2 Episode 19",
+  "meta_description": "Test fixture only. Justin Bebis and Steven Vinyl walk through Mosh V1 on Chill with R2 Episode 19: block zero, vesting and who gets the earliest tokens.",
+  "dek": "Test fixture used by tests/hubs-build.test.mjs to check the published article template. It is only read when CR2_ARTICLE_FIXTURES names its set and never ships.",
+  "episode": "19",
+  "published": "2026-12-18",
+  "updated": "2026-12-19",
+  "key_points": [
+    "Funders put up the bundle that buys the earliest supply, which is locked, and block zero buyers get vesting terms.",
+    "The app is built for deployers and comes with a Builder Hub of templates."
+  ],
+  "sections": [
+    {
+      "heading": "Block zero",
+      "chapter": "22:13",
+      "body": ["The core idea is who gets the cheapest tokens."]
+    },
+    {
+      "heading": "Built for deployers",
+      "chapter": "12:06",
+      "body": ["Justin calls V1 landing on the beach."]
+    }
+  ],
+  "topics": ["mosh", "token-launches"],
+  "guests": ["justinbebis", "StevenVinyl"]
+}

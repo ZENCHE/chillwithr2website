@@ -1,0 +1,16 @@
+---
+import { articlesIndexable } from '../lib/articles';
+// Site-wide internal links above the footer: the archive, the hubs and the two conversion pages.
+const links = [
+  { href: '/episodes/', label: 'Every episode' },
+  { href: '/guests/', label: 'Guests' },
+  { href: '/topics/', label: 'Topics' },
+  ...(articlesIndexable ? [{ href: '/articles/', label: 'Guides' }] : []),
+  { href: '/live/', label: 'Next live show' },
+  { href: '/book/', label: 'Book a spot' },
+  { href: '/partners/', label: 'Partner with CR2' },
+];
+---
+<nav class="footer-nav wrap" aria-label="Explore CR2">
+  <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+</nav>

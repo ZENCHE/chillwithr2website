@@ -1,0 +1,78 @@
+{
+  "slug": "building-is-easy-business-is-hard",
+  "status": "draft",
+  "title": "Building is easy, business is the hard part: lessons from Seven and Chewie",
+  "seo_title": "Building is easy, business is hard: Seven and Chewie on CR2 Episode 20",
+  "meta_description": "Seven of CoConnect and Chewie of ChewieTech on Chill with R2 Episode 20: the startup valuation trap, small marketing budgets, virality that converts and AI agents.",
+  "dek": "On Chill with R2 Episode 20, Seven, co founder and CEO of CoConnect, and Chewie, founder of ChewieTech, joined Chill Pill and R2D2 to explain why building is easy and business is the hard part. Here is what the show notes cover, with chapter links to each part.",
+  "episode": "20",
+  "published": null,
+  "updated": "2026-12-21",
+  "key_points": [
+    "An idea alone is not a business; without users, distribution or a moat, a high valuation is hard to justify.",
+    "Virality is wasted without conversion and retention, so plan the retention mechanics first.",
+    "The guests see the quantum threat to Bitcoin as a long term risk, not an immediate one.",
+    "Living onchain can distort how you value money, so clear limits matter."
+  ],
+  "sections": [
+    {
+      "heading": "Who are Seven and Chewie?",
+      "chapter": "22:46",
+      "body": [
+        "Seven is co founder and CEO of CoConnect, and Chewie is founder of ChewieTech, an AI consultant and strategist. The episode covers Chewie's story first, then Seven's path from agency founder to CoConnect (from 25:53)."
+      ]
+    },
+    {
+      "heading": "Making money with AI",
+      "chapter": "28:13",
+      "body": [
+        "The core of the conversation is the episode title: building is easy, business is hard. It opens with making money with AI, then moves to personal agents with their own personas at home (from 31:55) and a doomsday versus abundance debate, with a quick vote (from 36:17)."
+      ]
+    },
+    {
+      "heading": "The startup valuation trap",
+      "chapter": "47:57",
+      "body": [
+        "An idea alone is not a business. Without users, distribution or a moat, a high valuation is hard to justify. The guests also discuss funded products with security holes (from 52:39)."
+      ]
+    },
+    {
+      "heading": "Spending a small marketing budget",
+      "chapter": "55:03",
+      "body": [
+        "Seven explains how he would spend a small campaign budget, and the guests ask whether one off KOL campaigns and viral posts work (from 56:31)."
+      ]
+    },
+    {
+      "heading": "Virality without conversion goes nowhere",
+      "chapter": "59:03",
+      "body": [
+        "The marketing lesson is a funnel: awareness, conversion and retention (from 58:14). Virality is wasted without conversion and retention, so plan the retention mechanics first."
+      ]
+    },
+    {
+      "heading": "Running a team of AI agents",
+      "chapter": "1:06:13",
+      "body": [
+        "For workflows, the one upgrade discussed is using your own API keys (from 1:03:04). The guests then talk about running a team of AI agents as the orchestrator, which AI model is best right now and how much they spend on AI each month."
+      ]
+    },
+    {
+      "heading": "The quantum threat to Bitcoin",
+      "chapter": "1:16:24",
+      "body": [
+        "Asked whether the quantum threat to Bitcoin is noise or a real risk, the guests see it as a long term risk, not an immediate one."
+      ]
+    },
+    {
+      "heading": "The value of money",
+      "chapter": "8:20",
+      "body": [
+        "Earlier in the show, the hosts ask what a small bill is worth to you once you live onchain. The point: living onchain can distort how you value money, so clear limits matter.",
+        "The episode comes back to it at the end with financial education and taking profits (from 1:23:37) and a parent's view on the value of money (from 1:25:18)."
+      ]
+    }
+  ],
+  "topics": ["ai-and-agents", "crypto-marketing", "bitcoin-and-quantum"],
+  "guests": ["sevenonchain", "Chewie_xo"]
+}

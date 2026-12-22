@@ -9,12 +9,17 @@ import { episodePages, relatedEpisodes, episodeHref, adjacentEpisodes, youtubeWa
 import { episodeSchema } from '../../../lib/seo';
 import { railCopy } from '../../../lib/monetization';
 import { goHref } from '../../../lib/go';
+import { guestHref } from '../../../lib/guest-pages';
+import { topicsForEpisode } from '../../../lib/topics';
+import { articlesForEpisode } from '../../../lib/articles';
+import FooterNav from '../../../components/FooterNav.astro';
 import '@fontsource-variable/fredoka';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../../../styles/global.css';
 import '../../../styles/about.css';
 import '../../../styles/episode.css';
+import '../../../styles/hubs.css';
 
 export function getStaticPaths(){return episodePages.map(page=>({params:{slug:page.path.split('/')[2]},props:{page}}));}
 interface Props { page: EpisodePage }
@@ -42,9 +47,13 @@ const anyVideo = !!yt || !!partsData?.some(pt => pt.youtubeId);
 const videoTitle = `Episode ${page.number}: ${e.title} on YouTube`;
 const partner = railCopy();
 const slug = page.path.split('/').filter(Boolean).at(-1) ?? '';
+// Internal links from every episode to its guests' profiles, its topic hubs and any published guide.
+const profileLinks = page.guests.map(g => ({ name: g.name, href: guestHref(g.handle) })).filter((g): g is { name: string; href: string } => !!g.href);
+const hubs = topicsForEpisode(page.number);
+const guides = articlesForEpisode(page.number);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -134,7 +143,7 @@ const slug = page.path.split('/').filter(Boolean).at(-1) ?? '';
                 <section class="guest-section" aria-labelledby="ep-guests-title">
                   <div class="guest-heading"><div><p class="eyebrow">ON THIS EPISODE</p><h2 id="ep-guests-title">Guests.</h2></div></div>
                   <div class="guest-grid">{people.map(g => (
-                    <a class="guest" aria-label={g.name + ' on X'} href={g.url} target="_blank" rel="noopener noreferrer">
+                    <a class="guest" aria-label={guestHref(g.handle) ? g.name + ', guest profile' : g.name + ' on X'} href={guestHref(g.handle) ?? g.url} {...(guestHref(g.handle) ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
                       <span class="guest-portrait">{g.photo && <img src={g.photo} width="256" height="256" loading="lazy" decoding="async" alt={g.name + '’s X profile avatar'} />}</span>
                       <span class="guest-content"><span class="guest-name">{g.name}<Arrow /></span>{g.role && <span class="guest-role">{g.role}</span>}<span class="guest-handle">@{g.handle}</span></span>
                     </a>
@@ -175,7 +184,7 @@ const slug = page.path.split('/').filter(Boolean).at(-1) ?? '';
                 <section class="guest-section" aria-labelledby={`ep-guests-title-${i}`}>
                   <div class="guest-heading"><div><p class="eyebrow">ON THIS EPISODE</p><h2 id={`ep-guests-title-${i}`}>Guests.</h2></div></div>
                   <div class="guest-grid">{pt.people.map(g => (
-                    <a class="guest" aria-label={g.name + ' on X'} href={g.url} target="_blank" rel="noopener noreferrer">
+                    <a class="guest" aria-label={guestHref(g.handle) ? g.name + ', guest profile' : g.name + ' on X'} href={guestHref(g.handle) ?? g.url} {...(guestHref(g.handle) ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
                       <span class="guest-portrait">{g.photo && <img src={g.photo} width="256" height="256" loading="lazy" decoding="async" alt={g.name + '’s X profile avatar'} />}</span>
                       <span class="guest-content"><span class="guest-name">{g.name}<Arrow /></span>{g.role && <span class="guest-role">{g.role}</span>}<span class="guest-handle">@{g.handle}</span></span>
                     </a>
@@ -196,6 +205,17 @@ const slug = page.path.split('/').filter(Boolean).at(-1) ?? '';
                   </details>
                 </section>
               )}
+              <section class="episode-block episode-explore" aria-labelledby="explore-title">
+                <div class="about-section-heading"><p class="eyebrow">EXPLORE</p><h2 id="explore-title">Guests and topics.</h2><p>Every episode with these guests, and every episode on these themes.</p></div>
+                <ul class="hub-links">
+                  {profileLinks.map(g => <li><a href={g.href}>{g.name} <small>guest</small></a></li>)}
+                  {hubs.map(t => <li><a href={t.path}>{t.name} <small>{t.episodes.length} episodes</small></a></li>)}
+                  {guides.map(a => <li><a href={a.path}>{a.title} <small>guide</small></a></li>)}
+                  <li><a href="/episodes/">Every episode</a></li>
+                  <li><a href="/topics/">All topics</a></li>
+                  <li><a href="/guests/">All guests</a></li>
+                </ul>
+              </section>
               <nav class="episode-pager" aria-label="Next and previous episode">
                 {neighbours.previous && episodeHref(neighbours.previous) ? (
                   <a rel="prev" href={episodeHref(neighbours.previous)}><span>Previous episode</span><strong>Ep {neighbours.previous.number}: {neighbours.previous.title}</strong></a>
@@ -237,6 +257,7 @@ const slug = page.path.split('/').filter(Boolean).at(-1) ?? '';
         else if (frame && start) { event.preventDefault(); const url = new URL(frame.src); url.searchParams.set('start', start); frame.src = url.toString(); frame.focus(); }
       }));
     </script>}
+    <FooterNav />
     <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><p>CR2 is powered by Mosh. <a href={goHref('mosh', 'footer')}>Visit Mosh <Arrow /></a></p><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
   </body>
 </html>

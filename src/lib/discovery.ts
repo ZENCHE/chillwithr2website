@@ -3,16 +3,20 @@ import { ycv, ycvLongDate } from './ycv';
 import { episodePages, replayLink, youtubeWatch, type EpisodePage } from './episode-pages';
 import { SITE_URL, SITE_DESCRIPTION, YOUTUBE_SUBSCRIBE, bookingEndpoint, sponsorEndpoint, LIVE_STREAM_URL } from '../site-config';
 import { audienceCopy, plainGuestRole } from './monetization';
+import { guestProfiles, guestByHandle, hasShared, sharedLabel, type GuestProfile } from './guest-pages';
+import { topicHubs, topicsForEpisode, type TopicHub } from './topics';
+import { ukSpelling } from './hub-utils';
+import { publishedArticles, articlesForEpisode, articlesForGuest, articlesForTopic, type Article } from './articles';
 export const xml=(value:string)=>value.replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]!));
 export const xmlResponse=(content:string)=>new Response('<?xml version="1.0" encoding="UTF-8"?>\n'+content,{headers:{'Content-Type':'application/xml; charset=utf-8'}});
 export const textResponse=(content:string,type='text/plain')=>new Response(content,{headers:{'Content-Type':`${type}; charset=utf-8`}});
-export const homeMarkdown=()=>`# Chill with R2: crypto livestream on Robinhood Chain and tokenized stocks
+export const homeMarkdown=()=>`# Chill with R2: crypto livestream on Robinhood Chain and tokenised stocks
 
 > ${SITE_DESCRIPTION}
 
 Canonical page: ${SITE_URL}/
 
-CR2 is independent media. Its flagship show, Chill with R2, goes live every Tuesday and Thursday at 15:00 UTC with conversations on Robinhood Chain, tokenized stocks and macro, from a TradFi to crypto angle. CR2 is not affiliated with Robinhood Markets, Inc.
+CR2 is independent media. Its flagship show, Chill with R2, goes live every Tuesday and Thursday at 15:00 UTC with conversations on Robinhood Chain, tokenised stocks and macro, from a TradFi to crypto angle. CR2 is not affiliated with Robinhood Markets, Inc.
 
 ## Latest broadcasts
 
@@ -41,6 +45,8 @@ Put your brand in front of founders, investors and builders. [See the Partners p
 ## More from CR2
 
 - [Every episode](${SITE_URL}/episodes/)
+- [Guests](${SITE_URL}/guests/)
+- [Topics](${SITE_URL}/topics/)
 - [Next live show](${SITE_URL}/live/)
 - [Join the CR2 community](${SITE_URL}/community/)
 - [Book a spot](${SITE_URL}/book/)
@@ -51,7 +57,7 @@ Put your brand in front of founders, investors and builders. [See the Partners p
 `;
 export const partnersMarkdown=()=>`# Partner with CR2: put your brand in the front row
 
-> Independent media for crypto, finance and tech, with Chill with R2 at the center. This page is for partners and brands.
+> Independent media for crypto, finance and tech, with Chill with R2 at the centre. This page is for partners and brands.
 
 Canonical page: ${SITE_URL}/partners/
 
@@ -158,6 +164,8 @@ Chill with R2 goes live every Tuesday and Thursday at 15:00 UTC. [Subscribe on Y
 
 ${episodes.map(e=>{const p=episodePages.find(x=>x.number===e.number);const r=replayLink(e);return p?`- [Episode ${e.number}: ${e.title}](${SITE_URL}${p.path}), ${e.dateTime}. ${e.guests}. Topics: ${p.topics.join(', ')}. [${r.label}](${r.url}).`:`- [Episode ${e.number}: ${e.title}](${e.url}), ${e.dateTime}. ${e.guests}.`;}).join('\n')}
 
+- [Browse by topic](${SITE_URL}/topics/)
+- [Every guest](${SITE_URL}/guests/)
 - [CR2 homepage](${SITE_URL}/)
 - [Broadcast feed](${SITE_URL}/feed.xml)
 - [CR2 on X](https://x.com/chillwithr2)
@@ -190,7 +198,7 @@ ${pt.guests.map(g=>`- [${g.name}](${g.url}), @${g.handle}${g.role?`: ${g.role}`:
 Topics: ${p.topics.join(', ')}.
 
 ${p.communityLine}${p.communityUrl?` [${p.communityCta??'Join the community'}](${p.communityUrl})`:''}
-`:`# Episode ${p.number}: ${p.episode.title}
+${exploreMarkdown(p)}`:`# Episode ${p.number}: ${p.episode.title}
 
 > ${p.summary}
 
@@ -214,7 +222,7 @@ Topics: ${p.topics.join(', ')}.
 ${p.communityLine}${p.communityUrl?` [${p.communityCta??'Join the community'}](${p.communityUrl})`:''}
 ${p.timestampedTakeaways?.length?`\n## Timestamped takeaways\n\n${p.timestampedTakeaways.map(t=>`- ${t.timestamp} ${t.headline} (${t.speakerHandle}) ${t.summary}`).join('\n')}`:''}
 ${p.linksMentioned?.length?`\n## Links mentioned\n\n${p.linksMentioned.map(l=>`- [${l.label}](${l.url.startsWith('/')?SITE_URL+l.url:l.url}) (${l.category})${l.disclosureNote?`. ${l.disclosureNote}`:''}`).join('\n')}`:''}
-`;
+${exploreMarkdown(p)}`;
 
 export const ycvMarkdown=()=>`# Young Crypto Voices
 
@@ -230,4 +238,111 @@ ${ycv.guests.map(g=>{
 }).join('\n')}
 
 Follow [@chillwithr2](https://x.com/chillwithr2) for who is on next. See the [community page](${SITE_URL}/community/) for how to watch, or the [episode archive](${SITE_URL}/episodes/).
+`;
+
+// Guest profiles, topic hubs and guides. Same facts as the HTML pages, from the same data.
+const md=(path:string)=>`${SITE_URL}${path}`;
+const epLine=(p:EpisodePage)=>`[Episode ${p.number}: ${p.episode.title}](${md(p.path)}), ${p.episode.dateTime}`;
+const ctaLines=`- [Every episode](${md('/episodes/')})
+- [Guests](${md('/guests/')})
+- [Topics](${md('/topics/')})
+- [Book a spot on the show](${md('/book/')})
+- [Partner with CR2](${md('/partners/')})`;
+export function exploreMarkdown(p:EpisodePage){
+  const people=p.guests.map(g=>guestByHandle(g.handle)).filter((g):g is GuestProfile=>!!g);
+  const hubs=topicsForEpisode(p.number); const guides=articlesForEpisode(p.number);
+  return `
+## Explore
+
+${people.map(g=>`- Guest profile: [${g.name}](${md(g.path)})`).join('\n')}${people.length?'\n':''}${hubs.map(t=>`- Topic: [${t.name}](${md(t.path)})`).join('\n')}${hubs.length?'\n':''}${guides.map(a=>`- Guide: [${a.title}](${md(a.path)})`).join('\n')}${guides.length?'\n':''}- [Every episode](${md('/episodes/')})
+`;
+}
+export const guestsMarkdown=()=>`# Chill with R2 guests
+
+> Every guest who has been on Chill with R2, with their role and every episode they are on.
+
+Canonical page: ${md('/guests/')}
+
+${guestProfiles.map(g=>`- [${g.name}](${md(g.path)}), @${g.handle}: ${g.role}. ${g.appearances.length===1?'1 episode':`${g.appearances.length} episodes`}, latest Episode ${g.appearances[0].episode.number}.`).join('\n')}
+
+${ctaLines}
+`;
+export const guestMarkdown=(g:GuestProfile)=>`# ${g.name} (@${g.handle}) on Chill with R2
+
+> ${g.description}
+
+Canonical page: ${md(g.path)}
+
+${g.role}. [${g.name} on X](${g.xUrl}).
+
+${g.intro}
+
+## Episodes
+
+${g.appearances.map(a=>a.page?`### ${epLine(a.page)}${a.parts.length?` (${a.parts.join(', ')})`:''}
+
+${a.notes.length?`${a.notes.join(' ')}\n`:hasShared(a)?'':`${ukSpelling(a.page.description)}\n`}${a.takeaways.length?`\nTakeaways from ${g.name}:\n\n${a.takeaways.map(t=>`- ${t}`).join('\n')}\n`:''}${a.chapters.length?`\n${a.sharedWith.length?`${g.name}'s own chapters`:`${g.name}'s segment`}:\n\n${a.chapters.map(c=>`- [${c.label}](${c.href}) ${c.title}`).join('\n')}\n`:''}${hasShared(a)?`\n${sharedLabel(a)}\n${a.sharedNotes.length?`\n${a.sharedNotes.join(' ')}\n`:''}${a.sharedTakeaways.length?`\nShared takeaways:\n\n${a.sharedTakeaways.map(t=>`- ${t}`).join('\n')}\n`:''}${a.sharedChapters.length?`\nShared segment:\n\n${a.sharedChapters.map(c=>`- [${c.label}](${c.href}) ${c.title}`).join('\n')}\n`:''}`:''}`:`### [Episode ${a.episode.number}: ${a.episode.title}](${a.episode.url}), ${a.episode.dateTime}
+`).join('\n')}
+${g.topics.length?`## Topics ${g.name} discussed\n\nFrom ${g.name}'s own segment of each episode.\n\n${g.topics.map(t=>`- [${t.name}](${md(t.path)})`).join('\n')}\n`:''}${g.episodeTopics.length?`${g.topics.length?'\n':''}## ${g.topics.length?'More topics':'Topics'} from episodes featuring ${g.name}\n\n${g.topics.length?`Themes from the same episodes that the show notes do not credit to ${g.name}.`:`Covered on the same episodes, by ${g.name} or other speakers.`}\n\n${g.episodeTopics.map(t=>`- [${t.name}](${md(t.path)})`).join('\n')}\n`:''}${articlesForGuest(g.handle).length?`\n## Guides\n\n${articlesForGuest(g.handle).map(a=>`- [${a.title}](${md(a.path)})`).join('\n')}\n`:''}
+${ctaLines}
+`;
+export const topicsMarkdown=()=>`# Chill with R2 topics
+
+> The themes that keep coming back on Chill with R2, each with every matching episode and guest.
+
+Canonical page: ${md('/topics/')}
+
+${topicHubs.map(t=>`- [${t.name}](${md(t.path)}): ${t.episodes.length} episodes. ${t.description}`).join('\n')}
+
+${ctaLines}
+`;
+export const topicMarkdown=(t:TopicHub)=>`# ${t.name} on Chill with R2
+
+> ${t.description}
+
+Canonical page: ${md(t.path)}
+
+${t.intro.join('\n\n')}
+
+## Episodes
+
+${t.episodes.map(p=>`- ${epLine(p)}. ${ukSpelling(p.description)}`).join('\n')}
+
+## Guests
+
+${t.guests.map(g=>`- [${g.name}](${md('/guests/'+g.slug+'/')}), @${g.handle}${g.role?`: ${g.role}`:''}`).join('\n')}
+${articlesForTopic(t.slug).length?`\n## Guides\n\n${articlesForTopic(t.slug).map(a=>`- [${a.title}](${md(a.path)})`).join('\n')}\n`:''}
+${ctaLines}
+`;
+export const articlesMarkdown=()=>`# Chill with R2 guides
+
+> Guides written from Chill with R2 episodes and guest insights, each linked to its source episode.
+
+Canonical page: ${md('/articles/')}
+
+${publishedArticles.map(a=>`- [${a.title}](${md(a.path)}), ${a.published}. From Episode ${a.episode.number}. ${a.description}`).join('\n')}
+
+${ctaLines}
+`;
+export const articleMarkdown=(a:Article)=>`# ${a.title}
+
+> ${a.dek}
+
+Canonical page: ${md(a.path)}
+By Chill Pill and R2D2, CR2.${a.published?` Published ${a.published}.`:' Draft, not published.'} Updated ${a.updated}.
+Source: ${epLine(a.episode)}.${a.youtubeId?` [Watch on YouTube](${youtubeWatch(a.youtubeId)}).`:''}
+
+## Key points
+
+${a.keyPoints.map(k=>`- ${k}`).join('\n')}
+
+${a.sections.map(s=>`## ${s.heading}
+
+${s.body.join('\n\n')}${s.chapter?`\n\n[Watch from ${s.chapter.label}](${s.chapter.href.startsWith('/')?md(s.chapter.href):s.chapter.href})`:''}
+`).join('\n')}
+## Related
+
+${a.topics.map(t=>`- Topic: [${t.name}](${md(t.path)})`).join('\n')}
+${a.guests.map(g=>`- Guest: [${g.name}](${md(g.path)})`).join('\n')}
+${ctaLines}
 `;

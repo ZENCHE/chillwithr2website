@@ -1517,3 +1517,15 @@ h2 > span {
   min-height: 44px;
   min-width: 44px;
 }
+/* Site-wide internal links above the footer (FooterNav.astro). */
+.footer-nav { position: relative; z-index: 1; border-top: 1px solid var(--line); padding-block: 18px 6px; }
+.footer-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.footer-nav a { display: inline-flex; align-items: center; min-height: 44px; color: #e3d8e7; font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.footer-nav a:hover { color: var(--green); }
+.footer-nav + .footer { border-top: 0; }
+/* Homepage: explore by topic and guest. */
+.explore-strip { padding-block: 40px 20px; }
+.topic-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
+.topic-chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; color: #e3d8e7; font: 12px var(--mono); }
+.topic-chips a:hover { border-color: var(--green); color: var(--green); }
+.topic-chips small { margin-left: 8px; color: var(--muted); }

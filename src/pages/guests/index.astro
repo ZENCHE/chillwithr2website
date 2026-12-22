@@ -1,0 +1,39 @@
+---
+import HubLayout from '../../layouts/HubLayout.astro';
+import Arrow from '../../components/Arrow.astro';
+import RecentEpisodes from '../../components/RecentEpisodes.astro';
+import HubCta from '../../components/HubCta.astro';
+import { guestProfiles } from '../../lib/guest-pages';
+import { guestsIndexSchema } from '../../lib/seo';
+import { guestsTitle, guestsDescription } from '../../lib/pages';
+import { portraitFor } from '../../lib/guest-portraits';
+import { permanentGuests } from '../../data';
+import { guestByHandle } from '../../lib/guest-pages';
+
+const title = guestsTitle;
+const description = guestsDescription;
+const schema = guestsIndexSchema(title, description, guestProfiles);
+const cards = await Promise.all(guestProfiles.map(async (g) => ({ ...g, photo: await portraitFor(g.handle, 128) })));
+---
+<HubLayout {title} {description} path="/guests/" {schema} markdown="/guests/index.md" bodyClass="guests-page">
+  <section class="about-intro hub-intro" aria-labelledby="guests-title">
+    <div class="about-copy">
+      <nav class="episode-crumbs" aria-label="Breadcrumb"><a href="/">CR2</a><span aria-hidden="true">/</span><span aria-current="page">Guests</span></nav>
+      <p class="eyebrow">THE CONVERSATIONS <span class="about-divider">/</span> {guestProfiles.length} GUESTS</p>
+      <h1 id="guests-title">Guests<span>.</span></h1>
+      <p class="about-dek">Every founder, builder, marketer and trader who has been on Chill with R2, with their role and every episode they are on. Permanent guests {permanentGuests.map((p) => guestByHandle(p.handle)?.name ?? p.name).join(' and ')} are on every week.</p>
+      <div class="hub-actions"><a class="about-primary" href="/episodes/">Every episode <Arrow /></a><a class="text-link" href="/topics/">Browse by topic <Arrow /></a></div>
+    </div>
+  </section>
+  <section class="episode-block" aria-labelledby="guest-list-title">
+    <div class="about-section-heading"><p class="eyebrow">A TO Z OF CR2</p><h2 id="guest-list-title">Everyone on the show.</h2><p>Most appearances first. Each profile links to every episode with that guest.</p></div>
+    <ul class="hub-grid">{cards.map((g) => (
+      <li><a class="hub-card" href={g.path}>
+        {g.photo && <img src={g.photo} width="64" height="64" loading="lazy" decoding="async" alt="" />}
+        <strong>{g.name}</strong><span>{g.role}</span><small>@{g.handle} · {g.appearances.length === 1 ? '1 episode' : `${g.appearances.length} episodes`}</small>
+      </a></li>
+    ))}</ul>
+  </section>
+  <RecentEpisodes />
+  <HubCta />
+</HubLayout>

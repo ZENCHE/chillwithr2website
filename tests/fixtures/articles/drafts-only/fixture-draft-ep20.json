@@ -1,0 +1,38 @@
+{
+  "slug": "fixture-draft-ep20",
+  "status": "draft",
+  "title": "Fixture draft: virality needs conversion and retention",
+  "seo_title": "Fixture draft: virality needs conversion on CR2 Episode 20",
+  "meta_description": "Test fixture only. Seven and Chewie on Chill with R2 Episode 20 on why virality is wasted without conversion and retention. Never built while a draft.",
+  "dek": "Test fixture used by tests/hubs-build.test.mjs to check that drafts stay out of every build output. It is only read when CR2_ARTICLE_FIXTURES names its set and never ships.",
+  "episode": "20",
+  "published": null,
+  "updated": "2026-12-20",
+  "key_points": [
+    "Virality is wasted without conversion and retention, so plan the retention mechanics first.",
+    "An idea alone is not a business; without users, distribution or a moat, a high valuation is hard to justify."
+  ],
+  "sections": [
+    {
+      "heading": "Virality without conversion",
+      "chapter": "59:03",
+      "body": [
+        "Virality is wasted without conversion and retention."
+      ]
+    },
+    {
+      "heading": "The valuation trap",
+      "chapter": "47:57",
+      "body": [
+        "An idea alone is not a business."
+      ]
+    }
+  ],
+  "topics": [
+    "crypto-marketing"
+  ],
+  "guests": [
+    "sevenonchain",
+    "Chewie_xo"
+  ]
+}

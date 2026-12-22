@@ -2,6 +2,7 @@ import { z } from 'astro/zod';
 import { episodes, guests, hosts, type Episode } from '../data';
 // ISO 8601 runtimes from the trimmed YouTube files, copied here so the GitHub Pages build can read them.
 import durations from './youtube-durations.json';
+import { ukSpelling as uk } from './hub-utils';
 
 // Episode pages are generated from src/content/episodes/ep-XX.json (synced by
 // scripts/sync-episodes.mjs). No transcripts are published. Every file is validated here at build time; any bad
@@ -101,6 +102,9 @@ export interface EpisodePage {
   transcript?:string;
   parts?:EpisodePart[];
 }
+// Every piece of show notes copy is normalised to UK spelling here, once, so episode pages, the
+// archive, structured data (WebPage, VideoObject, PodcastEpisode), Markdown endpoints, llms.txt and
+// llms-full.txt all read the same. URLs, handles and names are never touched.
 function build():EpisodePage[]{
   const pages=Object.entries(raw).map(([file,data])=>{
     const name=file.split('/').pop()!; const number=name.match(/^ep-(\d{2})\.json$/)?.[1];
@@ -126,19 +130,19 @@ function build():EpisodePage[]{
     });
     const slug=d.slug.startsWith(`ep-${number}-`)?d.slug.slice(6):d.slug;
     if(d.updated&&d.updated<episode.dateTime) fail(`updated ${d.updated} is before the show date ${episode.dateTime}`);
-    const page:EpisodePage={number:number!,episode,lastmod:d.updated&&d.updated>episode.dateTime?d.updated:episode.dateTime,path:`/episodes/ep-${number}-${slug}/`,title:d.seo_title,description:d.meta_description,summary:d.summary,takeaways:d.takeaways??[],
-      chapters:(d.chapters??[]).map(c=>{const s=toSeconds((c.time??c.start??c.timestamp)!);return {seconds:s,label:clock(s),title:c.title};}).sort((a,b)=>a.seconds-b.seconds),
-      guests:people,topics:d.topics,communityLine:d.community_line,communityUrl:d.community_url,communityCta:d.community_cta,youtubeId:d.youtubeId??d.youtube_id??undefined,
-      timestampedTakeaways:d.timestamped_takeaways?.map(t=>({timestamp:t.timestamp,seconds:t.seconds,headline:t.headline,summary:t.summary,speakerHandle:t.speakerHandle.replace(/^@/,'')})),
+    const page:EpisodePage={number:number!,episode,lastmod:d.updated&&d.updated>episode.dateTime?d.updated:episode.dateTime,path:`/episodes/ep-${number}-${slug}/`,title:uk(d.seo_title),description:uk(d.meta_description),summary:uk(d.summary),takeaways:(d.takeaways??[]).map(uk),
+      chapters:(d.chapters??[]).map(c=>{const s=toSeconds((c.time??c.start??c.timestamp)!);return {seconds:s,label:clock(s),title:uk(c.title)};}).sort((a,b)=>a.seconds-b.seconds),
+      guests:people,topics:d.topics.map(uk),communityLine:uk(d.community_line),communityUrl:d.community_url,communityCta:d.community_cta===undefined?undefined:uk(d.community_cta),youtubeId:d.youtubeId??d.youtube_id??undefined,
+      timestampedTakeaways:d.timestamped_takeaways?.map(t=>({timestamp:t.timestamp,seconds:t.seconds,headline:uk(t.headline),summary:uk(t.summary),speakerHandle:t.speakerHandle.replace(/^@/,'')})),
       linksMentioned:d.links_mentioned,transcript:d.transcript};
-    const chaps=(cs:NonNullable<typeof d.chapters>)=>cs.map(c=>{const t=toSeconds((c.time??c.start??c.timestamp)!);return {seconds:t,label:clock(t),title:c.title};}).sort((a,b)=>a.seconds-b.seconds);
+    const chaps=(cs:NonNullable<typeof d.chapters>)=>cs.map(c=>{const t=toSeconds((c.time??c.start??c.timestamp)!);return {seconds:t,label:clock(t),title:uk(c.title)};}).sort((a,b)=>a.seconds-b.seconds);
     if(d.parts){
       page.parts=d.parts.map(pt=>{
         const ppl=pt.guests.map(g=>{const k=guests.find(x=>x.handle.toLowerCase()===bare(g).toLowerCase())??fail(`part guest ${g} has no entry in the guests list in src/data.ts`) as never;return {handle:k.handle,name:k.name,role:k.role.replace(/[¹²]/g,''),url:`https://x.com/${k.handle}`};});
         const chapters=chaps(pt.chapters);
         let keyAnswer:KeyAnswer|undefined;
-        if(pt.key_answer){const s=toSeconds(pt.key_answer.time);if(!chapters.some(c=>c.seconds===s)) fail(`${pt.label} key_answer time ${pt.key_answer.time} is not one of its chapter times`);keyAnswer={question:pt.key_answer.question,answer:pt.key_answer.answer,seconds:s,label:clock(s)};}
-        return {label:pt.label,title:pt.title,summary:pt.summary,youtubeId:pt.youtube_id??undefined,durationIso:pt.youtube_id?pt.duration:undefined,keyAnswer,takeaways:pt.takeaways,chapters,guests:ppl};
+        if(pt.key_answer){const s=toSeconds(pt.key_answer.time);if(!chapters.some(c=>c.seconds===s)) fail(`${pt.label} key_answer time ${pt.key_answer.time} is not one of its chapter times`);keyAnswer={question:uk(pt.key_answer.question),answer:uk(pt.key_answer.answer),seconds:s,label:clock(s)};}
+        return {label:pt.label,title:uk(pt.title),summary:uk(pt.summary),youtubeId:pt.youtube_id??undefined,durationIso:pt.youtube_id?pt.duration:undefined,keyAnswer,takeaways:pt.takeaways.map(uk),chapters,guests:ppl};
       });
       page.youtubeId=undefined; page.durationIso=undefined;
     } else page.durationIso=page.youtubeId?durationIso(number!):undefined;
@@ -165,4 +169,14 @@ export function relatedEpisodes(number:string){
   const mine=new Set(handles(self));
   return episodes.filter(e=>e.number!==number).map(e=>({e,shared:handles(e).filter(h=>mine.has(h)).length,dist:Math.abs(Number(e.number)-Number(number))}))
     .sort((a,b)=>b.shared-a.shared||a.dist-b.dist).slice(0,3).map(x=>x.e);
+}
+
+/**
+ * Link to a chapter: the YouTube video at that time when there is one (the part's own video
+ * for split episodes), otherwise the chapter list on the episode page.
+ */
+export function chapterHref(page:EpisodePage,seconds:number,partIndex=-1){
+  const part=partIndex>=0?page.parts?.[partIndex]:undefined;
+  if(part) return part.youtubeId?`${youtubeWatch(part.youtubeId)}&t=${seconds}s`:`${page.path}#chapters-${partIndex+1}`;
+  return page.youtubeId?`${youtubeWatch(page.youtubeId)}&t=${seconds}s`:`${page.path}#chapters`;
 }

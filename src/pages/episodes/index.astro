@@ -8,19 +8,22 @@ import { episodesTitle, episodesDescription } from '../../lib/pages';
 import { episodeHref, episodePage, replayLink } from '../../lib/episode-pages';
 import { YOUTUBE_SUBSCRIBE } from '../../site-config';
 import { goHref } from '../../lib/go';
+import { topicHubs } from '../../lib/topics';
+import FooterNav from '../../components/FooterNav.astro';
 import '@fontsource-variable/fredoka';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource/ibm-plex-mono/400.css';
 import '../../styles/global.css';
 import '../../styles/about.css';
 import '../../styles/episode.css';
+import '../../styles/hubs.css';
 
 const title = episodesTitle;
 const description = episodesDescription;
 const schema = episodesSchema(title, description);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -36,12 +39,16 @@ const schema = episodesSchema(title, description);
         <section class="about-intro wrap" aria-labelledby="episodes-title">
           <div class="about-copy">
             <nav class="episode-crumbs" aria-label="Breadcrumb"><a href="/">CR2</a><span aria-hidden="true">/</span><span aria-current="page">Episodes</span></nav>
-            <p class="eyebrow">THE PROGRAM <span class="about-divider">/</span> EVERY EPISODE</p>
+            <p class="eyebrow">THE PROGRAMME <span class="about-divider">/</span> EVERY EPISODE</p>
             <h1 id="episodes-title">Every episode<span>.</span></h1>
             <p class="about-dek">Find the latest replay, or browse episodes on Robinhood Chain, tokenised stocks and crypto markets. Each episode has chapters and show notes. Newest first, live Tuesday and Thursday at 15:00 UTC.</p>
             {episodeHref(episodes[0]) && <a class="about-primary" href={episodeHref(episodes[0])}>Latest: Episode {episodes[0].number}, {episodes[0].title} <Arrow /></a>}
             <a class="text-link" href={YOUTUBE_SUBSCRIBE} target="_blank" rel="noopener noreferrer">Subscribe on YouTube <Arrow /></a>
           </div>
+        </section>
+        <section class="wrap episodes-explore" aria-labelledby="episodes-topics-title">
+          <h2 id="episodes-topics-title" class="program-title">Browse by topic<span>.</span></h2>
+          <ul class="hub-links">{topicHubs.map((t) => <li><a href={t.path}>{t.name} <small>{t.episodes.length}</small></a></li>)}<li><a href="/guests/">Every guest</a></li></ul>
         </section>
         <section class="wrap episodes-archive" aria-labelledby="program-title">
           <div class="program-list">
@@ -65,6 +72,7 @@ const schema = episodesSchema(title, description);
         </section>
       </main>
     </div>
+    <FooterNav />
     <footer class="footer wrap"><div class="footer-brand">CR2<span>© 2026</span></div><p><a href={YOUTUBE_SUBSCRIBE} target="_blank" rel="noopener noreferrer">Subscribe on YouTube <Arrow /></a><span class="footer-mosh">CR2 is powered by Mosh. <a href={goHref('mosh', 'footer')}>Visit Mosh <Arrow /></a></span></p><a class="back-top" href="#top" aria-label="Back to top"><Arrow direction="north" /></a></footer>
   </body>
 </html>

@@ -1,0 +1,37 @@
+{
+  "slug": "fixture-published-ep21",
+  "status": "published",
+  "title": "Fixture guide: which AI model is best right now?",
+  "seo_title": "Fixture guide: the AI trade on CR2 Episode 21",
+  "meta_description": "Test fixture only. Justin Bebis on Chill with R2 Episode 21 on whether the AI trade is over and which AI model is best right now.",
+  "dek": "Test fixture used by tests/hubs-build.test.mjs to check several published guides at once. It is only read when CR2_ARTICLE_FIXTURES names its set and never ships.",
+  "episode": "21",
+  "published": "2026-12-20",
+  "updated": "2026-12-20",
+  "key_points": [
+    "Justin sees the AI trade as cooling, not dead, and big companies held back by old technology.",
+    "The segment also asks which AI model is best right now."
+  ],
+  "sections": [
+    {
+      "heading": "Is the AI trade over?",
+      "chapter": "1:06:16",
+      "body": [
+        "Justin sees the AI trade as cooling, not dead."
+      ]
+    },
+    {
+      "heading": "Which AI model is best",
+      "chapter": "1:16:24",
+      "body": [
+        "The hosts and Justin compare AI models."
+      ]
+    }
+  ],
+  "topics": [
+    "ai-and-agents"
+  ],
+  "guests": [
+    "justinbebis"
+  ]
+}
