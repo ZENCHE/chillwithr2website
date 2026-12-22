@@ -36,7 +36,7 @@ export const articleFileSchema=z.object({
   // (checked in src/lib/articles.ts, which can read the filesystem).
   hero_image:z.object({
     src:z.string().regex(/^\/articles\/images\/[a-z0-9][a-z0-9._-]*\.(webp|png|jpe?g|avif)$/,'must be a path under /articles/images/ such as /articles/images/<slug>.webp'),
-    alt:text(200),
+    alt:text(250),
     width:z.number().int().positive().max(10000).optional(),
     height:z.number().int().positive().max(10000).optional()
   }).strict().optional(),

@@ -62,6 +62,12 @@
     }
   ],
   "credit": "From Chill with R2 Episode 22, Part 1, Young Crypto Voices, with Julian Stafford, co-founder of Surgence.",
+  "hero_image": {
+    "src": "/articles/images/founder-valley-of-despair.jpg",
+    "alt": "Julian Stafford of Surgence talking to camera on the CR2 live show, beside the headline \"The valley of despair\".",
+    "width": 1600,
+    "height": 900
+  },
   "topics": [
     "young-crypto-voices"
   ],

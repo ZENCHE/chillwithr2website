@@ -54,6 +54,12 @@
     }
   ],
   "credit": "From Chill with R2 Episode 22, Part 2: The State of Blocks, with that1618guy, founder of State of Blocks.",
+  "hero_image": {
+    "src": "/articles/images/bitcoin-dominance-altcoins.jpg",
+    "alt": "that1618guy's Bitcoin dominance chart, marked with past altseasons and arrows pointing up and down at today's level, with a small frame of that1618guy and the headline \"Bitcoin's share is shrinking. Where is the money going?\"",
+    "width": 1600,
+    "height": 900
+  },
   "topics": [
     "macro-and-markets"
   ],

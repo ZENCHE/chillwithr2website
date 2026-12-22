@@ -54,6 +54,12 @@
     }
   ],
   "credit": "From Chill with R2 Episode 21, In the Hood, with Justin Bebis, co-founder of Mosh and chief executive of UV.",
+  "hero_image": {
+    "src": "/articles/images/ai-average-answer.jpg",
+    "alt": "Justin Bebis explaining with his hands at his desk with a microphone and bookshelf behind him, beside the headline \"Why AI gives you the average answer\".",
+    "width": 1600,
+    "height": 900
+  },
   "topics": [
     "ai-and-agents",
     "mosh"

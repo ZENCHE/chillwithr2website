@@ -68,6 +68,12 @@
     }
   ],
   "credit": "From Chill with R2 Episode 19, Part 1, with hosts Chill Pill and R2D2.",
+  "hero_image": {
+    "src": "/articles/images/why-shock-wins-attention.jpg",
+    "alt": "Chill Pill and R2D2, hosts of Chill with R2, in conversation on the live show, above the headline \"It has to make you feel something.\"",
+    "width": 1600,
+    "height": 900
+  },
   "topics": [
     "crypto-marketing"
   ],

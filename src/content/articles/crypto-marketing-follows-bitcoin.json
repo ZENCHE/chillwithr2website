@@ -59,6 +59,12 @@
     }
   ],
   "credit": "From Chill with R2 Episode 18, Part 1, Young Crypto Voices, with CK, co-founder of R3ACH.",
+  "hero_image": {
+    "src": "/articles/images/crypto-marketing-follows-bitcoin.jpg",
+    "alt": "CK of R3ACH speaking to camera on the CR2 live show, beside the headline \"When should a brand spend?\"",
+    "width": 1600,
+    "height": 900
+  },
   "topics": [
     "crypto-marketing",
     "young-crypto-voices"
