@@ -794,10 +794,10 @@ test('F-07 UK English: en_GB locale, programme, and UK spelling across hubs, epi
   for (const dir of ['guests', 'topics']) for (const f of walk(join(OUT, dir))) assert.doesNotMatch(readFileSync(f, 'utf8'), /tokeniz/i, f);
   // Every episode page and Markdown endpoint, the archive, llms.txt and llms-full.txt, and every
   // structured description, use the same UK spelling (URLs and names are left alone).
-  const US = /\btokeniz(e|ed|es|ing|ation|ations)\b|\bgray (areas?|zones?)\b|\banalog\b|\bcenters?\b/i;
+  const US = /\btokeniz(e|ed|es|ing|ation|ations)\b|\bgray (areas?|zones?)\b|\banalogs?\b|\bcenters?\b/i;
   const visible = (page) => page.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
   const metas = (page) => [...page.matchAll(/<meta[^>]+content="([^"]*)"/g)].map((m) => m[1]).join(' ');
-  const files = [...walk(join(OUT, 'episodes')).filter((f) => /\.(html|md)$/.test(f)), join(OUT, 'llms.txt'), join(OUT, 'llms-full.txt'), join(OUT, 'index.html'), join(OUT, 'partners/index.md')];
+  const files = [...walk(join(OUT, 'episodes')).filter((f) => /\.(html|md)$/.test(f)), join(OUT, 'llms.txt'), join(OUT, 'llms-full.txt'), join(OUT, 'index.html'), join(OUT, 'partners/index.md'), join(OUT, 'sitemap-videos.xml')];
   assert.ok(files.filter((f) => f.endsWith('.md')).length >= 21, 'episode Markdown endpoints scanned');
   for (const f of files) {
     const text = readFileSync(f, 'utf8');
