@@ -1,0 +1,70 @@
+{
+  "slug": "market-washouts-bottom",
+  "status": "published",
+  "title": "Is the bottom in? Five market washouts give a patient answer",
+  "seo_title": "Is the bottom in? What five washouts suggest | Chill with R2",
+  "meta_description": "that1618guy’s market stress index found five earlier washouts. US shares were higher a year later each time, but only after a return to the low.",
+  "dek": "that1618guy’s stress index found five earlier washouts in US shares. A year later, every one had ended higher. None got there without one more fright first.",
+  "episode": "18",
+  "part": 2,
+  "published": "2026-12-23",
+  "updated": "2026-12-23",
+  "intro": [
+    "After each of the five earlier washouts on that1618guy’s market stress index, US shares were higher a year later. Every time, they went back down to meet or break their low before they got there, which is the part of the story that rarely makes it into a screenshot.",
+    "that1618guy, founder of State of Blocks, joined us after a weekend that had not been kind to anyone’s nerves. Bitcoin had been closing week after week in the red, and fears that quantum computers might one day break its cryptography had been doing the rounds. So the question put to him was the one everyone in crypto asks at moments like this: is the bottom in?"
+  ],
+  "key_points": [
+    "that1618guy’s market stress index counts November as one of only six washouts in its record.",
+    "In all five earlier cases, the S&P 500 was higher a year later, but only after returning to its low.",
+    "Bitcoin has only two comparable washouts, too few to draw a conclusion.",
+    "A washout signal speaks to the year ahead, not to whether today’s low will hold."
+  ],
+  "sections": [
+    {
+      "heading": "A week of fear, read as a correction",
+      "body": [
+        "His first answer was careful. He compared the run of red weeks with the path Bitcoin took in 2022, while making clear he was not expecting a repeat one for one. He thought the quantum fears were overblown. In his reading, the week had been a correction: people managing other people’s money saw alarming headlines, cut their risk first and did their research afterwards.",
+        "That is a reasonable account of why prices fell. It doesn’t tell you whether they have finished falling. For that, he brought out a chart."
+      ]
+    },
+    {
+      "heading": "What the market stress index measures",
+      "body": [
+        "The chart showed an indicator he built himself, which he calls the market stress index. It combines four things: how volatile markets are, the trend in the S&P 500 index of large US companies, the strength of the US dollar and the VIX, a measure of how much turbulence investors expect. When all of those flash red together, the index records what he calls a washout, a moment of extreme stress.",
+        "By his count, the third week of November had been one of those moments, and there had been only five before it. He listed October 2008 in the financial crisis, May 2010, August 2011 and March 2020 at the start of Covid, plus one more recent sell-off. For each, he plotted what the S&P 500 did next, and laid Bitcoin’s record beside it."
+      ]
+    },
+    {
+      "heading": "Higher a year later, lower first",
+      "body": [
+        "Here is what his chart showed. Twelve months after each of the five washouts, the S&P 500 was up, with a median gain of about 25 per cent. Three months on, the median was about 11 per cent. Since the November washout, he said, the index had risen around 7 per cent and then given some of that back, which matched the median path rather neatly.",
+        "The detail he dwelt on came before the recovery. After every one of the five washouts, the S&P 500 returned to its low. In his words, “we either come very close to it or we sweep the lows” before going higher. From that, he concluded there was probably still more downside for US shares: a test of the low, some sideways grinding and only then the bigger move.",
+        "He was quick to qualify it. Five examples are not a law of nature, and he said so himself: “obviously it doesn't mean that it has to happen, right?”",
+        "One of us responded by announcing that we should all be filthy rich this time next year. He settled for pointing out that 25 per cent is a lot of money. We consider that the more useful contribution."
+      ]
+    },
+    {
+      "heading": "Bitcoin has only two examples",
+      "body": [
+        "This is where the question about the bottom gets harder. Bitcoin is a young asset, so his index found only two earlier washouts to compare it with, against five for the S&P 500. He did not draw a conclusion for Bitcoin from those two, and neither shall we.",
+        "His other tools pointed towards patience rather than a date. One screens altcoins, the smaller cryptocurrencies, by comparing two moving averages of their weekly prices, over nine weeks and over twenty one. When the shorter one crosses above the longer, the trend has turned up. He uses the screen to spot those turns early. At the time, the two lines were still moving apart for most of the coins he tracked, so the tool could not estimate when any of them might cross. His reading was that these coins had more selling to work through.",
+        "He also showed a gauge of activity in the riskiest corner of crypto, where traders chase brand new tokens. It said the froth had gone. It did not say the place was cold, and he counted that in its favour: people were still trading even with Bitcoin back near its earlier low.",
+        "Then there was the noise. A host asked him about a well known tech chief executive who kept posting that Bitcoin was finished. He took it as a good sign, arguing that “you want to see bears on a timeline like dancing on the grave” rather than quiet. Loud bears at the lows, in his view, mirror loud bulls at the highs."
+      ]
+    },
+    {
+      "heading": "What a washout can and cannot tell us",
+      "body": [
+        "So, is the bottom in? Taken together, his evidence answers a slightly different question, and we think that is the useful lesson. A rare washout has, in five cases out of five, been followed by higher US share prices a year later. It has not told anyone that the low was safe. The record suggests a low gets tested before it holds, and Bitcoin’s own record is too short to say more.",
+        "We would treat a signal like this as a reason to expect a better year rather than a better week. If his history repeats, the next test of the low will feel like the bottom falling out. It may simply be the pattern doing what it did five times before. If it doesn’t repeat, he has already told us why: five is a small number."
+      ]
+    }
+  ],
+  "credit": "From Chill with R2 Episode 18, Part 2: The State of Blocks, with that1618guy, founder of State of Blocks.",
+  "topics": [
+    "macro-and-markets"
+  ],
+  "guests": [
+    "that1618guy"
+  ]
+}

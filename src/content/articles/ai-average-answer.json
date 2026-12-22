@@ -1,0 +1,64 @@
+{
+  "slug": "ai-average-answer",
+  "status": "published",
+  "title": "Why does your AI keep giving you the average answer?",
+  "seo_title": "Why your AI gives the average answer | Chill with R2",
+  "meta_description": "Justin Bebis of Mosh explains why AI drifts to the statistical middle, how repeated pushback gets better results and why that costs more usage.",
+  "dek": "One of our hosts got better graphics out of an AI by telling it the work was bad. Justin Bebis, who runs an AI startup, explained why that works and what it costs.",
+  "episode": "21",
+  "published": "2026-12-23",
+  "updated": "2026-12-23",
+  "intro": [
+    "One of our hosts admitted to a slightly embarrassing habit. Unable to write a good prompt, they had taken to telling the AI, fairly rudely, that its work was rubbish and asking what on earth it was doing, and the results improved.",
+    "The confession came near the end of a long conversation about AI on the In the Hood segment of Episode 21. The guest was Justin Bebis, co-founder of Mosh and chief executive of UV, who described himself on the show as an American running a small AI company. He had just spent several minutes explaining why so many people are disappointed by what AI gives them. The host’s story was, more or less, his theory arriving by accident. Their own description of the outcome was candid: “surprisingly, I was getting some better results even on graphics”.",
+    "So the question worth carrying away from the segment is a practical one. If the first answer from an AI tool tends to be dull, is the fault in the tool or in how we use it?"
+  ],
+  "key_points": [
+    "Language models drift towards the most typical answer unless someone pushes them away from it.",
+    "Several rounds of specific criticism, sometimes across different models, did more for Justin than a perfect first prompt.",
+    "A broad, hard working model needs telling when a job calls for precision.",
+    "Pushing for unusual output uses more of a subscription, so it needs a budget."
+  ],
+  "sections": [
+    {
+      "heading": "Why the first draft lands in the middle",
+      "body": [
+        "Justin’s answer starts with what a language model actually does. It writes by predicting the next token, the next small piece of text, from patterns in everything it has learnt. Left to itself, it drifts along the most likely path. He described the effect as a pull towards the statistical mean. Ask for a logo, a plan or a paragraph and the natural result is the most typical version of that thing.",
+        "That explains a complaint we hear all the time, and which Justin clearly hears too. People say the output is bland, generic or obviously machine made. In his view the model is doing exactly what it was built to do. The problem, as he put it, is what users fail to do next: “they're not prompting aggressively enough to pull that output and pull that next token toward a stranger or more interesting or more precise.”",
+        "His own method is to keep pushing. He described his agents producing a first body of work, then going back over it in further passes, perhaps three, four or five times and sometimes more. The feedback he described was blunt, along the lines of make it better, this looks stupid. At some point he may hand the work to a model from a different family, so that it attacks the problem from another angle.",
+        "He also pointed to research that tries to reward outputs which are rare or surprising rather than merely likely. The idea is plain enough. Unusual output has to be asked for, because the model will not volunteer it."
+      ]
+    },
+    {
+      "heading": "Chainsaws and scalpels",
+      "body": [
+        "The second half of his argument was about choosing the right expectation for the right tool. He explained that the model he relies on most earns its place by breadth and depth. It does more work than anything else he uses. The catch, in his words, is that “it's not a scalpel”.",
+        "He compared working with it to chainsaw sculpture. You can make a fine statue that way, but only if you accept the tool for what it is and learn to handle it. And when the job really does call for fine detail, his advice was refreshingly direct. Tell the model that this is the moment for precision and stop it behaving like a chainsaw.",
+        "Read alongside the host’s story, this gives the anger a less mystical explanation. Calling the output rubbish did not frighten the machine into effort. It told the model that the most typical answer was not acceptable, which is the push Justin says most users never give. Our reading is that being rude was incidental. Being dissatisfied, out loud and repeatedly, was the part that worked."
+      ]
+    },
+    {
+      "heading": "The bill for leaving the middle",
+      "body": [
+        "There is a catch, and the host found it straight away. Every extra pass is more work for the model, and more work burns through usage. The host complained that their subscription kept hitting its limit whenever they gave it something demanding, leaving them waiting for a five hour limit to reset before they could carry on.",
+        "Justin’s reply was unsentimental. Get on the top plan, which he put at $200. He said he burns through his allowance and paces his use so that it lasts the week, being strict about how he spends it. Pushing a model to the edges of what it can do, on his account, is not a trick that comes free. It is a budget you plan for.",
+        "That sharpens the question from the opening. If the average answer is what you get when you accept the first draft, a better one depends on how many rounds you will pay for and how clearly you say what is wrong in each."
+      ]
+    },
+    {
+      "heading": "So whose fault is the dull answer?",
+      "body": [
+        "We would put it like this. AI tools give the average answer because the average is where they start, and most people stop there. The fix is not to shout at them, entertaining as that clearly is. It is to read the first draft as a starting point, say precisely what disappoints you, decide whether you need breadth or precision, and budget for the extra passes.",
+        "Our host stumbled on the first part of that by getting cross. Justin has turned all of it into a routine, with a subscription to match. Most of us sit somewhere in between, and the honest lesson is that the quality of what comes back depends less on which model we pick than on how willing we are to keep sending it back."
+      ]
+    }
+  ],
+  "credit": "From Chill with R2 Episode 21, In the Hood, with Justin Bebis, co-founder of Mosh and chief executive of UV.",
+  "topics": [
+    "ai-and-agents",
+    "mosh"
+  ],
+  "guests": [
+    "justinbebis"
+  ]
+}

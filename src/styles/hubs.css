@@ -33,6 +33,8 @@
 .article-body h2 { margin: 48px 0 16px; }
 .article-body p { font-size: 18px; line-height: 1.7; color: #d6cdde; margin: 0 0 16px; }
 .article-body .chapter-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--green); font: 12px var(--mono); text-decoration: underline; text-underline-offset: 3px; }
+.article-intro { margin: 40px 0 0; }
+.article-credit { margin: 40px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); font-style: italic; }
 .article-points { margin: 0; padding-left: 22px; max-width: 46rem; }
 .article-points li { font-size: 18px; line-height: 1.6; margin: 0 0 10px; color: #d6cdde; }
 @media (max-width: 600px) {

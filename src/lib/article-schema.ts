@@ -15,8 +15,12 @@ export const articleFileSchema=z.object({
   meta_description:text(170),
   dek:text(400),
   episode:z.string().regex(/^\d{2}$/,'must be a two digit episode number like "21"'),
+  // Optional part number (1 or 2) for a split episode, so the embedded replay is the part the article covers.
+  part:z.number().int().min(1).max(2).optional(),
   published:date.nullable().optional(),
   updated:date,
+  // Optional opening paragraphs that come before the first section heading.
+  intro:z.array(text(900)).min(1).max(6).optional(),
   key_points:z.array(text(300)).min(2).max(6),
   sections:z.array(z.object({
     heading:text(100),
@@ -25,6 +29,8 @@ export const articleFileSchema=z.object({
     // Short paragraphs only. Long blocks of speech belong in the replay, not here.
     body:z.array(text(900)).min(1).max(4)
   }).strict()).min(2).max(10),
+  // Optional source line shown at the end, e.g. "From Chill with R2 Episode 18, Part 1, ...".
+  credit:text(300).optional(),
   topics:z.array(z.string()).min(1),
   guests:z.array(z.string().regex(/^@?[A-Za-z0-9_]{1,15}$/,'must be an X handle')).default([])
 }).strict().refine(a=>a.status!=='published'||!!a.published,{message:'a published article needs a published date',path:['published']});

@@ -1,0 +1,65 @@
+{
+  "slug": "ai-tool-who-comes-back",
+  "status": "published",
+  "title": "You can build an AI tool for peanuts. Who comes back for it?",
+  "seo_title": "Building AI is cheap. Who comes back for it? | Chill with R2",
+  "meta_description": "Seven and Chewie of CoConnect and ChewieTech on why cheap AI products need users, conversion and retention before they are worth anything at all.",
+  "dek": "Seven and Chewie spend their days building with AI and turning what they build into businesses. Their test for a new product has very little to do with how clever the build is.",
+  "episode": "20",
+  "published": "2026-12-23",
+  "updated": "2026-12-23",
+  "intro": [
+    "Chewie built an AI tool for his own use and thought that was the end of the matter. His business partner Seven took one look at it and asked, “why the hell did you build this just for yourself?”",
+    "Chewie, founder of ChewieTech and an AI consultant, told that story on Episode 20 when we asked him how people actually make money with AI. Seven, co-founder and chief executive of CoConnect and a veteran of agency work, had spotted something people would pay for. Chewie remembered his first reply as a cautious promise to think about it. The episode’s title put the argument in a single line: building is easy, business is the hard part. We wanted to know what makes the second part hard when the first has become so cheap."
+  ],
+  "key_points": [
+    "Cheap AI building means a working product is no longer evidence of a business.",
+    "Founders should know how many people use their product before they decide what it is worth.",
+    "A small budget can go further on quick experiments, then on the one that sticks, than on ads or agencies.",
+    "Retention is the hardest pillar and the one to plan first: a hundred who stay beat a thousand who pass through."
+  ],
+  "sections": [
+    {
+      "heading": "The build is no longer the obstacle",
+      "body": [
+        "Chewie’s case for AI starts with everyday work. Jobs that once needed a developer and a painful invoice, such as sorting out a calendar or sending a text or Telegram message when something happens, can now be automated for peanuts, and without knowing how to code. You can build things, he said, that you could never have imagined building without three rounds of funding.",
+        "That is exactly where Seven’s complaint begins. At the Superteam UK co-working space he keeps meeting founders who have built an AI platform, put a valuation on it and gone off to raise money. At the Breakpoint conference he sat down with four of them and went through their numbers. How much of the market did they have? None. How many people were using the product? None. Seven’s verdict was that the product was worth exactly that."
+      ]
+    },
+    {
+      "heading": "Cheap to build, cheap to copy",
+      "body": [
+        "The question he puts to these founders is why he could not copy their platform, or get a friend to copy it, within five minutes. With no audience and no distribution, he asked, which investor would back it at a valuation of five million dollars?",
+        "Chewie added a builder’s version of the same worry. He said many of the products the pair have reviewed this year are still built the way software was built in the 90s: make it, sell it and move on, with no plan to adapt. He keeps a couple of AI agents whose only job is to watch what competitors and the big model makers are releasing, so that a new capability can be in his own product within about twelve hours.",
+        "Seven then told us about a product that had just been funded for five million. He asked Chewie to have a look, and within five minutes, in Seven’s telling, Chewie had found a security hole that would let him take its secrets. Both stressed that they always tell the company. Investors had paid for a vision and nobody had looked under the bonnet.",
+        "So the build itself protects nobody. Whatever makes an AI product worth paying for has to live somewhere else."
+      ]
+    },
+    {
+      "heading": "Where the business actually is",
+      "body": [
+        "Chill Pill asked Seven how he would spend a small campaign budget of 10K. Seven read out an answer he had written down so he would not get it wrong. Nothing on ads and nothing on agencies. Two thousand on fast experiments, a meme or whatever else might catch. Then the other eight thousand into whichever one stuck. The plan, he said, would be the same whether or not the product used AI.",
+        "He was just as blunt about paying influencers for a single burst of posts. He likened it to feeding a slot machine and said he would not expect it to pay back unless the platform or its rewards were exceptional. CoConnect works on three pillars: create awareness, convert that awareness into people who use the product, then keep them. The third, he said, is the one nobody does. Attention that arrives with nowhere to go is “the bucket with the hole in it”.",
+        "One of our hosts turned that on the show, imagining a short clip from the stream, about AI, reaching ten million views while nothing was ready to greet the visitors. They would tune in, find us talking about Bitcoin and wonder what on earth they had walked into. Virality, our host concluded, is only useful if you are ready for it.",
+        "Seven’s reply put the priority in numbers. If a thousand people come in and a hundred stay, the hundred are the prize, and they deserve referral schemes, rewards and reasons to return. With clients, he said, “we start with the retention mechanics and work our way back.”"
+      ]
+    },
+    {
+      "heading": "The customer who stays put",
+      "body": [
+        "The neatest evidence for Seven’s argument came from Seven himself. Asked what he spends on AI each month, he said he pays for convenience, including Claude, which Chewie talked him into using. He knows the tool Chewie has built would save him a great deal of money over time and says he will move to it eventually. For now, he is paying to avoid the bother of switching.",
+        "That is retention working in somebody else’s favour. A product that fits a person’s habits is hard to leave, even when the cheaper alternative was built by his own business partner.",
+        "So who comes back for an AI tool that anyone can build? The lesson we took from this conversation is plain: when building is cheap, the business is the reason people return, not the build. We would judge a new AI product less by its demo and more by how many of its first users are still around later, and by whether its makers planned for that before they planned the launch. Chewie’s tool began as something he built for himself. Seven’s question turned it into a business problem, and the answer to that problem is the second visit, not the first."
+      ]
+    }
+  ],
+  "credit": "From Chill with R2 Episode 20, the Building is easy, business is the hard part conversation, with Seven, co-founder and CEO of CoConnect, and Chewie, founder of ChewieTech and AI consultant and strategist.",
+  "topics": [
+    "ai-and-agents",
+    "crypto-marketing"
+  ],
+  "guests": [
+    "sevenonchain",
+    "Chewie_xo"
+  ]
+}
