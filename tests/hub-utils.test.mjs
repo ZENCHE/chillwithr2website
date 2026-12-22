@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { normaliseHandle, guestSlug, handlesIn, dedupeGuests, sentences, sentencesMentioning, guestAliases, matchesHub, normaliseTopic, hasDash, isPublished, toSeconds, capitalise, decapitalise } from '../src/lib/hub-utils.ts';
+import { normaliseHandle, guestSlug, handlesIn, dedupeGuests, sentences, sentencesMentioning, guestAliases, matchesHub, normaliseTopic, hasDash, isPublished, toSeconds, capitalise, decapitalise, speakerOf, splitClauses, ukSpelling } from '../src/lib/hub-utils.ts';
 import { episodes, guests, hosts } from '../src/data.ts';
 
 const repo = new URL('..', import.meta.url).pathname;
@@ -103,7 +103,48 @@ test('new hub sources carry no em or en dashes', () => {
     'src/components/FooterNav.astro', 'src/components/HubCta.astro', 'src/components/RecentEpisodes.astro', 'src/styles/hubs.css',
     'src/pages/guests/index.astro', 'src/pages/guests/[slug]/index.astro', 'src/pages/topics/index.astro', 'src/pages/topics/[slug]/index.astro',
     'src/pages/articles/index.astro', 'src/pages/articles/[slug]/index.astro', 'src/content/articles/README.md',
-    'src/lib/article-schema.ts', 'src/lib/guest-segments.ts', 'src/lib/discovery.ts', 'scripts/indexnow.mjs', '.github/workflows/astro.yml',
+    'src/lib/article-schema.ts', 'src/lib/guest-segments.ts', 'src/lib/discovery.ts', 'scripts/indexnow.mjs', '.github/workflows/astro.yml', '.github/workflows/auto-embed.yml',
+    'tests/indexnow-cli.test.mjs', 'tests/hubs-build.test.mjs',
     ...readdirSync(join(repo, 'tests/fixtures/articles')).flatMap((d) => readdirSync(join(repo, 'tests/fixtures/articles', d)).map((f) => `tests/fixtures/articles/${d}/${f}`))];
   for (const f of files) assert.doesNotMatch(readFileSync(join(repo, f), 'utf8'), DASH, f);
+});
+
+// F-02: speaker attribution for show notes sentences and takeaways.
+const P = (key, ...names) => ({ key, names });
+const EP19 = [P('justinbebis', 'Justin Bebis', 'Justin'), P('stevenvinyl', 'Steven Vinyl', 'Steven'), P('ripchillpill', 'Chill Pill'), P('r2d2zen', 'R2D2')];
+const EP09 = [P('mil_itia', 'Drew'), P('nftboi_', 'NFTboi'), P('justinbebis', 'Justin Bebis', 'Justin')];
+const EP20 = [P('sevenonchain', 'Seven'), P('chewie_xo', 'Chewie'), P('ripchillpill', 'Chill Pill'), P('r2d2zen', 'R2D2')];
+
+test('speakerOf: the subject is the first person named, never someone named later', () => {
+  assert.deepEqual(speakerOf('Steven Vinyl explains how the Mosh launch video was made: Justin Bebis came up with the idea.', EP19), { kind: 'own', key: 'stevenvinyl' });
+  assert.deepEqual(speakerOf('Justin calls V1 landing on the beach.', EP19), { kind: 'own', key: 'justinbebis' });
+  assert.deepEqual(speakerOf('The core idea is who gets the cheapest tokens. Justin says this stops snipers.', EP19), { kind: 'own', key: 'justinbebis' });
+  assert.deepEqual(speakerOf('In the Hood special: Justin Bebis and Steven Vinyl of Mosh walk through Mosh V1 live.', EP19), { kind: 'joint', keys: ['justinbebis', 'stevenvinyl'] });
+  assert.deepEqual(speakerOf('Then Seven, co-founder and CEO of CoConnect, and Chewie, founder of ChewieTech, join to explain.', EP20), { kind: 'joint', keys: ['sevenonchain', 'chewie_xo'] });
+  assert.deepEqual(speakerOf('The guests see the quantum threat to Bitcoin as a long-term risk.', EP20), { kind: 'group' });
+  assert.equal(speakerOf('Umia\'s decision markets let holders trade conditional versions of a token.', EP09), null);
+  assert.deepEqual(speakerOf('SlopCash lets a project attach a budget, which Drew says avoids low-value submissions.', EP09), { kind: 'own', key: 'mil_itia' });
+  // A lower case "seven" is a number, not the guest.
+  assert.equal(speakerOf('There were seven launches this week.', EP20), null);
+});
+
+test('splitClauses gives each person their own clause, and keeps appositive lists whole', () => {
+  const s = 'Drew explains SlopCash, which attaches budgets to code repositories and pays only for contributions that get merged, and NFTboi explains how Umia runs its token auction and uses decision markets so holders can price major changes.';
+  const names = EP09.flatMap((p) => p.names);
+  assert.deepEqual(splitClauses(s, names), [
+    'Drew explains SlopCash, which attaches budgets to code repositories and pays only for contributions that get merged.',
+    'NFTboi explains how Umia runs its token auction and uses decision markets so holders can price major changes.',
+  ]);
+  assert.deepEqual(speakerOf(splitClauses(s, names)[1], EP09), { kind: 'own', key: 'nftboi_' });
+  const joint = 'Then Seven, co-founder and CEO of CoConnect, and Chewie, founder of ChewieTech, join to explain why building is easy and business is the hard part.';
+  assert.deepEqual(splitClauses(joint, EP20.flatMap((p) => p.names)), [joint]);
+  assert.deepEqual(splitClauses('Justin then talks about Robinhood.', names), ['Justin then talks about Robinhood.']);
+});
+
+test('F-07 ukSpelling covers the inherited US forms and leaves everything else alone', () => {
+  assert.equal(ukSpelling('Tokenized stocks and tokenization'), 'Tokenised stocks and tokenisation');
+  assert.equal(ukSpelling('the legal gray area'), 'the legal grey area');
+  assert.equal(ukSpelling('an analog world, at the center'), 'an analogue world, at the centre');
+  assert.equal(ukSpelling('https://chillwithr2.com/episodes/ep-04-onchain-financial-rails/'), 'https://chillwithr2.com/episodes/ep-04-onchain-financial-rails/');
+  assert.equal(ukSpelling(ukSpelling('tokenized')), 'tokenised');
 });

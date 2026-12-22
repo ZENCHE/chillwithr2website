@@ -3,7 +3,7 @@ import { ycv, ycvLongDate } from './ycv';
 import { episodePages, replayLink, youtubeWatch, type EpisodePage } from './episode-pages';
 import { SITE_URL, SITE_DESCRIPTION, YOUTUBE_SUBSCRIBE, bookingEndpoint, sponsorEndpoint, LIVE_STREAM_URL } from '../site-config';
 import { audienceCopy, plainGuestRole } from './monetization';
-import { guestProfiles, guestByHandle, type GuestProfile } from './guest-pages';
+import { guestProfiles, guestByHandle, hasShared, sharedLabel, type GuestProfile } from './guest-pages';
 import { topicHubs, topicsForEpisode, type TopicHub } from './topics';
 import { ukSpelling } from './hub-utils';
 import { publishedArticles, articlesForEpisode, articlesForGuest, articlesForTopic, type Article } from './articles';
@@ -57,7 +57,7 @@ Put your brand in front of founders, investors and builders. [See the Partners p
 `;
 export const partnersMarkdown=()=>`# Partner with CR2: put your brand in the front row
 
-> Independent media for crypto, finance and tech, with Chill with R2 at the center. This page is for partners and brands.
+> Independent media for crypto, finance and tech, with Chill with R2 at the centre. This page is for partners and brands.
 
 Canonical page: ${SITE_URL}/partners/
 
@@ -281,8 +281,7 @@ ${g.intro}
 
 ${g.appearances.map(a=>a.page?`### ${epLine(a.page)}${a.parts.length?` (${a.parts.join(', ')})`:''}
 
-${a.notes.length?a.notes.join(' '):ukSpelling(a.page.description)}
-${a.takeaways.length?`\nTakeaways from ${g.name}:\n\n${a.takeaways.map(t=>`- ${t}`).join('\n')}\n`:''}${a.chapters.length?`\n${g.name}'s segment:\n\n${a.chapters.map(c=>`- [${c.label}](${c.href}) ${c.title}`).join('\n')}\n`:''}`:`### [Episode ${a.episode.number}: ${a.episode.title}](${a.episode.url}), ${a.episode.dateTime}
+${a.notes.length?`${a.notes.join(' ')}\n`:hasShared(a)?'':`${ukSpelling(a.page.description)}\n`}${a.takeaways.length?`\nTakeaways from ${g.name}:\n\n${a.takeaways.map(t=>`- ${t}`).join('\n')}\n`:''}${a.chapters.length?`\n${a.sharedWith.length?`${g.name}'s own chapters`:`${g.name}'s segment`}:\n\n${a.chapters.map(c=>`- [${c.label}](${c.href}) ${c.title}`).join('\n')}\n`:''}${hasShared(a)?`\n${sharedLabel(a)}\n${a.sharedNotes.length?`\n${a.sharedNotes.join(' ')}\n`:''}${a.sharedTakeaways.length?`\nShared takeaways:\n\n${a.sharedTakeaways.map(t=>`- ${t}`).join('\n')}\n`:''}${a.sharedChapters.length?`\nShared segment:\n\n${a.sharedChapters.map(c=>`- [${c.label}](${c.href}) ${c.title}`).join('\n')}\n`:''}`:''}`:`### [Episode ${a.episode.number}: ${a.episode.title}](${a.episode.url}), ${a.episode.dateTime}
 `).join('\n')}
 ${g.topics.length?`## Topics ${g.name} discussed\n\nFrom ${g.name}'s own segment of each episode.\n\n${g.topics.map(t=>`- [${t.name}](${md(t.path)})`).join('\n')}\n`:''}${g.episodeTopics.length?`${g.topics.length?'\n':''}## ${g.topics.length?'More topics':'Topics'} from episodes featuring ${g.name}\n\n${g.topics.length?`Themes from the same episodes that the show notes do not credit to ${g.name}.`:`Covered on the same episodes, by ${g.name} or other speakers.`}\n\n${g.episodeTopics.map(t=>`- [${t.name}](${md(t.path)})`).join('\n')}\n`:''}${articlesForGuest(g.handle).length?`\n## Guides\n\n${articlesForGuest(g.handle).map(a=>`- [${a.title}](${md(a.path)})`).join('\n')}\n`:''}
 ${ctaLines}

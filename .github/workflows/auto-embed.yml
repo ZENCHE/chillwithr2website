@@ -1,7 +1,8 @@
 # Fill youtube_id on existing episode pages from the public channel feed.
 # Runs every hour (and on workflow_dispatch). A push made with GITHUB_TOKEN
 # does not trigger other workflows, so when this job commits it also dispatches
-# the existing "Deploy Astro site to Pages" workflow (astro.yml).
+# the existing "Deploy Astro site to Pages" workflow (astro.yml), which also
+# owns the IndexNow submission for the changed episodes.
 name: Auto-embed YouTube episodes
 
 on:
@@ -75,14 +76,19 @@ jobs:
           echo "Could not push after 5 attempts."
           exit 1
 
+      # IndexNow has a single owner: the deploy workflow (astro.yml) submits once, after the
+      # deploy succeeds. The changed episode URLs are handed to it as an input and merged into
+      # that one request, so this workflow never submits itself and nothing is sent twice.
       - name: Deploy the site
         if: steps.embed.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          # One URL per line. Passed through the environment, never pasted into the script.
+          URLS: ${{ steps.embed.outputs.urls }}
         run: |
           set -euo pipefail
           before="$(gh run list --workflow=astro.yml --branch main --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
-          gh workflow run astro.yml --ref main
+          gh workflow run astro.yml --ref main -f indexnow_urls="$URLS"
           id=""
           for i in $(seq 1 36); do
             sleep 5
@@ -97,14 +103,3 @@ jobs:
             exit 1
           fi
           gh run watch "$id" --exit-status
-
-      - name: Ping IndexNow
-        if: steps.embed.outputs.changed == 'true' && steps.embed.outputs.urls != ''
-        env:
-          # One URL per line. Passed through the environment, never pasted into the
-          # script, so every URL is sent in one request and nothing runs as a command.
-          URLS: ${{ steps.embed.outputs.urls }}
-        run: |
-          set -euo pipefail
-          mapfile -t list <<< "$URLS"
-          node scripts/indexnow.mjs "${list[@]}"

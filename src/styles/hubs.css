@@ -52,3 +52,6 @@
 .hub-chapters .chapter-time { display: inline-block; min-width: 64px; color: var(--muted); font: 11px var(--mono); }
 .hub-subhead { margin: 22px 0 4px; font-size: 1rem; }
 .hub-note { margin: 0 0 10px; color: var(--muted); }
+.hub-shared { margin-top: 14px; padding-left: 12px; border-left: 2px solid var(--line); max-width: 46rem; }
+.hub-shared > p { color: #c1b8ca; line-height: 1.6; margin: 0 0 8px; }
+.hub-shared > .hub-note { color: var(--muted); }

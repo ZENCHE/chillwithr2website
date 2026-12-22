@@ -62,7 +62,8 @@ const defs:TopicDef[]=[
     // The bare "trading" label is not used: it tagged Ep 08, whose notes never cover social or copy trading.
     rule:{topics:['social trading','copy trading']},
     // Ep 10: "Social trading exposés and Bubblemaps". Ep 12: "The trading competition and traders as athletes".
-    also:{'10':['16:02'],'12':['20:04']},
+    // Ep 18: "A week in a trading competition: staying capital efficient".
+    also:{'10':['16:02'],'12':['20:04'],'18':['3:55']},
     evidence:/social trad|copy trad|traders? (as|are becoming|the new) (athletes|celebrities)|follow(ing)? (a|them|they)|trading competition|aggregated (social )?(trading )?feed/i,
     updated:'2026-12-21'
   },
@@ -77,7 +78,9 @@ const defs:TopicDef[]=[
     ],
     rule:{topics:['Agentic AI','AI agents','AI','AI productivity','AI bubble','Anthropic IPO']},
     // Ep 14: "Building the site with AI", "Jensen's return and an AI bailout". Ep 16: "AI fear on the timeline", "is the AI fear overblown?". Ep 18: "Is AI eating crypto?".
-    also:{'14':['38:38','1:14:35'],'16':['4:35','1:19:20'],'18':['42:29']},
+    // Ep 01: "Bundle fees sent to the AI agent swarm". Ep 02: "Side events: ... KPMG and agentic finance".
+    // Ep 07: "Both wolves, token issuance and off-topic: politics and AI". Ep 19: "Holder rewards and the agentic liquid fund", "Justin's case for a break-even worst case with the agentic liquid fund".
+    also:{'01':['1:06:46'],'02':['46:48'],'07':['1:49:16'],'14':['38:38','1:14:35'],'16':['4:35','1:19:20'],'18':['42:29'],'19':['33:20','1:01:56']},
     evidence:/\bAI\b|agentic|\bagents?\b|Claude|Anthropic|OpenAI/,
     updated:'2026-12-21'
   },
@@ -122,8 +125,10 @@ const defs:TopicDef[]=[
     ],
     rule:{topics:['Creator marketing','Influencer marketing','Web3 marketing','Crypto marketing','Founder-led marketing','Creator partnerships','Creator economy','Attention economy','Careers in crypto']},
     // Ep 17: Galileo Wilson of Wilson Growth, "Working with Whop, and building in public", "Reaching new audiences".
-    also:{'17':['33:41','37:00']},
-    evidence:/marketing|creators?\b|influencer|\bKOL\b|clipp|\bgrowth\b|new audiences|\bbrands?\b|virality|viral|job in crypto|building in public|feed is your resume/i,
+    // Ep 04: "Creator capital markets meet social trading". Ep 11: "pump.fun's rewards and the KOL deals".
+    // Ep 12: "Creators at the conference". Ep 14: "Ansem's coin, the hack claim and creator coin accountability".
+    also:{'04':['15:56'],'11':['34:07'],'12':['25:33'],'14':['7:41'],'17':['33:41','37:00']},
+    evidence:/marketing|creators?\b|influencer|\bKOL\b|campaign budget|clipp|\bgrowth\b|new audiences|\bbrands?\b|virality|viral|job in crypto|building in public|feed is your resume/i,
     updated:'2026-12-21'
   },
   {
@@ -173,8 +178,9 @@ const defs:TopicDef[]=[
       'Tom Wan of Entropy Advisors walked through what the data says about Robinhood Chain, and that1618guy discussed the Elysium mainnet launch and how he tracked Montra on Elysium with data.'
     ],
     rule:{topics:['onchain finance','DeFi yields','onchain credit','stablecoins','onchain data','Elysium']},
+    // Ep 03: "Dashboard: project tokens and the market dump" (the Robinhood Chain dashboard numbers).
     // Ep 09: "AI and security: hacks, audits and DeFi safeguards". Ep 13: "What Katana is, and how perps work", "Why Katana bought its core apps".
-    also:{'09':['1:38:15'],'13':['43:41','54:48']},
+    also:{'03':['13:39'],'09':['1:38:15'],'13':['43:41','54:48']},
     evidence:/DeFi|onchain finance|onchain financial|tranches?|credit|yields?|stablecoins?|onchain data|dashboard|data says|with data|Elysium|Montra|\bperps\b|Katana|core apps|Zona|RWAs?/i,
     updated:'2026-12-21'
   },

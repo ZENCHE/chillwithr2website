@@ -90,10 +90,15 @@ export const latestDate=(...dates:(string|undefined|null)[])=>dates.filter((d):d
  * UK spelling for text that hub pages inherit from episode show notes. Only words with a
  * settled UK form are changed, and the case of the first letter is kept.
  */
-const ukWords:[RegExp,string][]=[[/\btokeniz(e|ed|es|ing|ation|ations)\b/gi,'tokenis$1']];
+const ukWords:[RegExp,string][]=[
+  [/\btokeniz(e|ed|es|ing|ation|ations)\b/gi,'tokenis$1'],
+  [/\bgray (areas?|zones?)\b/gi,'grey $1'],
+  [/\banalog\b/gi,'analogue'],
+  [/\bcenter(s)?\b/gi,'centre$1'],
+];
 export function ukSpelling(s:string){
   let out=s;
-  for(const [re,to] of ukWords) out=out.replace(re,(m,...g)=>{const r=to.replace(/\$(\d)/g,(_,i)=>g[Number(i)-1]);return m[0]===m[0].toUpperCase()?r.charAt(0).toUpperCase()+r.slice(1):r;});
+  for(const [re,to] of ukWords) out=out.replace(re,(m,...g)=>{const r=to.replace(/\$(\d)/g,(_,i)=>{const v=g[Number(i)-1];return typeof v==="string"?v:"";});return m[0]===m[0].toUpperCase()?r.charAt(0).toUpperCase()+r.slice(1):r;});
   return out;
 }
 
@@ -112,4 +117,59 @@ export function partForChapters(parts:{chapters:{seconds:number}[]}[],seconds:nu
 /** Chapters from start (inclusive) to end (exclusive, or the last chapter when omitted). */
 export function chaptersBetween<T extends {seconds:number}>(chapters:T[],start:number,end?:number){
   return chapters.filter(c=>c.seconds>=start&&(end===undefined||c.seconds<end));
+}
+
+/**
+ * Who a sentence of show notes is about. People are the episode's guests and hosts, each with
+ * the names the notes use for them; `group` holds phrases such as "the guests".
+ *   own    the first person named is the subject on their own ("Drew explains SlopCash")
+ *   joint  the sentence opens with several people joined by "and" ("Justin Bebis and Steven
+ *          Vinyl walk through"), so it is shared between them
+ *   group  the first reference is a group phrase ("The guests see")
+ * A person named later in a sentence about someone else ("Steven Vinyl explains ...: Justin
+ * Bebis came up with the idea") is never its subject. null when nobody is named.
+ */
+export interface NotePerson { key:string; names:string[]; }
+export type Speaker={kind:'own';key:string}|{kind:'joint';keys:string[]}|{kind:'group'}|null;
+const GROUP_KEY='\u0000group';
+function mentions(text:string,people:NotePerson[],group:string[]){
+  const found:{key:string;index:number;end:number}[]=[];
+  for(const p of [...people,{key:GROUP_KEY,names:group}]) for(const n of p.names){
+    const re=new RegExp(`(^|[^A-Za-z0-9])(${escape(n)})(?![A-Za-z0-9])`,'gi');
+    for(const m of text.matchAll(re)){
+      // Person names match case sensitively, group phrases at any case ("The guests", "the guests").
+      if(p.key!==GROUP_KEY&&m[2]!==n) continue;
+      const index=m.index!+m[1].length;
+      found.push({key:p.key,index,end:index+m[2].length});
+    }
+  }
+  // Longest match wins where names overlap ("Justin Bebis" over "Justin").
+  found.sort((a,b)=>a.index-b.index||b.end-a.end);
+  return found.filter((f,i)=>!found.slice(0,i).some(g=>f.index<g.end));
+}
+export function speakerOf(text:string,people:NotePerson[],group:string[]=['the guests','both guests']):Speaker{
+  const list=mentions(text,people,group);
+  if(!list.length) return null;
+  if(list[0].key===GROUP_KEY) return {kind:'group'};
+  const keys=[list[0].key];
+  for(let i=1;i<list.length;i++){
+    const gap=text.slice(list[i-1].end,list[i].index);
+    if(list[i].key===GROUP_KEY||!/^(?:,[^.;:]*,)? and $|^, $/.test(gap)) break;
+    if(!keys.includes(list[i].key)) keys.push(list[i].key);
+  }
+  return keys.length>1?{kind:'joint',keys}:{kind:'own',key:keys[0]};
+}
+
+/**
+ * Split a show notes sentence where it moves on to another person as a new subject
+ * ("Drew explains SlopCash, ..., and NFTboi explains Umia's auction"), so each person keeps
+ * only their own clause. A person in an appositive list ("Seven, ..., and Chewie, founder of
+ * ChewieTech, join") is not split off. Each clause keeps the original words, capitalised and
+ * closed with a full stop.
+ */
+export function splitClauses(sentence:string,names:string[]){
+  if(!names.length) return [sentence];
+  const alt=names.map(escape).sort((a,b)=>b.length-a.length).join('|');
+  const parts=sentence.split(new RegExp(`(?:, and |; )(?=(?:${alt}) (?:then |also )?[a-z]+s\\b)`));
+  return parts.map(p=>{const t=capitalise(p.trim());return /[.!?]$/.test(t)?t:`${t}.`;});
 }

@@ -3,7 +3,7 @@ import HubLayout from '../../../layouts/HubLayout.astro';
 import Arrow from '../../../components/Arrow.astro';
 import RecentEpisodes from '../../../components/RecentEpisodes.astro';
 import HubCta from '../../../components/HubCta.astro';
-import { guestProfiles, type GuestProfile } from '../../../lib/guest-pages';
+import { guestProfiles, hasShared, sharedLabel, type GuestProfile } from '../../../lib/guest-pages';
 import { articlesForGuest, guestPageLastmod } from '../../../lib/articles';
 import { guestSchema } from '../../../lib/seo';
 import { portraitFor } from '../../../lib/guest-portraits';
@@ -39,13 +39,26 @@ const guides = articlesForGuest(g.handle);
       <li>
         <span class="hub-meta">EP {a.episode.number} · <time datetime={a.episode.dateTime}>{a.episode.date}</time>{a.parts.length > 0 && ` · ${a.parts.join(', ')}`}</span>
         <h3>{a.page ? <a href={a.page.path}>{a.episode.title}</a> : <a href={a.episode.url} target="_blank" rel="noopener noreferrer">{a.episode.title}</a>}</h3>
-        <p>{a.notes.length ? a.notes.join(' ') : (a.page ? ukSpelling(a.page.description) : a.episode.guests)}</p>
+        {(a.notes.length > 0 || !hasShared(a)) && <p>{a.notes.length ? a.notes.join(' ') : (a.page ? ukSpelling(a.page.description) : a.episode.guests)}</p>}
         {a.takeaways.length > 0 && <ul class="hub-takeaways" aria-label={`Takeaways from ${g.name}`}>{a.takeaways.map((t) => <li>{t}</li>)}</ul>}
         {a.chapters.length > 0 && (
-          <details class="hub-chapters">
-            <summary>{g.name}’s segment: {a.chapters.length} {a.chapters.length === 1 ? 'chapter' : 'chapters'}</summary>
+          <details class="hub-chapters" data-chapters="own">
+            <summary>{a.sharedWith.length ? `${g.name}’s own chapters` : `${g.name}’s segment`}: {a.chapters.length} {a.chapters.length === 1 ? 'chapter' : 'chapters'}</summary>
             <ol>{a.chapters.map((c) => <li><a href={c.href} {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><span class="chapter-time">{c.label}</span> {c.title}</a></li>)}</ol>
           </details>
+        )}
+        {hasShared(a) && (
+          <div class="hub-shared" data-shared>
+            <p class="hub-note">{sharedLabel(a)}</p>
+            {a.sharedNotes.length > 0 && <p>{a.sharedNotes.join(' ')}</p>}
+            {a.sharedTakeaways.length > 0 && <ul class="hub-takeaways" aria-label="Shared takeaways">{a.sharedTakeaways.map((t) => <li>{t}</li>)}</ul>}
+            {a.sharedChapters.length > 0 && (
+              <details class="hub-chapters" data-chapters="shared">
+                <summary>Shared segment: {a.sharedChapters.length} {a.sharedChapters.length === 1 ? 'chapter' : 'chapters'}</summary>
+                <ol>{a.sharedChapters.map((c) => <li><a href={c.href} {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><span class="chapter-time">{c.label}</span> {c.title}</a></li>)}</ol>
+              </details>
+            )}
+          </div>
         )}
       </li>
     ))}</ol>

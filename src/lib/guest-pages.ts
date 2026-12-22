@@ -1,7 +1,7 @@
 import { episodes, guests, hosts, permanentGuests, type Episode } from '../data';
 import { pageDates } from '../site-config';
 import { chapterHref, episodePage, type EpisodePage } from './episode-pages';
-import { capitalise, chaptersBetween, decapitalise, dedupeGuests, guestSlug, handlesIn, hasDash, latestDate, normaliseHandle, sentencesMentioning, toSeconds, ukSpelling } from './hub-utils';
+import { capitalise, chaptersBetween, decapitalise, dedupeGuests, guestAliases, guestSlug, handlesIn, hasDash, latestDate, normaliseHandle, sentencesMentioning, speakerOf, splitClauses, toSeconds, ukSpelling, type NotePerson } from './hub-utils';
 import { plainGuestRole } from './monetization';
 import { topicHubs, topicsForEpisode, type TopicHub } from './topics';
 import { guestSegments } from './guest-segments';
@@ -9,16 +9,33 @@ import { guestSegments } from './guest-segments';
 // One profile page per guest who has actually been on the show. Everything on a profile
 // comes from src/data.ts (name, handle, role, permanent slot) and the verified show notes in
 // src/content/episodes/ep-XX.json. Nothing is written by hand, so no bio can be invented:
-// "notes" are the sentences of an episode summary that mention the guest by name, unchanged
-// apart from UK spelling; "chapters" are the episode chapters from the guest's own segment
-// (src/lib/guest-segments.ts); "takeaways" are the verified takeaways that name the guest.
+// "notes" are the sentences (or, where a sentence moves on to another person, the clauses) of
+// an episode summary whose subject is the guest, unchanged apart from UK spelling; "chapters"
+// are the episode chapters from the guest's own segment (src/lib/guest-segments.ts);
+// "takeaways" are the verified takeaways whose speaker is the guest.
+//
+// Individual and shared material are kept apart. A sentence or takeaway that names the guest
+// only as someone else's collaborator ("Steven Vinyl explains ...: Justin Bebis came up with
+// the idea") is not the guest's. Material credited jointly ("Justin Bebis and Steven Vinyl walk
+// through", "The guests see"), and the chapters of a segment with several guests that the
+// notes do not credit to one of them, go in the shared fields and are labelled as a shared
+// conversation on the page, never as one guest's own words.
 //
 // Topics are attributed per guest, never per episode: a guest is only credited with a topic
 // hub when that hub's evidence pattern matches the guest's own segment, notes or takeaways.
 // The other hubs their episodes belong to are listed separately and labelled as topics from
 // episodes featuring the guest, so nobody is credited with what another speaker covered.
 export interface GuestChapter { seconds:number; label:string; title:string; href:string; }
-export interface GuestAppearance { episode:Episode; page?:EpisodePage; parts:string[]; notes:string[]; chapters:GuestChapter[]; takeaways:string[]; topics:TopicHub[]; }
+export interface GuestAppearance {
+  episode:Episode; page?:EpisodePage; parts:string[];
+  /** Individually credited: the guest is the subject. */
+  notes:string[]; chapters:GuestChapter[]; takeaways:string[];
+  /** Shared conversation: credited jointly, or a shared segment chapter not credited to one guest. */
+  sharedNotes:string[]; sharedChapters:GuestChapter[]; sharedTakeaways:string[];
+  /** Names of the other guests in the guest's shared segment(s), for the neutral label. */
+  sharedWith:string[];
+  topics:TopicHub[];
+}
 export interface GuestProfile {
   name:string; handle:string; slug:string; path:string; role:string; xUrl:string;
   permanent?:{slot:string;topics:string};
@@ -48,18 +65,49 @@ for(const [n,segs] of Object.entries(guestSegments)){
     const chapters=partIndex>=0?page.parts![partIndex].chapters:page.chapters;
     for(const t of [s.start,s.end]) if(t!==undefined&&!chapters.some(c=>c.seconds===toSeconds(t))) fail(`${t} is not a chapter time${s.part?` of ${s.part}`:''}`);
     if(s.end!==undefined&&toSeconds(s.end)<=toSeconds(s.start)) fail(`segment ends before it starts`);
+    const inSegment=chaptersBetween(chapters,toSeconds(s.start),s.end===undefined?undefined:toSeconds(s.end)).map(c=>c.seconds);
+    const owned=new Set<number>();
+    for(const [h,times] of Object.entries(s.own??{})){
+      if(s.guests.length<2) fail(`own chapters only apply to a segment with several guests`);
+      if(!s.guests.some(x=>normaliseHandle(x)===normaliseHandle(h))) fail(`own chapters for @${h}, who is not in the segment`);
+      for(const t of times){
+        if(!inSegment.includes(toSeconds(t))) fail(`${t} (own chapter of @${h}) is not a chapter of the segment`);
+        if(owned.has(toSeconds(t))) fail(`${t} is credited to more than one guest`);
+        owned.add(toSeconds(t));
+      }
+    }
   }
+  const starts=segs.map(s=>`${s.part??''}|${toSeconds(s.start)}`);
+  if(new Set(starts).size!==starts.length) fail('two segments start at the same chapter');
 }
 
-/** Chapters from the guest's own segment of an episode, linked to the replay at that time. */
-function guestChapters(number:string,key:string,page?:EpisodePage):GuestChapter[]|undefined{
-  const seg=guestSegments[number]?.find(s=>s.guests.some(h=>normaliseHandle(h)===key));
-  if(!seg||!page) return undefined;
-  const partIndex=seg.part?(page.parts??[]).findIndex(p=>p.label===seg.part):-1;
-  const chapters=partIndex>=0?page.parts![partIndex].chapters:page.chapters;
-  return chaptersBetween(chapters,toSeconds(seg.start),seg.end===undefined?undefined:toSeconds(seg.end))
-    .map(c=>({seconds:c.seconds,label:c.label,title:ukSpelling(c.title),href:chapterHref(page,c.seconds,partIndex)}));
+/**
+ * Chapters from the guest's segment(s) of an episode, linked to the replay at that time:
+ * own chapters (a segment of their own, or chapters credited to them in a shared segment) and
+ * shared chapters (the rest of a shared segment). Chapters credited to another guest are left out.
+ */
+function guestChapters(number:string,key:string,page?:EpisodePage){
+  const segs=guestSegments[number]?.filter(s=>s.guests.some(h=>normaliseHandle(h)===key))??[];
+  if(!segs.length||!page) return undefined;
+  const own:GuestChapter[]=[], shared:GuestChapter[]=[], sharedWith=new Set<string>();
+  for(const seg of segs){
+    const partIndex=seg.part?(page.parts??[]).findIndex(p=>p.label===seg.part):-1;
+    const chapters=partIndex>=0?page.parts![partIndex].chapters:page.chapters;
+    const ownTimes=new Set<number>(), otherTimes=new Set<number>();
+    for(const [h,times] of Object.entries(seg.own??{})) for(const t of times) (normaliseHandle(h)===key?ownTimes:otherTimes).add(toSeconds(t));
+    const solo=seg.guests.length===1;
+    if(!solo) for(const h of seg.guests) if(normaliseHandle(h)!==key) sharedWith.add(normaliseHandle(h));
+    for(const c of chaptersBetween(chapters,toSeconds(seg.start),seg.end===undefined?undefined:toSeconds(seg.end))){
+      const chapter={seconds:c.seconds,label:c.label,title:ukSpelling(c.title),href:chapterHref(page,c.seconds,partIndex)};
+      if(solo||ownTimes.has(c.seconds)) own.push(chapter);
+      else if(!otherTimes.has(c.seconds)) shared.push(chapter);
+    }
+  }
+  return {own,shared,sharedWith:[...sharedWith]};
 }
+
+const hostPeople:NotePerson[]=hosts.map(h=>({key:normaliseHandle(h.handle),names:guestAliases(h.name)}));
+const nameOf=(key:string)=>guests.find(g=>normaliseHandle(g.handle)===key)?.name??key;
 
 function build():GuestProfile[]{
   const unique=dedupeGuests(guests);
@@ -71,13 +119,36 @@ function build():GuestProfile[]{
       const page=episodePage(e.number);
       const parts=page?.parts?.filter(pt=>pt.guests.some(x=>normaliseHandle(x.handle)===key))??[];
       const texts=[page?.summary??'',...parts.map(pt=>pt.summary)];
-      const notes=[...new Set(texts.flatMap(t=>sentencesMentioning(t,g.name)))].map(ukSpelling);
-      const takeaways=[...new Set([...(page?.takeaways??[]),...parts.flatMap(pt=>pt.takeaways)].filter(t=>sentencesMentioning(t,g.name).length>0))].map(ukSpelling);
-      const chapters=guestChapters(e.number,key,page)??[];
-      // Only the guest's own words on the show count as evidence for a topic.
-      const evidence=[...chapters.map(c=>c.title),...notes,...takeaways].join('\n');
+      // Everyone the notes can name on this episode: its guests and the hosts.
+      const people:NotePerson[]=[...handlesIn(e.guests).filter(h=>!hostHandles.has(h)).map(h=>({key:h,names:guestAliases(nameOf(h))})),...hostPeople];
+      const allNames=people.flatMap(p=>p.names);
+      const seg=guestChapters(e.number,key,page);
+      // "The guests" is only shared with this guest when every guest on the episode (or on
+      // their parts of it) was on air with them; otherwise it is unclear who is meant.
+      const together=new Set([key,...(seg?.sharedWith??[])]);
+      const episodeGuests=(parts.length?parts.flatMap(pt=>pt.guests.map(x=>normaliseHandle(x.handle))):handlesIn(e.guests)).filter(h=>!hostHandles.has(h));
+      const groupIsShared=episodeGuests.length>1&&episodeGuests.every(h=>together.has(h));
+      const classify=(text:string):'own'|'shared'|undefined=>{
+        const who=speakerOf(text,people);
+        if(!who) return undefined;
+        if(who.kind==='own') return who.key===key?'own':undefined;
+        if(who.kind==='joint') return who.keys.includes(key)?'shared':undefined;
+        return groupIsShared?'shared':undefined;
+      };
+      const clauses=[...new Set(texts.flatMap(t=>sentencesMentioning(t,g.name)).flatMap(s=>splitClauses(s,allNames)).filter(c=>sentencesMentioning(c,g.name).length>0))];
+      const notes=clauses.filter(c=>classify(c)==='own').map(ukSpelling);
+      const sharedNotes=clauses.filter(c=>classify(c)==='shared').map(ukSpelling);
+      const allTakeaways=[...new Set([...(page?.takeaways??[]),...parts.flatMap(pt=>pt.takeaways)])];
+      const takeaways=allTakeaways.filter(t=>classify(t)==='own').map(ukSpelling);
+      const sharedTakeaways=allTakeaways.filter(t=>classify(t)==='shared').map(ukSpelling);
+      const chapters=seg?.own??[];
+      const sharedChapters=seg?.shared??[];
+      const sharedWith=(seg?.sharedWith??[]).map(nameOf);
+      // Only what the notes credit to the guest, alone or jointly by name, counts as evidence for
+      // a topic. Shared segment chapters credited to nobody in particular never do.
+      const evidence=[...chapters.map(c=>c.title),...notes,...takeaways,...sharedNotes,...sharedTakeaways].join('\n');
       const topics=topicsForEpisode(e.number).filter(t=>t.evidence.test(evidence));
-      return {episode:e,page,parts:parts.map(pt=>pt.label),notes,chapters,takeaways,topics};
+      return {episode:e,page,parts:parts.map(pt=>pt.label),notes,chapters,takeaways,sharedNotes,sharedChapters,sharedTakeaways,sharedWith,topics};
     });
     // A guest with no episode yet would be a thin page, so it is skipped until they are on air.
     if(!appearances.length) continue;
@@ -109,3 +180,10 @@ export const guestProfiles=build();
 export const guestByHandle=(handle:string)=>guestProfiles.find(g=>normaliseHandle(g.handle)===normaliseHandle(handle));
 export const guestHref=(handle:string)=>guestByHandle(handle)?.path;
 export const guestsLastmod=guestProfiles.map(g=>g.lastmod).sort().at(-1)!;
+
+/** True when an appearance has shared conversation material to show under the neutral label. */
+export const hasShared=(a:GuestAppearance)=>a.sharedNotes.length+a.sharedTakeaways.length+a.sharedChapters.length>0;
+/** Neutral label for shared material: credited to the guests together, not to one speaker. */
+export const sharedLabel=(a:GuestAppearance)=>a.sharedWith.length
+  ?`Shared conversation with ${listJoin(a.sharedWith)}, not credited to one speaker.`
+  :'Shared conversation with the other guests, not credited to one speaker.';

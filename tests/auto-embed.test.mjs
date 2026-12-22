@@ -196,12 +196,12 @@ test('IndexNow drops other hosts and duplicates', () => {
   assert.deepEqual(collectUrls(['https://chillwithr2.com/a/\nhttps://evil.example/x https://chillwithr2.com/a/', 'https://chillwithr2.com.evil/x', 'https://chillwithr2.com/']), ['https://chillwithr2.com/a/', 'https://chillwithr2.com/']);
 });
 
-test('auto-embed.yml passes URLs via env, rebases before push and retries', () => {
+test('auto-embed.yml passes URLs via env to the deploy workflow, rebases before push and retries', () => {
   const wf = readFileSync(join(repo, '.github/workflows/auto-embed.yml'), 'utf8');
   const runLines = wf.split('\n').filter((l) => !/^\s*(URLS|MESSAGE):/.test(l)).join('\n');
   assert.doesNotMatch(runLines, /\$\{\{\s*steps\.embed\.outputs\.(urls|message)\s*\}\}/);
   assert.match(wf, /URLS: \$\{\{ steps\.embed\.outputs\.urls \}\}/);
-  assert.match(wf, /mapfile -t list <<< "\$URLS"/);
+  assert.match(wf, /-f indexnow_urls="\$URLS"/);
   assert.match(wf, /git fetch origin main\n\s+if ! git rebase origin\/main/);
   assert.match(wf, /for attempt in 1 2 3 4 5/);
   assert.match(wf, /fetch-depth: 0/);

@@ -379,8 +379,16 @@ test('F-02 multi guest episodes: guests are only credited with topics from their
   const steven = guestTopicLinks('stevenvinyl', 'guest');
   for (const t of ['mosh', 'token-launches']) assert.ok(steven.includes(t), `Steven discussed ${t}`);
   for (const t of ['macro-and-markets', 'bitcoin-and-quantum']) assert.equal(steven.includes(t), false, `Steven is not credited with ${t}`);
-  const stevenChapters = chapterTitles(html(OUT, 'guests/stevenvinyl'));
-  assert.deepEqual(stevenChapters, ep19.parts.find((p) => p.label === 'Part 2').chapters.map((c) => ukSpelling(c.title)));
+  // Steven joins Part 2 at 1:55 (Justin Bebis joins at 0:00), so nothing before 1:55 is on his page.
+  const part2 = ep19.parts.find((p) => p.label === 'Part 2').chapters;
+  assert.equal(part2.find((c) => toSeconds(c.time) === 0).title, 'Justin Bebis joins the show');
+  assert.equal(part2.find((c) => toSeconds(c.time) === toSeconds('1:55')).title, 'Steven Vinyl joins for his first time on CR2');
+  const stevenPage = html(OUT, 'guests/stevenvinyl');
+  const stevenChapters = chapterTitles(stevenPage);
+  assert.equal(stevenChapters[0], 'Steven Vinyl joins for his first time on CR2');
+  assert.equal(stevenChapters.includes('Justin Bebis joins the show'), false);
+  const after = new Set(part2.filter((c) => toSeconds(c.time) >= toSeconds('1:55')).map((c) => ukSpelling(c.title)));
+  for (const t of stevenChapters) assert.ok(after.has(t), `Steven chapter ${t} is from 1:55 on`);
 
   // CK (Ep 18 Part 1 from 18:37): the quantum and Satoshi discussion is that1618guy in Part 2.
   const ep18 = epJson('18');
@@ -396,6 +404,82 @@ test('F-02 multi guest episodes: guests are only credited with topics from their
   // The same split holds in the markdown endpoint.
   const md = read(OUT, 'guests/captaincketh/index.md');
   assert.equal(md.split('## Topics CK discussed')[1].split('##')[0].includes('bitcoin-and-quantum'), false);
+});
+
+// Own and shared chapter lists, own and shared takeaways of a guest page (HTML), and the same
+// sections of its Markdown endpoint.
+const chapterList = (page, kind) => { const m = page.match(new RegExp(`<details class="hub-chapters" data-chapters="${kind}">([\\s\\S]*?)</details>`, 'g')) ?? []; return m.flatMap((b) => chapterTitles(b)); };
+const takeawayList = (page, label) => { const m = page.match(new RegExp(`<ul class="hub-takeaways" aria-label="${label}">([\\s\\S]*?)</ul>`, 'g')) ?? []; return m.flatMap((b) => [...b.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((x) => decode(x[1]))); };
+const mdList = (md, heading) => md.split('\n' + heading + '\n\n').slice(1).flatMap((b) => b.split('\n\n')[0].split('\n').filter((l) => l.startsWith('- ')).map((l) => l.replace(/^- (\[[^\]]+\]\([^)]+\) )?/, '')));
+
+test('F-02 shared segments: Drew and NFTboi only get what the Ep 09 notes credit to each of them', () => {
+  const ep9 = epJson('09');
+  assert.match(ep9.summary, /Drew explains SlopCash[\s\S]*NFTboi explains how Umia runs its token auction and uses decision markets/);
+  const drew = html(OUT, 'guests/mil-itia'), nft = html(OUT, 'guests/nftboi');
+  const drewMd = read(OUT, 'guests/mil-itia/index.md'), nftMd = read(OUT, 'guests/nftboi/index.md');
+  const drewOwn = ['What SlopCash is: paying for merged code', 'Agents, sloperators and private security findings'];
+  const nftOwn = ['Auction day: why launch through Umia', 'Token-only ventures and the full-stack launch', 'Disclosure and investor information in crypto', 'How the early bid and public auction work', 'Decision markets explained'];
+  for (const [page, md, own, other, name] of [[drew, drewMd, drewOwn, nftOwn, 'Drew'], [nft, nftMd, nftOwn, drewOwn, 'NFTboi']]) {
+    assert.deepEqual(chapterList(page, 'own'), own, `${name} own chapters (HTML)`);
+    assert.deepEqual(mdList(md, `${name}'s own chapters:`), own, `${name} own chapters (Markdown)`);
+    // The other guest's chapters are not on this page at all, in any list.
+    for (const t of other) { assert.equal(chapterTitles(page).includes(t), false, `${name} page lists ${t}`); assert.equal(md.includes(t), false, `${name} md lists ${t}`); }
+    // The joining chapter is shared, under the neutral label.
+    assert.deepEqual(chapterList(page, 'shared'), ['Drew and NFTboi join']);
+    assert.match(page, /Shared conversation with (NFTboi|Drew), not credited to one speaker\./);
+    assert.match(md, /Shared conversation with (NFTboi|Drew), not credited to one speaker\.\n\nShared segment:\n\n- \[23:30\]/);
+  }
+  // Notes: each keeps only their own clause of the shared summary sentence.
+  assert.match(drewMd, /\nDrew explains SlopCash, which attaches budgets to code repositories and pays only for contributions that get merged\.\n/);
+  assert.equal(drewMd.includes('Umia'), false, 'nothing about Umia on Drew');
+  // Visible copy only: the episode's own JSON-LD node (shared by every guest of Ep 09) still describes the whole episode.
+  const shown = (page) => decode(page.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' '));
+  assert.equal(shown(drew).includes('Umia'), false);
+  assert.match(nftMd, /\nNFTboi explains how Umia runs its token auction and uses decision markets so holders can price major changes\.\n/);
+  assert.equal(nftMd.includes('SlopCash'), false, 'nothing about SlopCash on NFTboi');
+  assert.equal(shown(nft).includes('SlopCash'), false);
+  // Takeaways: Drew's SlopCash takeaway and NFTboi's Umia takeaway, never the other way round.
+  assert.deepEqual(takeawayList(drew, 'Takeaways from Drew').map((t) => t.slice(0, 20)), ['SlopCash lets a proj']);
+  assert.deepEqual(takeawayList(nft, 'Takeaways from NFTboi').map((t) => t.slice(0, 20)), ['NFTboi describes Umi']);
+  // Topics: no token launches for Drew, no security for NFTboi.
+  assert.equal(guestTopicLinks('mil-itia', 'guest').includes('token-launches'), false, 'Drew is not credited with token launches');
+  assert.ok(guestTopicLinks('mil-itia', 'guest').includes('security-and-investigations'), 'Drew: private security findings');
+  assert.equal(guestTopicLinks('nftboi', 'guest').includes('security-and-investigations'), false, 'NFTboi is not credited with security');
+  assert.ok(guestTopicLinks('nftboi', 'guest').includes('token-launches'), 'NFTboi: the Umia token auction');
+  assert.equal(drewMd.split("## Topics Drew discussed")[1].split('##')[0].includes('token-launches'), false);
+  assert.equal(nftMd.split("## Topics NFTboi discussed")[1].split('##')[0].includes('security-and-investigations'), false);
+});
+
+test('F-02 Ep 19: Justin Bebis never gets Steven Vinyl\'s takeaway, and each keeps their own chapters', () => {
+  const part2 = epJson('19').parts.find((p) => p.label === 'Part 2');
+  const stevenTakeaway = part2.takeaways.find((t) => t.startsWith('Steven Vinyl explains'));
+  assert.ok(stevenTakeaway.includes('Justin Bebis came up with the idea'), 'the takeaway names Justin, but Steven is the speaker');
+  const justin = html(OUT, 'guests/justinbebis'), steven = html(OUT, 'guests/stevenvinyl');
+  const justinMd = read(OUT, 'guests/justinbebis/index.md'), stevenMd = read(OUT, 'guests/stevenvinyl/index.md');
+  // Not on Justin's page anywhere, HTML or Markdown; on Steven's as his own takeaway.
+  assert.equal(decode(justin).includes(stevenTakeaway), false);
+  assert.equal(justinMd.includes(stevenTakeaway), false);
+  assert.equal(takeawayList(justin, 'Takeaways from Justin Bebis').some((t) => /^Steven Vinyl/.test(t)), false);
+  assert.ok(takeawayList(steven, 'Takeaways from Steven Vinyl').includes(stevenTakeaway));
+  assert.ok(mdList(stevenMd, 'Takeaways from Steven Vinyl:').includes(stevenTakeaway));
+  assert.equal(mdList(justinMd, 'Takeaways from Justin Bebis:').some((t) => t.startsWith('Steven Vinyl')), false);
+  // Steven only has Justin's takeaways nowhere either.
+  for (const t of part2.takeaways.filter((x) => /^Justin/.test(x))) { assert.equal(decode(steven).includes(t), false); assert.equal(stevenMd.includes(t), false); }
+  // Chapters: Justin's arrival is his, Steven's arrival and the launch video are Steven's.
+  assert.deepEqual(chapterList(steven, 'own'), ['Steven Vinyl joins for his first time on CR2', 'How the Mosh launch video was made']);
+  assert.deepEqual(mdList(stevenMd, "Steven Vinyl's own chapters:"), ['Steven Vinyl joins for his first time on CR2', 'How the Mosh launch video was made']);
+  const justinOwn = chapterList(justin, 'own');
+  assert.ok(justinOwn.includes('Justin Bebis joins the show'));
+  assert.ok(justinOwn.includes("Justin's case for a break-even worst case with the agentic liquid fund"));
+  for (const t of ['Steven Vinyl joins for his first time on CR2', 'How the Mosh launch video was made']) assert.equal(chapterTitles(justin).includes(t), false, `Justin page lists ${t}`);
+  for (const t of justinOwn.filter((t) => t !== 'Justin Bebis joins the show' && /Justin|rug risk|launch curve/i.test(t))) assert.equal(chapterTitles(steven).includes(t), false);
+  // The rest of Part 2 is a shared conversation on both pages, labelled neutrally.
+  for (const [page, md, other] of [[justin, justinMd, 'Steven Vinyl'], [steven, stevenMd, 'Justin Bebis']]) {
+    assert.ok(chapterList(page, 'shared').includes('Wrapping up with Justin Bebis and Steven Vinyl'));
+    assert.match(page, new RegExp(`Shared conversation with ${other}, not credited to one speaker\\.`));
+    assert.match(md, new RegExp(`Shared conversation with ${other}, not credited to one speaker\\.`));
+    assert.ok(mdList(md, 'Shared segment:').includes('Wrapping up with Justin Bebis and Steven Vinyl'));
+  }
 });
 
 test('F-05 guest profiles carry their own chapters and takeaways where the show notes have them', () => {
@@ -414,27 +498,73 @@ test('F-05 guest profiles carry their own chapters and takeaways where the show 
   }
 });
 
+test('F-05 Seven and Chewie get distinct, source grounded contributions plus clearly labelled shared material', () => {
+  const ep20 = epJson('20');
+  for (const t of ["Who are Seven and Chewie? Chewie's story", 'Seven: from agency founder to CoConnect', 'How Seven would spend a small campaign budget']) assert.ok(ep20.chapters.some((c) => c.title === t), t);
+  const seven = html(OUT, 'guests/sevenonchain'), chewie = html(OUT, 'guests/chewie-xo');
+  const sevenMd = read(OUT, 'guests/sevenonchain/index.md'), chewieMd = read(OUT, 'guests/chewie-xo/index.md');
+  const sevenOwn = ['Seven: from agency founder to CoConnect', 'How Seven would spend a small campaign budget'];
+  const chewieOwn = ["Who are Seven and Chewie? Chewie's story"];
+  assert.deepEqual(chapterList(seven, 'own'), sevenOwn);
+  assert.deepEqual(chapterList(chewie, 'own'), chewieOwn);
+  assert.deepEqual(mdList(sevenMd, "Seven's own chapters:"), sevenOwn);
+  assert.deepEqual(mdList(chewieMd, "Chewie's own chapters:"), chewieOwn);
+  for (const t of sevenOwn) { assert.equal(chapterTitles(chewie).includes(t), false); assert.equal(chewieMd.includes(t), false); }
+  for (const t of chewieOwn) { assert.equal(chapterTitles(seven).includes(t), false); assert.equal(sevenMd.includes(t), false); }
+  assert.notDeepEqual(chapterTitles(seven), chapterTitles(chewie), 'the two profiles no longer list the same chapters');
+  // Shared episode material is kept, under the neutral label, on both pages.
+  for (const [page, md, other] of [[seven, sevenMd, 'Chewie'], [chewie, chewieMd, 'Seven']]) {
+    assert.match(page, new RegExp(`Shared conversation with ${other}, not credited to one speaker\\.`));
+    assert.match(md, new RegExp(`Shared conversation with ${other}, not credited to one speaker\\.`));
+    const shared = chapterList(page, 'shared');
+    for (const t of ['Seven and Chewie join the show', 'Running a team of AI agents as the orchestrator', 'Wrapping up with Seven and Chewie']) assert.ok(shared.includes(t), t);
+    assert.deepEqual(mdList(md, 'Shared segment:'), shared);
+    assert.deepEqual(takeawayList(page, 'Shared takeaways'), ['The guests see the quantum threat to Bitcoin as a long-term risk, not an immediate one.']);
+    assert.match(md, /Shared takeaways:\n\n- The guests see the quantum threat/);
+    assert.equal(takeawayList(page, `Takeaways from ${other === 'Chewie' ? 'Seven' : 'Chewie'}`).length, 0, 'no takeaway is credited to one of them alone');
+  }
+  // No invented biography: every chapter on either page is a real Ep 20 chapter.
+  const real = new Set(ep20.chapters.map((c) => c.title));
+  for (const t of [...chapterTitles(seven), ...chapterTitles(chewie)]) assert.ok(real.has(t), t);
+  // Topics follow the individual evidence: the campaign budget chapter is Seven's.
+  assert.ok(guestTopicLinks('sevenonchain', 'guest').includes('crypto-marketing'));
+  assert.equal(guestTopicLinks('chewie-xo', 'guest').includes('crypto-marketing'), false);
+});
+
 // Membership established by reading each episode's summary, takeaways and chapter titles,
 // independently of the matching rules in src/lib/topics.ts.
 const HUB_MEMBERS = {
   'robinhood-chain': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '16', '17'],
   'tokenised-stocks': ['02', '04', '06', '12', '13', '16'],
-  'social-trading': ['02', '03', '04', '05', '06', '07', '10', '11', '12', '17'],
-  'ai-and-agents': ['05', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '20', '21'],
+  'social-trading': ['02', '03', '04', '05', '06', '07', '10', '11', '12', '17', '18'],
+  'ai-and-agents': ['01', '02', '05', '07', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21'],
   'macro-and-markets': ['03', '08', '10', '11', '12', '14', '16', '17', '18', '19', '20', '21'],
   'token-launches': ['01', '02', '03', '05', '07', '09', '12', '13', '14', '15', '16', '17', '19', '21'],
-  'crypto-marketing': ['16', '17', '18', '19', '20', '21'],
+  'crypto-marketing': ['04', '11', '12', '14', '16', '17', '18', '19', '20', '21'],
   'young-crypto-voices': ['13', '15', '16', '17', '18', '21'],
   'mosh': ['01', '03', '05', '08', '09', '11', '13', '15', '17', '19', '21'],
   'bitcoin-and-quantum': ['03', '06', '12', '13', '14', '16', '17', '18', '19', '20', '21'],
-  'defi-and-onchain-finance': ['01', '04', '06', '09', '10', '12', '13', '16'],
+  'defi-and-onchain-finance': ['01', '03', '04', '06', '09', '10', '12', '13', '16'],
   'security-and-investigations': ['02', '03', '07', '08', '09', '10', '11', '12', '14', '15', '16', '17', '20'],
 };
 // Coverage the audit found missing, each with the chapter that shows it.
 const AUDIT_CASES = [
   ['robinhood-chain', '16', /Robinhood Chain/], ['token-launches', '05', /launchpads|bundle/i],
   ['ai-and-agents', '14', /\bAI\b/], ['ai-and-agents', '16', /\bAI\b/],
+  // Re-audit 1.
+  ['ai-and-agents', '01', /AI agent swarm/], ['crypto-marketing', '12', /^Creators at the conference$/],
+  // Fix round 2 sweep of every hub against every chapter.
+  ['ai-and-agents', '02', /agentic finance/], ['ai-and-agents', '07', /\bAI\b/], ['ai-and-agents', '19', /agentic liquid fund/],
+  ['social-trading', '18', /trading competition/], ['crypto-marketing', '04', /Creator capital markets/],
+  ['crypto-marketing', '11', /\bKOL\b/], ['crypto-marketing', '14', /creator coin/], ['defi-and-onchain-finance', '03', /Dashboard/],
 ];
+// Chapters a hub's evidence pattern matches that were reviewed and are not coverage of the theme.
+const REVIEWED_NOT_MEMBERS = {
+  'robinhood-chain': { '19': 'a Robinhood app listing and Mosh expansion, not the chain', '21': 'Robinhood the company turning growth into revenue' },
+  'crypto-marketing': { '07': 'growth of Robinhood Chain on the Q3 call, not marketing' },
+  'defi-and-onchain-finance': { '19': 'stablecoin inflows as a market signal (macro), the Mosh app dashboard, token fee yield', '20': 'stablecoin flows as a market signal (macro)' },
+  'security-and-investigations': { '04': 'winning the hackathon, not a hack' },
+};
 
 test('F-03 topic hubs list every episode with documented coverage, and no other', () => {
   assert.deepEqual(topicDirs().sort(), Object.keys(HUB_MEMBERS).sort());
@@ -456,7 +586,35 @@ test('F-03 topic hubs list every episode with documented coverage, and no other'
   assert.equal(HUB_MEMBERS['social-trading'].includes('08'), false);
 });
 
-test('F-07 UK English: en_GB locale, programme, and tokenised in hub copy', () => {
+test('F-03 Ep 01 is an AI hub episode and Ep 12 a creators hub episode in HTML, JSON-LD, Markdown and episode links', () => {
+  for (const [slug, n] of [['ai-and-agents', '01'], ['crypto-marketing', '12']]) {
+    const path = `/episodes/${episodePath(n)}/`;
+    const page = html(OUT, `topics/${slug}`);
+    assert.match(page, new RegExp(`<ol class="hub-episodes">[\\s\\S]*href="${path}"[\\s\\S]*</ol>`), `${slug} HTML list has Ep ${n}`);
+    assert.ok(ofType(page, 'ItemList')[0].itemListElement.some((i) => i.url === `${SITE}${path}`), `${slug} ItemList has Ep ${n}`);
+    assert.ok(read(OUT, `topics/${slug}/index.md`).includes(`${SITE}${path}`), `${slug} Markdown has Ep ${n}`);
+    assert.ok(hrefs(html(OUT, `episodes/${episodePath(n)}`)).has(`/topics/${slug}/`), `Ep ${n} links back to ${slug}`);
+    assert.ok(read(OUT, `episodes/${episodePath(n)}/index.md`).includes(`/topics/${slug}/`), `Ep ${n} Markdown links ${slug}`);
+  }
+});
+
+test('F-03 sweep: every chapter a hub pattern matches is a member or a reviewed exclusion', () => {
+  const src = read(repo, 'src/lib/topics.ts');
+  const slugs = [...src.matchAll(/slug:'([^']+)'/g)].map((m) => m[1]);
+  const patterns = [...src.matchAll(/evidence:(\/.*\/[a-z]*),?\n/g)].map((m) => new Function(`return ${m[1]}`)());
+  assert.equal(patterns.length, slugs.length);
+  const files = readdirSync(join(repo, 'src/content/episodes')).filter((f) => /^ep-\d{2}\.json$/.test(f));
+  slugs.forEach((slug, i) => {
+    for (const f of files) {
+      const n = f.slice(3, 5); const e = epJson(n);
+      const hit = [...(e.chapters ?? []), ...(e.parts ?? []).flatMap((p) => p.chapters)].find((c) => patterns[i].test(c.title));
+      if (!hit || HUB_MEMBERS[slug].includes(n)) continue;
+      assert.ok(REVIEWED_NOT_MEMBERS[slug]?.[n], `${slug}: Ep ${n} chapter "${hit.title}" is neither a member nor a reviewed exclusion`);
+    }
+  });
+});
+
+test('F-07 UK English: en_GB locale, programme, and UK spelling across hubs, episodes, archive, llms files and JSON-LD', () => {
   for (const p of ['index.html', 'episodes/index.html', 'topics/index.html', 'guests/giantherios/index.html', 'topics/robinhood-chain/index.html']) {
     const page = read(OUT, p);
     assert.match(page, /<meta property="og:locale" content="en_GB"/, p);
@@ -465,6 +623,41 @@ test('F-07 UK English: en_GB locale, programme, and tokenised in hub copy', () =
   }
   const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]);
   for (const dir of ['guests', 'topics']) for (const f of walk(join(OUT, dir))) assert.doesNotMatch(readFileSync(f, 'utf8'), /tokeniz/i, f);
+  // Every episode page and Markdown endpoint, the archive, llms.txt and llms-full.txt, and every
+  // structured description, use the same UK spelling (URLs and names are left alone).
+  const US = /\btokeniz(e|ed|es|ing|ation|ations)\b|\bgray (areas?|zones?)\b|\banalog\b|\bcenters?\b/i;
+  const visible = (page) => page.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
+  const metas = (page) => [...page.matchAll(/<meta[^>]+content="([^"]*)"/g)].map((m) => m[1]).join(' ');
+  const files = [...walk(join(OUT, 'episodes')).filter((f) => /\.(html|md)$/.test(f)), join(OUT, 'llms.txt'), join(OUT, 'llms-full.txt'), join(OUT, 'index.html'), join(OUT, 'partners/index.md')];
+  assert.ok(files.filter((f) => f.endsWith('.md')).length >= 21, 'episode Markdown endpoints scanned');
+  for (const f of files) {
+    const text = readFileSync(f, 'utf8');
+    const prose = f.endsWith('.html') ? decode(visible(text) + ' ' + metas(text)) : text;
+    assert.doesNotMatch(prose, US, f);
+    assert.doesNotMatch(prose, DASH, f);
+  }
+  // Every JSON-LD description on every page of the build: WebPage, VideoObject, PodcastEpisode and the rest.
+  const htmlFiles = walk(OUT).filter((f) => f.endsWith('.html'));
+  let descriptions = 0;
+  for (const f of htmlFiles) {
+    for (const m of readFileSync(f, 'utf8').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      const stack = [JSON.parse(m[1])];
+      while (stack.length) {
+        const v = stack.pop();
+        if (Array.isArray(v)) stack.push(...v);
+        else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) {
+          if (typeof x === 'string' && /^(description|name|headline|abstract|text)$/.test(k)) { descriptions += 1; assert.doesNotMatch(x, US, `${f} ${k}`); }
+          else stack.push(x);
+        }
+      }
+    }
+  }
+  assert.ok(descriptions > 500, `scanned ${descriptions} structured strings`);
+  for (const n of ['02', '04', '16']) {
+    const page = html(OUT, `episodes/${episodePath(n)}`);
+    for (const node of nodes(page).filter((x) => ['WebPage', 'VideoObject', 'PodcastEpisode'].includes(x['@type']))) assert.doesNotMatch(node.description ?? '', /tokeniz/i, `Ep ${n} ${node['@type']}`);
+  }
+  assert.match(read(OUT, 'episodes/index.html'), /Tokenised stocks|tokenised stocks/);
   const graphText = JSON.stringify(jsonld(html(OUT, 'guests/giantherios')));
   assert.match(graphText, /"inLanguage":"en-GB"/);
   assert.doesNotMatch(graphText, /"inLanguage":"en"[,}]/);
