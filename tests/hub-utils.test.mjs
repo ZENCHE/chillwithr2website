@@ -145,6 +145,8 @@ test('F-07 ukSpelling covers the inherited US forms and leaves everything else a
   assert.equal(ukSpelling('Tokenized stocks and tokenization'), 'Tokenised stocks and tokenisation');
   assert.equal(ukSpelling('the legal gray area'), 'the legal grey area');
   assert.equal(ukSpelling('an analog world, at the center'), 'an analogue world, at the centre');
+  assert.equal(ukSpelling('Bitcoin washout analogs'), 'Bitcoin washout analogues');
+  assert.equal(ukSpelling('Analogs of 2022'), 'Analogues of 2022');
   assert.equal(ukSpelling('https://chillwithr2.com/episodes/ep-04-onchain-financial-rails/'), 'https://chillwithr2.com/episodes/ep-04-onchain-financial-rails/');
   assert.equal(ukSpelling(ukSpelling('tokenized')), 'tokenised');
 });

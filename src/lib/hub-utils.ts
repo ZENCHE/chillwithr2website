@@ -93,7 +93,7 @@ export const latestDate=(...dates:(string|undefined|null)[])=>dates.filter((d):d
 const ukWords:[RegExp,string][]=[
   [/\btokeniz(e|ed|es|ing|ation|ations)\b/gi,'tokenis$1'],
   [/\bgray (areas?|zones?)\b/gi,'grey $1'],
-  [/\banalog\b/gi,'analogue'],
+  [/\banalog(s)?\b/gi,'analogue$1'],
   [/\bcenter(s)?\b/gi,'centre$1'],
 ];
 export function ukSpelling(s:string){

@@ -254,7 +254,9 @@ test('AC-4 sitemap lists every guest and topic page with a real lastmod, and no 
   assert.match(read(OUT, 'robots.txt'), /Sitemap: https:\/\/chillwithr2\.com\/sitemap\.xml/);
 });
 
-test('AC-4 internal links: episodes to guests and topics, home and archive to hubs and Ep 16 to 21', () => {
+test('AC-4 internal links: episodes to guests and topics, home and archive to hubs and the six latest episodes', () => {
+  // The recent episodes strip shows the six latest shows, so this moves on as episodes are added.
+  const latestSix = episodes.map((e) => e.number).sort((a, b) => Number(b) - Number(a)).slice(0, 6);
   for (const e of episodes) {
     const dir = episodePath(e.number); if (!dir) continue;
     const links = hrefs(html(OUT, `episodes/${dir}`));
@@ -264,12 +266,12 @@ test('AC-4 internal links: episodes to guests and topics, home and archive to hu
   }
   const home = hrefs(read(OUT, 'index.html'));
   for (const l of ['/episodes/', '/guests/', '/topics/', '/book/', '/partners/']) assert.ok(home.has(l), `home links ${l}`);
-  for (const n of ['16', '17', '18', '19', '20', '21']) assert.ok(home.has(`/episodes/${episodePath(n)}/`), `home links Ep ${n}`);
+  for (const n of latestSix) assert.ok(home.has(`/episodes/${episodePath(n)}/`), `home links Ep ${n}`);
   const archive = hrefs(read(OUT, 'episodes/index.html'));
   assert.ok(archive.has('/topics/') && archive.has('/guests/'));
   for (const p of ['guests/index.html', 'topics/index.html', `topics/${topicDirs()[0]}/index.html`, 'guests/justinbebis/index.html']) {
     const l = hrefs(read(OUT, p));
-    for (const n of ['16', '17', '18', '19', '20', '21']) assert.ok(l.has(`/episodes/${episodePath(n)}/`), `${p} links Ep ${n}`);
+    for (const n of latestSix) assert.ok(l.has(`/episodes/${episodePath(n)}/`), `${p} links Ep ${n}`);
   }
 });
 
@@ -547,6 +549,8 @@ const GUEST_TOPICS = {
   'giantherios': ['token-launches', 'crypto-marketing', 'young-crypto-voices', 'bitcoin-and-quantum'],
   'honey8bb': ['social-trading'],
   'horkays': ['social-trading'],
+  // Ep 22 Part 1 own chapters: "AI cyber threats" (2:34), "Creator monetisation" (28:24), quantum and Satoshi's wallet (2:34, 5:45).
+  'julianstafford': ['ai-and-agents', 'crypto-marketing', 'young-crypto-voices', 'bitcoin-and-quantum'],
   'justinbebis': ['robinhood-chain', 'ai-and-agents', 'macro-and-markets', 'token-launches', 'crypto-marketing', 'mosh', 'bitcoin-and-quantum', 'defi-and-onchain-finance', 'security-and-investigations'],
   'marcellovtv': ['social-trading'],
   'mfisher10x': ['tokenised-stocks', 'ai-and-agents', 'young-crypto-voices', 'defi-and-onchain-finance'],
@@ -692,13 +696,13 @@ const HUB_MEMBERS = {
   'robinhood-chain': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '16', '17'],
   'tokenised-stocks': ['02', '04', '06', '12', '13', '16'],
   'social-trading': ['02', '03', '04', '05', '06', '07', '10', '11', '12', '17', '18'],
-  'ai-and-agents': ['01', '02', '05', '07', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21'],
-  'macro-and-markets': ['03', '08', '10', '11', '12', '14', '15', '16', '17', '18', '19', '20', '21'],
+  'ai-and-agents': ['01', '02', '05', '07', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22'],
+  'macro-and-markets': ['03', '08', '10', '11', '12', '14', '15', '16', '17', '18', '19', '20', '21', '22'],
   'token-launches': ['01', '02', '03', '05', '07', '09', '12', '13', '14', '15', '16', '17', '19', '21'],
-  'crypto-marketing': ['04', '11', '12', '14', '16', '17', '18', '19', '20', '21'],
-  'young-crypto-voices': ['13', '15', '16', '17', '18', '21'],
+  'crypto-marketing': ['04', '11', '12', '14', '16', '17', '18', '19', '20', '21', '22'],
+  'young-crypto-voices': ['13', '15', '16', '17', '18', '21', '22'],
   'mosh': ['01', '03', '05', '08', '09', '11', '13', '15', '17', '19', '21'],
-  'bitcoin-and-quantum': ['03', '06', '12', '13', '14', '16', '17', '18', '19', '20', '21'],
+  'bitcoin-and-quantum': ['03', '06', '12', '13', '14', '16', '17', '18', '19', '20', '21', '22'],
   'defi-and-onchain-finance': ['01', '03', '04', '06', '09', '10', '12', '13', '16'],
   'security-and-investigations': ['02', '03', '07', '08', '09', '10', '11', '12', '14', '15', '16', '17', '20'],
 };
@@ -717,10 +721,11 @@ const AUDIT_CASES = [
 ];
 // Chapters a hub's evidence pattern matches that were reviewed and are not coverage of the theme.
 const REVIEWED_NOT_MEMBERS = {
-  'robinhood-chain': { '19': 'a Robinhood app listing and Mosh expansion, not the chain', '21': 'Robinhood the company turning growth into revenue' },
+  'robinhood-chain': { '19': 'a Robinhood app listing and Mosh expansion, not the chain', '21': 'Robinhood the company turning growth into revenue', '22': 'a 2027 outlook mention inside the wrap-up chapter; the summary, takeaways and topics do not cover the chain' },
+  'token-launches': { '22': 'exchange listings in the wrap-up chapter, not token launches or launchpads' },
   'crypto-marketing': { '07': 'growth of Robinhood Chain on the Q3 call, not marketing' },
   'defi-and-onchain-finance': { '19': 'stablecoin inflows as a market signal (macro), the Mosh app dashboard, token fee yield', '20': 'stablecoin flows as a market signal (macro)' },
-  'security-and-investigations': { '04': 'winning the hackathon, not a hack' },
+  'security-and-investigations': { '04': 'winning the hackathon, not a hack', '22': 'cybersecurity in passing within AI adoption, not crypto security or onchain investigations' },
 };
 
 test('F-03 topic hubs list every episode with documented coverage, and no other', () => {
@@ -789,10 +794,10 @@ test('F-07 UK English: en_GB locale, programme, and UK spelling across hubs, epi
   for (const dir of ['guests', 'topics']) for (const f of walk(join(OUT, dir))) assert.doesNotMatch(readFileSync(f, 'utf8'), /tokeniz/i, f);
   // Every episode page and Markdown endpoint, the archive, llms.txt and llms-full.txt, and every
   // structured description, use the same UK spelling (URLs and names are left alone).
-  const US = /\btokeniz(e|ed|es|ing|ation|ations)\b|\bgray (areas?|zones?)\b|\banalog\b|\bcenters?\b/i;
+  const US = /\btokeniz(e|ed|es|ing|ation|ations)\b|\bgray (areas?|zones?)\b|\banalogs?\b|\bcenters?\b/i;
   const visible = (page) => page.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
   const metas = (page) => [...page.matchAll(/<meta[^>]+content="([^"]*)"/g)].map((m) => m[1]).join(' ');
-  const files = [...walk(join(OUT, 'episodes')).filter((f) => /\.(html|md)$/.test(f)), join(OUT, 'llms.txt'), join(OUT, 'llms-full.txt'), join(OUT, 'index.html'), join(OUT, 'partners/index.md')];
+  const files = [...walk(join(OUT, 'episodes')).filter((f) => /\.(html|md)$/.test(f)), join(OUT, 'llms.txt'), join(OUT, 'llms-full.txt'), join(OUT, 'index.html'), join(OUT, 'partners/index.md'), join(OUT, 'sitemap-videos.xml')];
   assert.ok(files.filter((f) => f.endsWith('.md')).length >= 21, 'episode Markdown endpoints scanned');
   for (const f of files) {
     const text = readFileSync(f, 'utf8');
