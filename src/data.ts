@@ -12,6 +12,15 @@ export interface Episode {
 // Each entry is grounded in an announcement or replay on @chillwithr2.
 export const episodes: Episode[] = [
   {
+    number: '22',
+    title: 'Is speculation over?',
+    guests: '@julianstafford · @that1618guy',
+    date: '22 DEC 2026',
+    dateTime: '2026-12-22',
+    url: 'https://x.com/i/broadcasts/2qVagvMQvbaWEA',
+    accent: 'pink'
+  },
+  {
     number: '21',
     title: 'Is your feed your resume?',
     guests: '@GianTheRios · @justinbebis',
@@ -237,7 +246,8 @@ export const guests = [
   { name: 'Steven Vinyl', handle: 'StevenVinyl', role: 'Head of Ecosystem, Mosh' },
   { name: 'Seven', handle: 'sevenonchain', role: 'Co-founder and CEO, CoConnect' },
   { name: 'Chewie', handle: 'Chewie_xo', role: 'Founder, ChewieTech · AI consultant and strategist' },
-  { name: 'Ruto', handle: 'GianTheRios', role: 'Crypto marketer and growth lead · previously at Polygon' }
+  { name: 'Ruto', handle: 'GianTheRios', role: 'Crypto marketer and growth lead · previously at Polygon' },
+  { name: 'Julian Stafford', handle: 'julianstafford', role: 'Co-founder, Surgence' }
 ];
 // Four public communities only. Do not add MHH Colony.
 export const communities = [

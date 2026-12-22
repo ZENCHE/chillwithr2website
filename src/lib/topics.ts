@@ -80,7 +80,8 @@ const defs:TopicDef[]=[
     // Ep 14: "Building the site with AI", "Jensen's return and an AI bailout". Ep 16: "AI fear on the timeline", "is the AI fear overblown?". Ep 18: "Is AI eating crypto?".
     // Ep 01: "Bundle fees sent to the AI agent swarm". Ep 02: "Side events: ... KPMG and agentic finance".
     // Ep 07: "Both wolves, token issuance and off-topic: politics and AI". Ep 19: "Holder rewards and the agentic liquid fund", "Justin's case for a break-even worst case with the agentic liquid fund".
-    also:{'01':['1:06:46'],'02':['46:48'],'07':['1:49:16'],'14':['38:38','1:14:35'],'16':['4:35','1:19:20'],'18':['42:29'],'19':['33:20','1:01:56']},
+    // Ep 22 Part 2: "Consumer AI stickiness and how AI agents are reshaping jobs", "AI taxes, corporate margins and what capitalism looks like next".
+    also:{'01':['1:06:46'],'02':['46:48'],'07':['1:49:16'],'14':['38:38','1:14:35'],'16':['4:35','1:19:20'],'18':['42:29'],'19':['33:20','1:01:56'],'22':['4:13','8:41']},
     evidence:/\bAI\b|agentic|\bagents?\b|Claude|Anthropic|OpenAI/,
     updated:'2026-12-21'
   },
@@ -94,7 +95,8 @@ const defs:TopicDef[]=[
     ],
     rule:{topics:['macro','Macro and charts','Markets','Fed and CPI','tariffs','Nvidia','Stablecoin inflows']},
     // Ep 08: "How he sees the rest of Q4". Ep 11: "the week's market mood", "Volatility". Ep 15: "Ola's market view: bearish now, bullish on what comes next", "AI and crypto fighting over the same dollar, and has the bubble popped?" (verified topic "AI bubble"). Ep 16: "Market overview: Bitcoin risk off". Ep 17: "Market makers, and who is really selling".
-    also:{'08':['1:13:11'],'11':['3:24','7:29'],'15':['57:16','1:09:27'],'16':['1:23:57'],'17':['1:28:47']},
+    // Ep 22 Part 2: "Market stress index: S&P 500 and Bitcoin washout analogs", "Bitcoin and Nvidia correlation, AI stock positioning and peak fear".
+    also:{'08':['1:13:11'],'11':['3:24','7:29'],'15':['57:16','1:09:27'],'16':['1:23:57'],'17':['1:28:47'],'22':['16:38','21:33']},
     // "market view" is Ola's own Ep 15 chapter (57:16, in his segment), so the chapter that puts Ep 15
     // in this hub also credits him with it. It appears nowhere else in the show notes.
     evidence:/macro|\bDXY\b|dollar index|\bVIX\b|\bCPI\b|\bFed\b|tariffs?|Nvidia|stablecoin (flows|inflows|outflows)|market (overview|mood|view)|rest of Q4|read on Q4|forced selling|bottom|risk.off|who (is really|was) selling|AI trade|AI bubble|washouts?|\bEMAs?\b|altcoins?/i,
@@ -129,7 +131,8 @@ const defs:TopicDef[]=[
     // Ep 17: Galileo Wilson of Wilson Growth, "Working with Whop, and building in public", "Reaching new audiences".
     // Ep 04: "Creator capital markets meet social trading". Ep 11: "pump.fun's rewards and the KOL deals".
     // Ep 12: "Creators at the conference". Ep 14: "Ansem's coin, the hack claim and creator coin accountability".
-    also:{'04':['15:56'],'11':['34:07'],'12':['25:33'],'14':['7:41'],'17':['33:41','37:00']},
+    // Ep 22 Part 1: "What is a Crypto Twitter account worth? Creator monetisation", "1 million views on consumer short-form video vs B2B attention on X".
+    also:{'04':['15:56'],'11':['34:07'],'12':['25:33'],'14':['7:41'],'17':['33:41','37:00'],'22':['28:24','35:02']},
     evidence:/marketing|creators?\b|influencer|\bKOL\b|campaign budget|clipp|\bgrowth\b|new audiences|\bbrands?\b|virality|viral|job in crypto|building in public|feed is your resume/i,
     updated:'2026-12-21'
   },
