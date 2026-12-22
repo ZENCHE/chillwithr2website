@@ -494,6 +494,126 @@ test('F-02 re-audit 2: Deebs is not credited with macro because "Bubblemaps" con
   assert.ok(guestTopicLinks('that1618guy', 'guest').includes('macro-and-markets'));
 });
 
+// The individual topics ("Topics X discussed") and the episode-only topics ("Themes from the same
+// episodes that the show notes do not credit to X") of a guest's Markdown endpoint, or of the same
+// profile inside llms-full.txt.
+const mdTopics = (md, heading) => [...(md.split(`\n${heading}`)[1] ?? '').split('\n## ')[0].split('\n\n- [Every')[0].matchAll(/\/topics\/([^/]+)\//g)].map((m) => m[1]).sort();
+const mdGuestTopics = (md) => mdTopics(md, '## Topics ');
+const mdEpisodeTopics = (md) => mdTopics(md, '## More topics from episodes featuring ');
+const fullProfile = (slug) => { const full = read(OUT, 'llms-full.txt'); const own = read(OUT, `guests/${slug}/index.md`); const start = full.indexOf(own.split('\n')[0] + '\n'); assert.ok(start >= 0, `${slug} profile in llms-full.txt`); return full.slice(start, start + own.length); };
+
+test('F-02 re-audit 3: Ola is credited with Macro and markets for his own market view chapter', () => {
+  // The chapter that puts Ep 15 in the macro hub is in Ola's own segment (15:58 to 1:01:42).
+  const ep15 = epJson('15');
+  const view = ep15.chapters.find((c) => toSeconds(c.time) === toSeconds('57:16'));
+  assert.equal(view.title, "Ola's market view: bearish now, bullish on what comes next");
+  assert.ok(toSeconds('57:16') >= toSeconds('15:58') && toSeconds('57:16') < toSeconds('1:01:42'));
+  const page = html(OUT, 'guests/thegreatola'), md = read(OUT, 'guests/thegreatola/index.md');
+  assert.ok(chapterTitles(page).includes(view.title), 'chapter shown on Ola\'s page (HTML)');
+  assert.ok(mdList(md, "Ola's segment:").includes(view.title), 'chapter shown on Ola\'s page (Markdown)');
+  // Individually discussed, in HTML, Markdown and llms-full.txt.
+  assert.ok(guestTopicLinks('thegreatola', 'guest').includes('macro-and-markets'), 'Ola HTML guest topics');
+  assert.ok(mdGuestTopics(md).includes('macro-and-markets'), 'Ola Markdown guest topics');
+  assert.ok(md.includes('## Topics Ola discussed\n\nFrom Ola\'s own segment of each episode.\n\n'));
+  // Never under the statement that the show notes do not credit it to him.
+  assert.equal(guestTopicLinks('thegreatola', 'episodes').includes('macro-and-markets'), false, 'Ola HTML episode-only topics');
+  assert.equal(mdEpisodeTopics(md).includes('macro-and-markets'), false, 'Ola Markdown episode-only topics');
+  const notCredited = page.match(/data-topics="guest">[\s\S]*?<\/ul>[\s\S]*?<p class="hub-note">Themes from the same episodes that the show notes do not credit to Ola\.<\/p>\s*<ul class="hub-links" data-topics="episodes">([\s\S]*?)<\/ul>/);
+  assert.ok(notCredited, 'the uncredited list follows its note');
+  assert.equal(notCredited[1].includes('/topics/macro-and-markets/'), false);
+  const full = fullProfile('thegreatola');
+  assert.equal(full, md, 'llms-full.txt carries the same Ola profile');
+  assert.ok(mdGuestTopics(full).includes('macro-and-markets'), 'llms-full.txt: individual topic');
+  assert.equal(mdEpisodeTopics(full).includes('macro-and-markets'), false, 'llms-full.txt: not in the uncredited list');
+});
+
+// Individual topics of every guest profile, each reviewed against that guest's own segment, notes
+// and takeaways. Re-audit 3 added Macro and markets to Ola (his 57:16 market view); no other
+// profile's individual topics changed in that fix.
+const GUEST_TOPICS = {
+  '0xabhip': ['tokenised-stocks', 'crypto-marketing', 'young-crypto-voices', 'defi-and-onchain-finance'],
+  'andrewaskshow': ['robinhood-chain', 'token-launches'],
+  'avgjoescrypto': ['macro-and-markets', 'mosh'],
+  'banditxbt': ['robinhood-chain', 'social-trading'],
+  'berdyn': ['robinhood-chain', 'social-trading'],
+  'bignillcollect': ['tokenised-stocks', 'security-and-investigations'],
+  'captaincketh': ['ai-and-agents', 'crypto-marketing', 'young-crypto-voices'],
+  'chewie-xo': ['bitcoin-and-quantum'],
+  'crypsaf': ['robinhood-chain'],
+  'datalust-xyz': ['robinhood-chain', 'tokenised-stocks', 'defi-and-onchain-finance'],
+  'deebs-defi': ['robinhood-chain', 'social-trading', 'crypto-marketing', 'security-and-investigations'],
+  'elizacreatez': ['tokenised-stocks', 'security-and-investigations'],
+  'galileowilson': ['social-trading', 'ai-and-agents', 'crypto-marketing', 'young-crypto-voices', 'bitcoin-and-quantum'],
+  'giantherios': ['token-launches', 'crypto-marketing', 'young-crypto-voices', 'bitcoin-and-quantum'],
+  'honey8bb': ['social-trading'],
+  'horkays': ['social-trading'],
+  'justinbebis': ['robinhood-chain', 'ai-and-agents', 'macro-and-markets', 'token-launches', 'crypto-marketing', 'mosh', 'bitcoin-and-quantum', 'defi-and-onchain-finance', 'security-and-investigations'],
+  'marcellovtv': ['social-trading'],
+  'mfisher10x': ['tokenised-stocks', 'ai-and-agents', 'young-crypto-voices', 'defi-and-onchain-finance'],
+  'mil-itia': ['ai-and-agents', 'security-and-investigations'],
+  'nftboi': ['token-launches'],
+  'oxsimplefarmer': ['social-trading', 'crypto-marketing', 'defi-and-onchain-finance'],
+  'phtevenstrong': ['social-trading', 'defi-and-onchain-finance', 'security-and-investigations'],
+  'sevenonchain': ['crypto-marketing', 'bitcoin-and-quantum'],
+  'srinigoes': ['tokenised-stocks', 'security-and-investigations'],
+  'stevenvinyl': ['token-launches', 'mosh'],
+  'that1618guy': ['robinhood-chain', 'tokenised-stocks', 'social-trading', 'ai-and-agents', 'macro-and-markets', 'token-launches', 'bitcoin-and-quantum', 'defi-and-onchain-finance', 'security-and-investigations'],
+  'thegreatola': ['ai-and-agents', 'macro-and-markets', 'young-crypto-voices', 'security-and-investigations'],
+  'tomwanhh': ['robinhood-chain', 'tokenised-stocks', 'bitcoin-and-quantum', 'defi-and-onchain-finance'],
+  'zjbrenner': ['robinhood-chain', 'social-trading'],
+};
+
+test('F-02 re-audit 3: no guest gains or loses individual topic credit beyond the reviewed set', () => {
+  assert.deepEqual(guestDirs().sort(), Object.keys(GUEST_TOPICS).sort());
+  for (const [slug, expected] of Object.entries(GUEST_TOPICS)) {
+    const md = read(OUT, `guests/${slug}/index.md`);
+    assert.deepEqual(guestTopicLinks(slug, 'guest'), [...expected].sort(), `${slug} HTML guest topics`);
+    assert.deepEqual(mdGuestTopics(md), [...expected].sort(), `${slug} Markdown guest topics`);
+    assert.deepEqual(mdGuestTopics(fullProfile(slug)), [...expected].sort(), `${slug} llms-full.txt guest topics`);
+    // A hub is either the guest's own topic or an episode-only one, never both.
+    for (const t of guestTopicLinks(slug, 'episodes')) assert.equal(expected.includes(t), false, `${slug}: ${t} in both lists`);
+  }
+  // The attribution controls from earlier rounds hold.
+  for (const [slug, t] of [['deebs-defi', 'macro-and-markets'], ['giantherios', 'macro-and-markets'], ['giantherios', 'ai-and-agents'], ['giantherios', 'mosh'], ['captaincketh', 'macro-and-markets'], ['captaincketh', 'bitcoin-and-quantum'], ['stevenvinyl', 'macro-and-markets'], ['stevenvinyl', 'bitcoin-and-quantum'], ['chewie-xo', 'crypto-marketing'], ['mil-itia', 'token-launches'], ['nftboi', 'security-and-investigations']]) assert.equal(GUEST_TOPICS[slug].includes(t), false, `${slug} is not credited with ${t}`);
+});
+
+test('F-02 re-audit 3 sweep: a chapter that puts an episode in a hub, shown as a guest\'s own chapter, credits that guest', () => {
+  // Read every hub's curated chapter evidence (`also`) and evidence pattern from src/lib/topics.ts.
+  const src = read(repo, 'src/lib/topics.ts');
+  const hubs = src.split(/\n  \{\n\s*slug:'/).slice(1).map((b) => ({
+    slug: b.match(/^[^']+/)[0],
+    also: (b.match(/\n\s*also:(\{.*\}),\n/) ?? [])[1],
+    evidence: b.match(/\n\s*evidence:(\/.*\/[a-z]*),?\n/)[1],
+  })).map((h) => ({ ...h, also: h.also ? JSON.parse(h.also.replace(/'/g, '"')) : {}, evidence: new Function(`return ${h.evidence}`)() }));
+  assert.equal(hubs.length, Object.keys(HUB_MEMBERS).length);
+  assert.ok(hubs.find((h) => h.slug === 'macro-and-markets').also['15'].includes('57:16'));
+  let checked = 0;
+  for (const slug of guestDirs()) {
+    const md = read(OUT, `guests/${slug}/index.md`);
+    for (const ep of md.split('\n### ').slice(1)) {
+      const n = ep.match(/\/episodes\/ep-(\d{2})-/)[1];
+      const blocks = ep.split('\n\n');
+      for (let i = 0; i < blocks.length - 1; i++) {
+        // Own chapters only ("X's segment:" or "X's own chapters:"); shared segment chapters are credited to nobody.
+        if (!/(segment|own chapters):$/.test(blocks[i]) || /^Shared segment:$/.test(blocks[i])) continue;
+        for (const m of blocks[i + 1].matchAll(/^- \[([\d:]+)\]\([^)]*\) (.*)$/gm)) {
+          for (const h of hubs) for (const t of h.also[n] ?? []) {
+            if (toSeconds(t) !== toSeconds(m[1])) continue;
+            checked++;
+            assert.ok(GUEST_TOPICS[slug].includes(h.slug), `${slug}: Ep ${n} ${t} "${m[2]}" is ${h.slug} evidence in their own segment`);
+            assert.equal(mdEpisodeTopics(md).includes(h.slug), false, `${slug}: ${h.slug} listed as not credited`);
+          }
+        }
+      }
+    }
+  }
+  assert.ok(checked >= 30, `checked ${checked} curated chapters on guest pages`);
+  // The macro pattern now reads "market view" (only Ola's chapter uses it) without new false positives.
+  const macro = hubs.find((h) => h.slug === 'macro-and-markets').evidence;
+  for (const s of ["Ola's market view: bearish now, bullish on what comes next", 'Market overview: Bitcoin risk-off', "the week's market mood", 'Weekly EMA', 'EMAs']) assert.match(s, macro);
+  for (const s of ['Bubblemaps', 'preEMA', 'EMApost', 'a marketing view', 'market makers review']) assert.doesNotMatch(s, macro);
+});
+
 test('F-02 re-audit 2: Ep 14 takeaways mixing the hosts and that1618guy are shared, not his own', () => {
   const ep14 = epJson('14');
   const mixed = ep14.takeaways.filter((t) => /^On (Netflix's FTX series|Jensen's return), the hosts say/.test(t));

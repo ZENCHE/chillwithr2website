@@ -95,7 +95,9 @@ const defs:TopicDef[]=[
     rule:{topics:['macro','Macro and charts','Markets','Fed and CPI','tariffs','Nvidia','Stablecoin inflows']},
     // Ep 08: "How he sees the rest of Q4". Ep 11: "the week's market mood", "Volatility". Ep 15: "Ola's market view: bearish now, bullish on what comes next", "AI and crypto fighting over the same dollar, and has the bubble popped?" (verified topic "AI bubble"). Ep 16: "Market overview: Bitcoin risk off". Ep 17: "Market makers, and who is really selling".
     also:{'08':['1:13:11'],'11':['3:24','7:29'],'15':['57:16','1:09:27'],'16':['1:23:57'],'17':['1:28:47']},
-    evidence:/macro|\bDXY\b|dollar index|\bVIX\b|\bCPI\b|\bFed\b|tariffs?|Nvidia|stablecoin (flows|inflows|outflows)|market (overview|mood)|rest of Q4|read on Q4|forced selling|bottom|risk.off|who (is really|was) selling|AI trade|AI bubble|washouts?|\bEMAs?\b|altcoins?/i,
+    // "market view" is Ola's own Ep 15 chapter (57:16, in his segment), so the chapter that puts Ep 15
+    // in this hub also credits him with it. It appears nowhere else in the show notes.
+    evidence:/macro|\bDXY\b|dollar index|\bVIX\b|\bCPI\b|\bFed\b|tariffs?|Nvidia|stablecoin (flows|inflows|outflows)|market (overview|mood|view)|rest of Q4|read on Q4|forced selling|bottom|risk.off|who (is really|was) selling|AI trade|AI bubble|washouts?|\bEMAs?\b|altcoins?/i,
     updated:'2026-12-21'
   },
   {
