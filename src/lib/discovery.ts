@@ -254,7 +254,7 @@ export function exploreMarkdown(p:EpisodePage){
   return `
 ## Explore
 
-${people.map(g=>`- Guest profile: [${g.name}](${md(g.path)})`).join('\n')}${people.length?'\n':''}${hubs.map(t=>`- Topic: [${t.name}](${md(t.path)})`).join('\n')}${hubs.length?'\n':''}${guides.map(a=>`- Guide: [${a.title}](${md(a.path)})`).join('\n')}${guides.length?'\n':''}- [Every episode](${md('/episodes/')})
+${people.map(g=>`- Guest profile: [${g.name}](${md(g.path)})`).join('\n')}${people.length?'\n':''}${hubs.map(t=>`- Topic: [${t.name}](${md(t.path)})`).join('\n')}${hubs.length?'\n':''}${guides.map(a=>`- Article: [${a.title}](${md(a.path)})`).join('\n')}${guides.length?'\n':''}- [Every episode](${md('/episodes/')})
 `;
 }
 export const guestsMarkdown=()=>`# Chill with R2 guests
@@ -283,7 +283,7 @@ ${g.appearances.map(a=>a.page?`### ${epLine(a.page)}${a.parts.length?` (${a.part
 
 ${a.notes.length?`${a.notes.join(' ')}\n`:hasShared(a)?'':`${ukSpelling(a.page.description)}\n`}${a.takeaways.length?`\nTakeaways from ${g.name}:\n\n${a.takeaways.map(t=>`- ${t}`).join('\n')}\n`:''}${a.chapters.length?`\n${a.sharedWith.length?`${g.name}'s own chapters`:`${g.name}'s segment`}:\n\n${a.chapters.map(c=>`- [${c.label}](${c.href}) ${c.title}`).join('\n')}\n`:''}${hasShared(a)?`\n${sharedLabel(a)}\n${a.sharedNotes.length?`\n${a.sharedNotes.join(' ')}\n`:''}${a.sharedTakeaways.length?`\nShared takeaways:\n\n${a.sharedTakeaways.map(t=>`- ${t}`).join('\n')}\n`:''}${a.sharedChapters.length?`\nShared segment:\n\n${a.sharedChapters.map(c=>`- [${c.label}](${c.href}) ${c.title}`).join('\n')}\n`:''}`:''}`:`### [Episode ${a.episode.number}: ${a.episode.title}](${a.episode.url}), ${a.episode.dateTime}
 `).join('\n')}
-${g.topics.length?`## Topics ${g.name} discussed\n\nFrom ${g.name}'s own segment of each episode.\n\n${g.topics.map(t=>`- [${t.name}](${md(t.path)})`).join('\n')}\n`:''}${g.episodeTopics.length?`${g.topics.length?'\n':''}## ${g.topics.length?'More topics':'Topics'} from episodes featuring ${g.name}\n\n${g.topics.length?`Themes from the same episodes that the show notes do not credit to ${g.name}.`:`Covered on the same episodes, by ${g.name} or other speakers.`}\n\n${g.episodeTopics.map(t=>`- [${t.name}](${md(t.path)})`).join('\n')}\n`:''}${articlesForGuest(g.handle).length?`\n## Guides\n\n${articlesForGuest(g.handle).map(a=>`- [${a.title}](${md(a.path)})`).join('\n')}\n`:''}
+${g.topics.length?`## Topics ${g.name} discussed\n\nFrom ${g.name}'s own segment of each episode.\n\n${g.topics.map(t=>`- [${t.name}](${md(t.path)})`).join('\n')}\n`:''}${g.episodeTopics.length?`${g.topics.length?'\n':''}## ${g.topics.length?'More topics':'Topics'} from episodes featuring ${g.name}\n\n${g.topics.length?`Themes from the same episodes that the show notes do not credit to ${g.name}.`:`Covered on the same episodes, by ${g.name} or other speakers.`}\n\n${g.episodeTopics.map(t=>`- [${t.name}](${md(t.path)})`).join('\n')}\n`:''}${articlesForGuest(g.handle).length?`\n## Articles\n\n${articlesForGuest(g.handle).map(a=>`- [${a.title}](${md(a.path)})`).join('\n')}\n`:''}
 ${ctaLines}
 `;
 export const topicsMarkdown=()=>`# Chill with R2 topics
@@ -311,12 +311,12 @@ ${t.episodes.map(p=>`- ${epLine(p)}. ${ukSpelling(p.description)}`).join('\n')}
 ## Guests
 
 ${t.guests.map(g=>`- [${g.name}](${md('/guests/'+g.slug+'/')}), @${g.handle}${g.role?`: ${g.role}`:''}`).join('\n')}
-${articlesForTopic(t.slug).length?`\n## Guides\n\n${articlesForTopic(t.slug).map(a=>`- [${a.title}](${md(a.path)})`).join('\n')}\n`:''}
+${articlesForTopic(t.slug).length?`\n## Articles\n\n${articlesForTopic(t.slug).map(a=>`- [${a.title}](${md(a.path)})`).join('\n')}\n`:''}
 ${ctaLines}
 `;
-export const articlesMarkdown=()=>`# Chill with R2 guides
+export const articlesMarkdown=()=>`# Chill with R2 articles
 
-> Guides written from Chill with R2 episodes and guest insights, each linked to its source episode.
+> Articles written from Chill with R2 episodes and guest insights, each linked to its source episode.
 
 Canonical page: ${md('/articles/')}
 

@@ -17,16 +17,16 @@ const schema = articlesIndexSchema(title, description, publishedArticles);
 <HubLayout {title} {description} path="/articles/" {schema} markdown={articlesIndexable ? '/articles/index.md' : undefined} noindex={!articlesIndexable} bodyClass="articles-page">
   <section class="about-intro hub-intro" aria-labelledby="articles-title">
     <div class="about-copy">
-      <nav class="episode-crumbs" aria-label="Breadcrumb"><a href="/">CR2</a><span aria-hidden="true">/</span><span aria-current="page">Guides</span></nav>
-      <p class="eyebrow">FROM THE SHOW <span class="about-divider">/</span> GUIDES</p>
-      <h1 id="articles-title">Guides<span>.</span></h1>
-      <p class="about-dek">Guides written from Chill with R2 episodes and guest insights. Each one links to its source episode, with chapters so you can watch the full conversation.</p>
+      <nav class="episode-crumbs" aria-label="Breadcrumb"><a href="/">CR2</a><span aria-hidden="true">/</span><span aria-current="page">Articles</span></nav>
+      <p class="eyebrow">FROM THE SHOW <span class="about-divider">/</span> ARTICLES</p>
+      <h1 id="articles-title">Articles<span>.</span></h1>
+      <p class="about-dek">Articles written from Chill with R2 episodes and guest insights. Each one links to its source episode, with chapters so you can watch the full conversation.</p>
       <div class="hub-actions"><a class="about-primary" href="/episodes/">Every episode <Arrow /></a><a class="text-link" href="/topics/">Browse by topic <Arrow /></a></div>
     </div>
   </section>
   {publishedArticles.length > 0 ? (
     <section class="episode-block" aria-labelledby="article-list-title">
-      <div class="about-section-heading"><p class="eyebrow">LATEST</p><h2 id="article-list-title">Latest guides.</h2></div>
+      <div class="about-section-heading"><p class="eyebrow">LATEST</p><h2 id="article-list-title">Latest articles.</h2></div>
       <ol class="hub-episodes">{publishedArticles.map((a) => (
         <li>
           <span class="hub-meta"><time datetime={a.published}>{a.published}</time> · FROM EP {a.episode.number}</span>
@@ -37,7 +37,7 @@ const schema = articlesIndexSchema(title, description, publishedArticles);
     </section>
   ) : (
     <section class="episode-block" aria-labelledby="article-empty-title">
-      <div class="about-section-heading"><p class="eyebrow">COMING SOON</p><h2 id="article-empty-title">The first guides are on the way.</h2><p>Until then, every episode has a summary, takeaways and chapters.</p></div>
+      <div class="about-section-heading"><p class="eyebrow">COMING SOON</p><h2 id="article-empty-title">The first articles are on the way.</h2><p>Until then, every episode has a summary, takeaways and chapters.</p></div>
       <ul class="hub-links">{topicHubs.map((t) => <li><a href={t.path}>{t.name}</a></li>)}</ul>
     </section>
   )}

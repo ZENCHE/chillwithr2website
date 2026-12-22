@@ -22,9 +22,9 @@ const videoTitle = `Episode ${ep.number}: ${ep.episode.title} on YouTube`;
   <article class="article-main">
     <section class="about-intro hub-intro" aria-labelledby="article-title">
       <div class="about-copy">
-        <nav class="episode-crumbs" aria-label="Breadcrumb"><a href="/">CR2</a><span aria-hidden="true">/</span><a href="/articles/">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Episode {ep.number}</span></nav>
+        <nav class="episode-crumbs" aria-label="Breadcrumb"><a href="/">CR2</a><span aria-hidden="true">/</span><a href="/articles/">Articles</a><span aria-hidden="true">/</span><span aria-current="page">Episode {ep.number}</span></nav>
         {!live && <p class="article-draft" role="note">Draft for review. Not published, not indexed and not listed anywhere on the site.</p>}
-        <p class="eyebrow">GUIDE <span class="about-divider">/</span> FROM EPISODE {ep.number}</p>
+        <p class="eyebrow">ARTICLE <span class="about-divider">/</span> FROM EPISODE {ep.number}</p>
         <h1 id="article-title">{a.title}</h1>
         <p class="article-byline">By <a href="/#hosts">Chill Pill and R2D2</a>, CR2{a.published && <> · Published <time datetime={a.published}>{a.published}</time></>} · Updated <time datetime={a.updated}>{a.updated}</time></p>
         <p class="about-dek">{a.dek}</p>
