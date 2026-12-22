@@ -34,6 +34,8 @@ export interface GuestAppearance {
   sharedNotes:string[]; sharedChapters:GuestChapter[]; sharedTakeaways:string[];
   /** Names of the other guests in the guest's shared segment(s), for the neutral label. */
   sharedWith:string[];
+  /** True when a shared takeaway mixes the hosts' commentary with the guest's own position. */
+  sharedWithHosts:boolean;
   topics:TopicHub[];
 }
 export interface GuestProfile {
@@ -107,6 +109,9 @@ function guestChapters(number:string,key:string,page?:EpisodePage){
 }
 
 const hostPeople:NotePerson[]=hosts.map(h=>({key:normaliseHandle(h.handle),names:guestAliases(h.name)}));
+// "The hosts" as a speaker, used to spot a takeaway whose sentences move between the hosts and the guest.
+const HOSTS_KEY='\u0000hosts';
+const hostsGroup:NotePerson={key:HOSTS_KEY,names:['the hosts','The hosts']};
 const nameOf=(key:string)=>guests.find(g=>normaliseHandle(g.handle)===key)?.name??key;
 
 function build():GuestProfile[]{
@@ -139,8 +144,17 @@ function build():GuestProfile[]{
       const notes=clauses.filter(c=>classify(c)==='own').map(ukSpelling);
       const sharedNotes=clauses.filter(c=>classify(c)==='shared').map(ukSpelling);
       const allTakeaways=[...new Set([...(page?.takeaways??[]),...parts.flatMap(pt=>pt.takeaways)])];
-      const takeaways=allTakeaways.filter(t=>classify(t)==='own').map(ukSpelling);
-      const sharedTakeaways=allTakeaways.filter(t=>classify(t)==='shared').map(ukSpelling);
+      // A takeaway whose sentences credit the guest and also another speaker (the hosts, a host or
+      // another guest), such as "the hosts say ... that1618guy thinks ...", is mixed: it is shown whole
+      // under the neutral shared label, never as the guest's own words and never cut up.
+      const speakersIn=(t:string)=>t.split(/(?<=[.!?])\s+/).map(s=>speakerOf(s,[...people,hostsGroup]));
+      const mixed=(t:string)=>{const who=speakersIn(t);return who.some(w=>w?.kind==='own'&&w.key===key)&&who.some(w=>(w?.kind==='own'&&w.key!==key)||(w?.kind==='joint'&&!w.keys.includes(key)));};
+      const mixedWithHosts=(t:string)=>speakersIn(t).some(w=>w?.kind==='own'&&w.key===HOSTS_KEY);
+      const takeawayClass=(t:string)=>{const c=classify(t);return c==='own'&&mixed(t)?'shared':c;};
+      const takeaways=allTakeaways.filter(t=>takeawayClass(t)==='own').map(ukSpelling);
+      const sharedRaw=allTakeaways.filter(t=>takeawayClass(t)==='shared');
+      const sharedTakeaways=sharedRaw.map(ukSpelling);
+      const sharedWithHosts=sharedRaw.some(t=>classify(t)==='own'&&mixedWithHosts(t));
       const chapters=seg?.own??[];
       const sharedChapters=seg?.shared??[];
       const sharedWith=(seg?.sharedWith??[]).map(nameOf);
@@ -148,7 +162,7 @@ function build():GuestProfile[]{
       // a topic. Shared segment chapters credited to nobody in particular never do.
       const evidence=[...chapters.map(c=>c.title),...notes,...takeaways,...sharedNotes,...sharedTakeaways].join('\n');
       const topics=topicsForEpisode(e.number).filter(t=>t.evidence.test(evidence));
-      return {episode:e,page,parts:parts.map(pt=>pt.label),notes,chapters,takeaways,sharedNotes,sharedChapters,sharedTakeaways,sharedWith,topics};
+      return {episode:e,page,parts:parts.map(pt=>pt.label),notes,chapters,takeaways,sharedNotes,sharedChapters,sharedTakeaways,sharedWith,sharedWithHosts,topics};
     });
     // A guest with no episode yet would be a thin page, so it is skipped until they are on air.
     if(!appearances.length) continue;
@@ -184,6 +198,6 @@ export const guestsLastmod=guestProfiles.map(g=>g.lastmod).sort().at(-1)!;
 /** True when an appearance has shared conversation material to show under the neutral label. */
 export const hasShared=(a:GuestAppearance)=>a.sharedNotes.length+a.sharedTakeaways.length+a.sharedChapters.length>0;
 /** Neutral label for shared material: credited to the guests together, not to one speaker. */
-export const sharedLabel=(a:GuestAppearance)=>a.sharedWith.length
-  ?`Shared conversation with ${listJoin(a.sharedWith)}, not credited to one speaker.`
+export const sharedLabel=(a:GuestAppearance)=>a.sharedWith.length||a.sharedWithHosts
+  ?`Shared conversation with ${listJoin([...a.sharedWith,...(a.sharedWithHosts?['the hosts']:[])])}, not credited to one speaker.`
   :'Shared conversation with the other guests, not credited to one speaker.';

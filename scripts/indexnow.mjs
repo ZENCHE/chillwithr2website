@@ -100,12 +100,18 @@ export class CliError extends Error {}
 
 const DIST_FLAGS = new Set(['--since', '--changed-from', '--out', '--include']);
 
-// A flag value must be present, not blank and not another option (so "--out --since x" fails).
+// Options whose value is trimmed before use. Their value is normalised first and the effective value
+// is what gets validated, so a padded value such as " --since " or " -x" cannot slip past the checks.
+const TRIMMED_FLAGS = new Set(['--out']);
+
+// A flag value must be a present string, not blank and not another option (so "--out --since x" fails).
 function flagValue(flag, value) {
   if (value === undefined) throw new CliError(`${flag} needs a value`);
-  if (!String(value).trim()) throw new CliError(`${flag} needs a non-empty value`);
-  if (String(value).startsWith('-')) throw new CliError(`${flag} needs a value, got the option "${value}"`);
-  return String(value);
+  if (typeof value !== 'string') throw new CliError(`${flag} needs a text value`);
+  const effective = TRIMMED_FLAGS.has(flag) ? value.trim() : value;
+  if (!effective.trim()) throw new CliError(`${flag} needs a non-empty value`);
+  if (effective.startsWith('-')) throw new CliError(`${flag} needs a value, got the option "${effective}"`);
+  return effective;
 }
 
 // Parse and validate the whole command line up front. Pure: no network, no filesystem.
@@ -136,7 +142,6 @@ export function parseArgs(argv) {
     }
     opts.dir ??= 'dist';
     if (opts.since !== undefined && !isCalendarDate(opts.since)) throw new CliError(`--since needs a real YYYY-MM-DD date, got "${opts.since}"`);
-    if (opts.out !== undefined) opts.out = opts.out.trim();
     if (opts.include !== undefined && !collectUrls([opts.include]).length) throw new CliError(`--include needs at least one https://${HOST} URL`);
     return opts;
   }

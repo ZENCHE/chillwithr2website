@@ -482,6 +482,41 @@ test('F-02 Ep 19: Justin Bebis never gets Steven Vinyl\'s takeaway, and each kee
   }
 });
 
+test('F-02 re-audit 2: Deebs is not credited with macro because "Bubblemaps" contains "ema"', () => {
+  const evidence = epJson('11').chapters.map((c) => c.title).join('\n') + '\n' + epJson('11').takeaways.join('\n');
+  assert.match(evidence, /Bubblemaps/);
+  assert.equal(guestTopicLinks('deebs-defi', 'guest').includes('macro-and-markets'), false, 'Deebs HTML guest topics');
+  const md = read(OUT, 'guests/deebs-defi/index.md');
+  assert.equal(md.split('## Topics Deebs discussed')[1].split('##')[0].includes('macro-and-markets'), false, 'Deebs Markdown guest topics');
+  // The macro hub is still listed as a topic of his episode, not of Deebs.
+  assert.ok(guestTopicLinks('deebs-defi', 'episodes').includes('macro-and-markets'));
+  // Genuine EMA references still count: that1618guy keeps macro credit.
+  assert.ok(guestTopicLinks('that1618guy', 'guest').includes('macro-and-markets'));
+});
+
+test('F-02 re-audit 2: Ep 14 takeaways mixing the hosts and that1618guy are shared, not his own', () => {
+  const ep14 = epJson('14');
+  const mixed = ep14.takeaways.filter((t) => /^On (Netflix's FTX series|Jensen's return), the hosts say/.test(t));
+  assert.equal(mixed.length, 2);
+  for (const t of mixed) assert.match(t, /\. that1618guy /, 'the guest\'s position follows in a separate sentence');
+  const page = html(OUT, 'guests/that1618guy'), md = read(OUT, 'guests/that1618guy/index.md');
+  const own = takeawayList(page, 'Takeaways from that1618guy'), ownMd = mdList(md, 'Takeaways from that1618guy:');
+  for (const t of mixed) {
+    assert.equal(own.includes(t), false, 'not an individual takeaway (HTML)');
+    assert.equal(ownMd.includes(t), false, 'not an individual takeaway (Markdown)');
+    assert.ok(takeawayList(page, 'Shared takeaways').includes(t), 'shown whole as shared (HTML)');
+    assert.ok(mdList(md, 'Shared takeaways:').includes(t), 'shown whole as shared (Markdown)');
+  }
+  assert.equal(own.some((t) => /the hosts/.test(t)), false);
+  assert.equal(ownMd.some((t) => /the hosts/.test(t)), false);
+  assert.match(page, /Shared conversation with the hosts, not credited to one speaker\./);
+  assert.match(md, /Shared conversation with the hosts, not credited to one speaker\.\n\nShared takeaways:/);
+  // His own Ep 14 takeaway is still his.
+  const solo = ep14.takeaways.find((t) => t.startsWith('that1618guy sees Bitcoin in a bottoming phase'));
+  assert.ok(own.includes(solo));
+  assert.ok(ownMd.includes(solo));
+});
+
 test('F-05 guest profiles carry their own chapters and takeaways where the show notes have them', () => {
   const ruto = html(OUT, 'guests/giantherios');
   const takeaway = epJson('21').takeaways.find((t) => t.startsWith('Ruto'));
@@ -538,7 +573,7 @@ const HUB_MEMBERS = {
   'tokenised-stocks': ['02', '04', '06', '12', '13', '16'],
   'social-trading': ['02', '03', '04', '05', '06', '07', '10', '11', '12', '17', '18'],
   'ai-and-agents': ['01', '02', '05', '07', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21'],
-  'macro-and-markets': ['03', '08', '10', '11', '12', '14', '16', '17', '18', '19', '20', '21'],
+  'macro-and-markets': ['03', '08', '10', '11', '12', '14', '15', '16', '17', '18', '19', '20', '21'],
   'token-launches': ['01', '02', '03', '05', '07', '09', '12', '13', '14', '15', '16', '17', '19', '21'],
   'crypto-marketing': ['04', '11', '12', '14', '16', '17', '18', '19', '20', '21'],
   'young-crypto-voices': ['13', '15', '16', '17', '18', '21'],
@@ -557,6 +592,8 @@ const AUDIT_CASES = [
   ['ai-and-agents', '02', /agentic finance/], ['ai-and-agents', '07', /\bAI\b/], ['ai-and-agents', '19', /agentic liquid fund/],
   ['social-trading', '18', /trading competition/], ['crypto-marketing', '04', /Creator capital markets/],
   ['crypto-marketing', '11', /\bKOL\b/], ['crypto-marketing', '14', /creator coin/], ['defi-and-onchain-finance', '03', /Dashboard/],
+  // Re-audit 2: Ola's market view (57:16) and AI and crypto competing for capital (1:09:27).
+  ['macro-and-markets', '15', /market view: bearish now, bullish/],
 ];
 // Chapters a hub's evidence pattern matches that were reviewed and are not coverage of the theme.
 const REVIEWED_NOT_MEMBERS = {
@@ -586,8 +623,15 @@ test('F-03 topic hubs list every episode with documented coverage, and no other'
   assert.equal(HUB_MEMBERS['social-trading'].includes('08'), false);
 });
 
-test('F-03 Ep 01 is an AI hub episode and Ep 12 a creators hub episode in HTML, JSON-LD, Markdown and episode links', () => {
-  for (const [slug, n] of [['ai-and-agents', '01'], ['crypto-marketing', '12']]) {
+test('F-03 Ep 01 is an AI hub episode, Ep 12 a creators hub episode and Ep 15 a macro hub episode in HTML, JSON-LD, Markdown and episode links', () => {
+  // Ep 15: the macro evidence sits in the verified summary and topics, alongside two market chapters.
+  const ep15 = epJson('15');
+  assert.ok(ep15.topics.includes('AI bubble'));
+  assert.match(ep15.summary, /AI bubble/);
+  const ep15Chapters = new Map(ep15.chapters.map((c) => [toSeconds(c.time), c.title]));
+  assert.match(ep15Chapters.get(toSeconds('57:16')), /market view: bearish now, bullish/);
+  assert.match(ep15Chapters.get(toSeconds('1:09:27')), /AI and crypto fighting over the same dollar, and has the bubble popped\?/);
+  for (const [slug, n] of [['ai-and-agents', '01'], ['crypto-marketing', '12'], ['macro-and-markets', '15']]) {
     const path = `/episodes/${episodePath(n)}/`;
     const page = html(OUT, `topics/${slug}`);
     assert.match(page, new RegExp(`<ol class="hub-episodes">[\\s\\S]*href="${path}"[\\s\\S]*</ol>`), `${slug} HTML list has Ep ${n}`);

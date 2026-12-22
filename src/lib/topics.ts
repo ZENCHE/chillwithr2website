@@ -93,9 +93,9 @@ const defs:TopicDef[]=[
       'Recent episodes covered CPI, the Fed and stablecoin inflows, a quieter market week with steadier stablecoin flows, and Jensen’s return to Nvidia alongside new China tariffs.'
     ],
     rule:{topics:['macro','Macro and charts','Markets','Fed and CPI','tariffs','Nvidia','Stablecoin inflows']},
-    // Ep 08: "How he sees the rest of Q4". Ep 11: "the week's market mood", "Volatility". Ep 16: "Market overview: Bitcoin risk off". Ep 17: "Market makers, and who is really selling".
-    also:{'08':['1:13:11'],'11':['3:24','7:29'],'16':['1:23:57'],'17':['1:28:47']},
-    evidence:/macro|\bDXY\b|dollar index|\bVIX\b|\bCPI\b|\bFed\b|tariffs?|Nvidia|stablecoin (flows|inflows|outflows)|market (overview|mood)|rest of Q4|read on Q4|forced selling|bottom|risk.off|who (is really|was) selling|AI trade|AI bubble|washouts?|EMA|altcoins?/i,
+    // Ep 08: "How he sees the rest of Q4". Ep 11: "the week's market mood", "Volatility". Ep 15: "Ola's market view: bearish now, bullish on what comes next", "AI and crypto fighting over the same dollar, and has the bubble popped?" (verified topic "AI bubble"). Ep 16: "Market overview: Bitcoin risk off". Ep 17: "Market makers, and who is really selling".
+    also:{'08':['1:13:11'],'11':['3:24','7:29'],'15':['57:16','1:09:27'],'16':['1:23:57'],'17':['1:28:47']},
+    evidence:/macro|\bDXY\b|dollar index|\bVIX\b|\bCPI\b|\bFed\b|tariffs?|Nvidia|stablecoin (flows|inflows|outflows)|market (overview|mood)|rest of Q4|read on Q4|forced selling|bottom|risk.off|who (is really|was) selling|AI trade|AI bubble|washouts?|\bEMAs?\b|altcoins?/i,
     updated:'2026-12-21'
   },
   {

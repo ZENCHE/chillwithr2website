@@ -38,6 +38,12 @@ const MALFORMED_OUT = [
   ['whitespace only', ['--dist', 'dist', '--out', '  ']],
   ['adjacent option', ['--dist', 'dist', '--out', '--since', '2026-12-21']],
   ['short option as value', ['--dist', 'dist', '--out', '-']],
+  // Re-audit 2: the effective (trimmed) value is validated, so padding cannot hide an option.
+  ['space padded long option', ['--dist', 'dist', '--out', '  --since  ']],
+  ['space padded short option', ['--dist', 'dist', '--out', ' -x']],
+  ['tab padded short option', ['--dist', 'dist', '--out', '\t-x']],
+  ['space padded --out', ['--dist', 'dist', '--out', ' --out']],
+  ['padded option after a remote --changed-from', ['--dist', 'dist', '--changed-from', `${SITE}/sitemap-pages.xml`, '--out', '  --since  ']],
 ];
 
 for (const [name, argv] of MALFORMED_OUT) {
@@ -70,6 +76,22 @@ test('F-12 valid --out list.txt writes the list and submits nothing', async () =
   for (const u of ALWAYS) assert.ok(urls.includes(u), u);
   assert.ok(urls.includes(`${SITE}/guests/ruto/`));
   assert.equal(new Set(urls).size, urls.length);
+});
+
+test('F-12 a padded valid --out is trimmed and written to the effective filename', async () => {
+  const { deps, calls } = mocks();
+  assert.equal(await run(['--dist', 'dist', '--out', '  list.txt\t'], deps), 0);
+  assert.equal(calls.fetch.length, 0);
+  assert.equal(calls.writes.length, 1);
+  assert.equal(calls.writes[0].path, 'list.txt');
+});
+
+test('F-12 non-string programmatic option values are rejected, not coerced', async () => {
+  for (const v of [null, 42, {}]) {
+    const { deps, calls } = mocks();
+    assert.equal(await run(['--dist', 'dist', '--out', v], deps), 1, String(v));
+    assert.equal(calls.fetch.length + calls.writes.length + calls.reads.length, 0, String(v));
+  }
 });
 
 test('F-12 other option values are validated before anything runs', async () => {
