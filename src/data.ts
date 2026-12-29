@@ -12,6 +12,15 @@ export interface Episode {
 // Each entry is grounded in an announcement or replay on @chillwithr2.
 export const episodes: Episode[] = [
   {
+    number: '23',
+    title: 'Who called 2026?',
+    guests: '@that1618guy · @justinbebis',
+    date: '29 DEC 2026',
+    dateTime: '2026-12-29',
+    url: 'https://x.com/i/broadcasts/2QndOznyyNrAZa',
+    accent: 'violet'
+  },
+  {
     number: '22',
     title: 'Is speculation over?',
     guests: '@julianstafford · @that1618guy',

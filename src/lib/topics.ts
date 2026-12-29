@@ -32,7 +32,8 @@ const defs:TopicDef[]=[
     ],
     rule:{topics:['Robinhood Chain']},
     // Ep 16: "Robinhood Chain bounces" and "Pons and what is next for Robinhood Chain". Ep 17: "Builder Boosts ... Mosh on Robinhood Chain".
-    also:{'16':['12:05','1:50:17'],'17':['1:42:11']},
+    // Ep 23: "Robinhood Chain, liquidity and competing investments" (that1618guy's takeaway on the chain's stablecoin inflows).
+    also:{'16':['12:05','1:50:17'],'17':['1:42:11'],'23':['30:55']},
     evidence:/Robinhood|\bPONS\b|hackathon/i,
     updated:'2026-12-21'
   },
@@ -62,8 +63,8 @@ const defs:TopicDef[]=[
     // The bare "trading" label is not used: it tagged Ep 08, whose notes never cover social or copy trading.
     rule:{topics:['social trading','copy trading']},
     // Ep 10: "Social trading exposés and Bubblemaps". Ep 12: "The trading competition and traders as athletes".
-    // Ep 18: "A week in a trading competition: staying capital efficient".
-    also:{'10':['16:02'],'12':['20:04'],'18':['3:55']},
+    // Ep 18: "A week in a trading competition: staying capital efficient". Ep 23: "that1618guy joins: social trading and Pump.fun".
+    also:{'10':['16:02'],'12':['20:04'],'18':['3:55'],'23':['14:04']},
     evidence:/social trad|copy trad|traders? (as|are becoming|the new) (athletes|celebrities)|follow(ing)? (a|them|they)|trading competition|aggregated (social )?(trading )?feed/i,
     updated:'2026-12-21'
   },
@@ -81,7 +82,8 @@ const defs:TopicDef[]=[
     // Ep 01: "Bundle fees sent to the AI agent swarm". Ep 02: "Side events: ... KPMG and agentic finance".
     // Ep 07: "Both wolves, token issuance and off-topic: politics and AI". Ep 19: "Holder rewards and the agentic liquid fund", "Justin's case for a break-even worst case with the agentic liquid fund".
     // Ep 22 Part 2: "Consumer AI stickiness and how AI agents are reshaping jobs", "AI taxes, corporate margins and what capitalism looks like next".
-    also:{'01':['1:06:46'],'02':['46:48'],'07':['1:49:16'],'14':['38:38','1:14:35'],'16':['4:35','1:19:20'],'18':['42:29'],'19':['33:20','1:01:56'],'22':['4:13','8:41']},
+    // Ep 23: "AI agents, jobs and enterprise adoption", "Automation taxes and universal basic income".
+    also:{'01':['1:06:46'],'02':['46:48'],'07':['1:49:16'],'14':['38:38','1:14:35'],'16':['4:35','1:19:20'],'18':['42:29'],'19':['33:20','1:01:56'],'22':['4:13','8:41'],'23':['38:24','52:57']},
     evidence:/\bAI\b|agentic|\bagents?\b|Claude|Anthropic|OpenAI/,
     updated:'2026-12-21'
   },
@@ -96,7 +98,8 @@ const defs:TopicDef[]=[
     rule:{topics:['macro','Macro and charts','Markets','Fed and CPI','tariffs','Nvidia','Stablecoin inflows']},
     // Ep 08: "How he sees the rest of Q4". Ep 11: "the week's market mood", "Volatility". Ep 15: "Ola's market view: bearish now, bullish on what comes next", "AI and crypto fighting over the same dollar, and has the bubble popped?" (verified topic "AI bubble"). Ep 16: "Market overview: Bitcoin risk off". Ep 17: "Market makers, and who is really selling".
     // Ep 22 Part 2: "Market stress index: S&P 500 and Bitcoin washout analogs", "Bitcoin and Nvidia correlation, AI stock positioning and peak fear".
-    also:{'08':['1:13:11'],'11':['3:24','7:29'],'15':['57:16','1:09:27'],'16':['1:23:57'],'17':['1:28:47'],'22':['16:38','21:33']},
+    // Ep 23: "Robinhood Chain, liquidity and competing investments" (Bitcoin, Nvidia and Micron off their highs), "2027 predictions, market reactions and new launches".
+    also:{'08':['1:13:11'],'11':['3:24','7:29'],'15':['57:16','1:09:27'],'16':['1:23:57'],'17':['1:28:47'],'22':['16:38','21:33'],'23':['30:55','59:31']},
     // "market view" is Ola's own Ep 15 chapter (57:16, in his segment), so the chapter that puts Ep 15
     // in this hub also credits him with it. It appears nowhere else in the show notes.
     evidence:/macro|\bDXY\b|dollar index|\bVIX\b|\bCPI\b|\bFed\b|tariffs?|Nvidia|stablecoin (flows|inflows|outflows)|market (overview|mood|view)|rest of Q4|read on Q4|forced selling|bottom|risk.off|who (is really|was) selling|AI trade|AI bubble|washouts?|\bEMAs?\b|altcoins?/i,
@@ -169,7 +172,8 @@ const defs:TopicDef[]=[
     rule:{topics:['Bitcoin','Quantum computing','Quantum fears','Quantum and Bitcoin'],summary:/\bBitcoin\b|quantum/i},
     // Ep 03: "the pullback and Bitcoin's trend change". Ep 06: "Tom's view on Bitcoin". Ep 13: "the IPO, liquidity and Bitcoin".
     // Ep 19: "There is hope, a week after the quantum panic". Ep 21: "Is the quantum scare overblown?".
-    also:{'03':['22:39'],'06':['51:33'],'13':['1:04:00'],'19':['21:55'],'21':['18:48']},
+    // Ep 23: "Adam Back and whether he knows Satoshi", "Justin's 2027 outlook: quantum fears, selling pressure and AI".
+    also:{'03':['22:39'],'06':['51:33'],'13':['1:04:00'],'19':['21:55'],'21':['18:48'],'23':['7:01','1:04:11']},
     // "the Bitcoin chart" alone is not matched: in Ep 18 it describes an agency's revenue, not Bitcoin.
     evidence:/quantum|Bitcoin's|weekly (chart|candles?)|red week|forced selling|Bitcoin selling|Bitcoin risk|risk.off|Satoshi|view on Bitcoin|liquidity and Bitcoin|trend change on Bitcoin|\bBTC\b/i,
     updated:'2026-12-21'
