@@ -1,0 +1,76 @@
+{
+  "slug": "robinhood-chain-waiting-on-liquidity",
+  "status": "published",
+  "title": "Money is arriving on Robinhood Chain. Why aren’t prices moving?",
+  "seo_title": "Robinhood Chain inflows and liquidity | Chill with R2",
+  "meta_description": "that1618guy of State of Blocks on why stablecoin inflows to Robinhood Chain have not lifted its tokens, and why the market is trading rather than holding.",
+  "dek": "Big stablecoin inflows have reached Robinhood Chain in recent weeks, and its tokens have barely noticed. that1618guy of State of Blocks explained why the money is sitting still, and what would make it move.",
+  "episode": "23",
+  "published": "2026-12-29",
+  "updated": "2026-12-29",
+  "intro": [
+    "Money has been arriving on Robinhood Chain. The tokens on it have, so far, declined to celebrate.",
+    "On the last CR2 show of 2026, hosted by Chill Pill, the talk turned to Robinhood Chain, the blockchain network built by the trading app Robinhood. Chill Pill put the question to that1618guy, founder of State of Blocks and a regular on the show. Where, Chill Pill asked, does the chain stand right now? Justin Bebis was also on the panel, but this stretch of the conversation belonged to that1618guy. The question we came away with is simple enough. If new money is arriving, why isn’t it lifting anything?"
+  ],
+  "key_points": [
+    "that1618guy said recent inflows to Robinhood Chain arrived as stablecoins and had not yet turned into token buying.",
+    "Tokens compete for the same money as Bitcoin and big stocks, several of which he described as well off their highs.",
+    "People hold when they expect a future return, such as an airdrop. Without one, the market trades rather than holds.",
+    "In his view chains move through consolidation and expansion, and Robinhood Chain has not had an expansion since its peak."
+  ],
+  "sections": [
+    {
+      "heading": "Money that hasn’t made up its mind",
+      "body": [
+        "that1618guy did not dress it up. Robinhood Chain, in his view, is not doing too well at the moment. There have been big inflows in recent weeks, but he was precise about what kind. The inflows, he said, were in stablecoins, and they had not yet been converted into tokens.",
+        "That detail matters more than the size of the inflow. Stablecoins are tokens designed to hold a steady value, usually one dollar each. Moving stablecoins onto a network is a little like paying cash into a brokerage account. It tells you someone has chosen where to keep their money. It doesn’t tell you what, if anything, they intend to buy.",
+        "He didn’t pretend to know the answer. There is no telling yet what is going on with that money, he admitted, but it is something worth paying attention to. So the first answer to our question is that the money hasn’t actually been spent on anything yet. That is true, and it raises a better question. Why not?"
+      ]
+    },
+    {
+      "heading": "The same $1,000, more places to put it",
+      "body": [
+        "His explanation was about competition. He described people weighing up the same $1,000 they had wanted to invest anyway, and listed the alternatives now on offer. By his rough count, Bitcoin was about 60% off its highs, Nvidia about 40% off, and Micron, the memory chip maker, somewhere around 30 to 40% off.",
+        "His point was simple: right now, there is far more competing for your money.",
+        "We think this is the useful part. A token on a young network isn’t only competing with other tokens on the same network. It is competing with some of the best known assets in the world, and at the moment several of those are on sale. If you can buy Bitcoin or a big chip stock at a steep discount, a newer token has to offer a rather better reason to choose it."
+      ]
+    },
+    {
+      "heading": "Holding needs a reason",
+      "body": [
+        "that1618guy framed all of this as part of a broader point: in his view, it all comes down to liquidity. Liquidity here simply means how much money is around and willing to trade.",
+        "He went further. In his view, people hold tokens for one reason, the hope of a future return. His example was Ink, a different blockchain network, which he said is holding up well only because of its expected airdrop. An airdrop is a handout of free tokens to a project’s users, and he said people are valuing Ink by what they might receive from it. That expectation gives holders a reason to stay put.",
+        "Without a reason like that, people don’t stay put. Right now, he said, the market is in a trading mentality rather than a holding one, and only once liquidity comes back will we find out which is the fastest horse.",
+        "That sharpens our first answer. Stablecoins sitting on a network are not the same as demand for its tokens. And even when prices do jump, he said, a rise is hard to sustain while people are not in the mindset to hold."
+      ]
+    },
+    {
+      "heading": "Consolidation before expansion",
+      "body": [
+        "He closed with the shape of the cycle as he sees it. A chain goes through a consolidation, a quiet period of sideways movement, and once that is done, it moves into another expansion. It is, he said, simply a cycle. By his account, Robinhood Chain has not had an expansion phase since its peak.",
+        "Chill Pill agreed, and reminded viewers of a saying we keep coming back to on the show: it is all a function of liquidity. When people expect something from Robinhood, Chill Pill added, what they usually mean is that they expect their own tokens to go up."
+      ]
+    },
+    {
+      "heading": "So why isn’t the money lifting anything?",
+      "body": [
+        "Here is the lesson as plainly as we can put it. An inflow of stablecoins shows interest, not demand. Prices move when money is willing to take risk and then hold, and that depends on how much liquidity is around and on what else that money could buy instead.",
+        "That answers our question. The money arriving on Robinhood Chain is mostly parked in dollar tokens, at a time when well known assets look cheap and the market is in no mood to hold. The thing to watch, on that1618guy’s reading, is not the next headline about inflows. It is whether those stablecoins start turning into tokens. Until then, the cash has arrived and is, very sensibly, keeping its coat on."
+      ]
+    }
+  ],
+  "credit": "From Chill with R2 Episode 23, “Who called 2026?”, the Robinhood Chain and liquidity conversation with that1618guy, founder of State of Blocks, hosted by Chill Pill.",
+  "hero_image": {
+    "src": "/articles/images/robinhood-chain-waiting-on-liquidity.jpg",
+    "alt": "that1618guy of State of Blocks talking to camera on the CR2 live show, beside the headline \"Waiting on liquidity\".",
+    "width": 1600,
+    "height": 900
+  },
+  "topics": [
+    "robinhood-chain",
+    "macro-and-markets"
+  ],
+  "guests": [
+    "that1618guy"
+  ]
+}
